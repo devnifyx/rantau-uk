@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import content from './data/content.json'
 import brandFlower from './assets/generated/brand-hibiscus.png'
+import boardingPass from './assets/generated/boarding-pass-rantau.png'
 import heroJourney from './assets/generated/hero-journey-v2.png'
 
 type ActionName = 'tickets' | 'volunteer' | 'stall' | 'join' | null
@@ -111,9 +112,7 @@ function App() {
               <article className="showcase-card showcase-card--batik"><div><h3>Opportunity</h3><i /></div><p>Connect, collaborate and grow together in the UK.</p></article>
             </div>
             <a className="boarding-pass" href="#festival" aria-label="Explore Festival Rantau 2027">
-              <div className="boarding-pass__arrival"><span>Arrival</span><strong>You’ve arrived.</strong></div>
-              <div className="boarding-pass__event"><span>Rantau UK ’26</span><strong>Festival</strong><small>Sat 12 — Sun 13 June 2027</small></div>
-              <div className="boarding-pass__stub"><span>✈</span><b>||| |||</b></div>
+              <img src={boardingPass} alt="You’ve arrived — Rantau UK ’26 Festival boarding pass" />
             </a>
           </div>
         </section>
