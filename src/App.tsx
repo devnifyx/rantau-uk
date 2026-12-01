@@ -1,14 +1,14 @@
 import { useState } from 'react'
 import content from './data/content.json'
+import wauOrnamental from './assets/generated/wau-bulan-ornamental.webp'
 
 type ActionName = 'tickets' | 'volunteer' | 'stall' | 'join' | null
 
 const navItems = [
-  ['About', '#about'],
-  ['Our journey', '#journey'],
+  ['Home', '#home'],
   ['Community', '#community'],
-  ['Festival 2027', '#festival'],
-  ['Contact', '#contact'],
+  ['Festival', '#festival'],
+  ['About', '#about'],
 ] as const
 
 function SongketDivider() {
@@ -68,7 +68,7 @@ function App() {
 
       <header className="site-header">
         <a className="brand" href="#home" onClick={closeMenu} aria-label="Rantau UK home">
-          <span className="brand__mark">✦</span>
+          <span className="brand__mark">✿</span>
           <span>Rantau UK <em>’26</em></span>
         </a>
         <button className="menu-button" type="button" aria-expanded={menuOpen} aria-controls="site-nav" onClick={() => setMenuOpen(!menuOpen)}>
@@ -77,7 +77,7 @@ function App() {
         </button>
         <nav className={`site-nav ${menuOpen ? 'site-nav--open' : ''}`} id="site-nav" aria-label="Main navigation">
           {navItems.map(([label, href]) => <a key={href} href={href} onClick={closeMenu}>{label}</a>)}
-          <a className="nav-cta" href="#festival" onClick={closeMenu}>Plan your visit <span>→</span></a>
+          <a className="nav-cta" href="#festival" onClick={closeMenu}>Get involved <span>→</span></a>
         </nav>
       </header>
 
@@ -102,12 +102,32 @@ function App() {
             </svg>
             <div className="route-label route-label--kl"><strong>Kuala Lumpur</strong><span>departure</span></div>
             <div className="route-label route-label--london"><strong>London</strong><span>arrival</span></div>
-            <WauMark className="hero__wau" />
+            <img className="hero__wau hero__wau--image" src={wauOrnamental} alt="" />
           </div>
           <a className="hero__scroll" href="#about"><span>Scroll to explore</span><i aria-hidden="true">↓</i></a>
         </section>
 
         <SongketDivider />
+
+        <section className="showcase" aria-labelledby="showcase-title">
+          <div className="showcase__inner">
+            <div className="showcase__heading">
+              <p className="eyebrow">Our Rantau</p>
+              <h2 id="showcase-title">Community</h2>
+            </div>
+            <div className="showcase__weave" aria-hidden="true" />
+            <div className="showcase__cards">
+              <article className="showcase-card showcase-card--songket"><div><h3>Culture</h3><i /></div><p>Share, celebrate and keep our Malaysian roots alive in the UK.</p></article>
+              <article className="showcase-card showcase-card--wood"><div><h3>People</h3><i /></div><p>A welcoming home for Malaysians from all walks of life.</p></article>
+              <article className="showcase-card showcase-card--batik"><div><h3>Opportunity</h3><i /></div><p>Connect, collaborate and grow together in the UK.</p></article>
+            </div>
+            <a className="boarding-pass" href="#festival" aria-label="Explore Festival Rantau 2027">
+              <div className="boarding-pass__arrival"><span>Arrival</span><strong>You’ve arrived.</strong></div>
+              <div className="boarding-pass__event"><span>Rantau UK ’26</span><strong>Festival</strong><small>Sat 12 — Sun 13 June 2027</small></div>
+              <div className="boarding-pass__stub"><span>✈</span><b>||| |||</b></div>
+            </a>
+          </div>
+        </section>
 
         <section className="about section section--cream" id="about" aria-labelledby="about-title">
           <div className="about__copy">
