@@ -83,7 +83,6 @@ function App() {
 
       <main>
         <section className="hero" id="home" aria-labelledby="hero-title">
-          <div className="hero__grain" aria-hidden="true" />
           <div className="hero__content">
             <p className="eyebrow eyebrow--gold">Malaysian Diaspora Network UK</p>
             <h1 id="hero-title">{content.about.tagline}</h1>
@@ -94,12 +93,6 @@ function App() {
             </div>
           </div>
           <div className="hero__visual" aria-label="A flight path from Kuala Lumpur to London becomes the string of a Wau Bulan">
-            <svg className="flight-path" viewBox="0 0 820 400" fill="none" aria-hidden="true">
-              <path className="flight-path__line" d="M25 332C162 360 220 278 325 276c138-2 179-112 319-92 61 9 76-13 110-56" />
-              <path className="flight-path__dot" d="M25 332h1" />
-              <path className="flight-path__dot flight-path__dot--end" d="M755 128h1" />
-              <path className="flight-path__plane" d="m399 263 22-10-17 16 5 13-8-10-12 8 9-12-7-10 8 5Z" fill="currentColor" />
-            </svg>
             <div className="route-label route-label--kl"><strong>Kuala Lumpur</strong><span>departure</span></div>
             <div className="route-label route-label--london"><strong>London</strong><span>arrival</span></div>
             <img className="hero__wau hero__wau--image" src={wauOrnamental} alt="" />
