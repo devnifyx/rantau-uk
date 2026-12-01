@@ -1,39 +1,39 @@
-function SongketRailTile() {
+import songketSwatch from '../assets/generated/songket-navy-gold.webp'
+
+function SongketRailTile({ index }: { index: number }) {
+  const patternId = `songket-rail-tex-${index}`
+
   return (
     <svg className="about__songket-tile" viewBox="0 0 72 100" fill="none">
+      <defs>
+        <pattern id={patternId} width="100" height="100" patternUnits="userSpaceOnUse">
+          <image href={songketSwatch} x="-14" y="0" width="100" height="100" preserveAspectRatio="xMidYMid slice" />
+        </pattern>
+      </defs>
+
+      {/* Woven navy-and-gold songket fill inside serrated pucuk rebung rail */}
+      <path
+        d="M0 0H54L68 12.5L54 25L68 37.5L54 50L68 62.5L54 75L68 87.5L54 100H0Z"
+        fill={`url(#${patternId})`}
+      />
+      {/* Subtle deep-navy edge vignette & crisp gold border trim */}
       <path
         d="M0 0H54L68 12.5L54 25L68 37.5L54 50L68 62.5L54 75L68 87.5L54 100H0Z"
         fill="#0b1535"
+        fillOpacity=".16"
       />
+      <line x1="6" y1="0" x2="6" y2="100" stroke="#d7a43b" strokeWidth="1.2" opacity=".88" />
+      <line x1="49" y1="0" x2="49" y2="100" stroke="#d7a43b" strokeWidth="1.2" opacity=".88" />
       <path
         d="M54 0L68 12.5L54 25L68 37.5L54 50L68 62.5L54 75L68 87.5L54 100"
         fill="none"
         stroke="#d7a43b"
-        strokeWidth="1.4"
+        strokeWidth="1.45"
       />
-      <line x1="8" y1="0" x2="8" y2="100" stroke="#d7a43b" strokeWidth="1.2" opacity=".8" />
-      <line x1="48" y1="0" x2="48" y2="100" stroke="#d7a43b" strokeWidth="1.2" opacity=".8" />
-      <line x1="12" y1="0" x2="12" y2="100" stroke="#d7a43b" strokeWidth=".6" strokeDasharray="3 3" opacity=".6" />
-      <line x1="44" y1="0" x2="44" y2="100" stroke="#d7a43b" strokeWidth=".6" strokeDasharray="3 3" opacity=".6" />
-
-      <polygon points="28,10 42,25 28,40 14,25" fill="none" stroke="#d7a43b" strokeWidth="1.2" />
-      <polygon points="28,16 36,25 28,34 20,25" fill="#d7a43b" fillOpacity=".25" stroke="#d7a43b" strokeWidth=".8" />
-      <circle cx="28" cy="25" r="2.2" fill="#f4d98d" />
-      <path d="M28 19v12M22 25h12" stroke="#f4d98d" strokeWidth=".9" />
-
-      <polygon points="28,60 42,75 28,90 14,75" fill="none" stroke="#d7a43b" strokeWidth="1.2" />
-      <polygon points="28,66 36,75 28,84 20,75" fill="#d7a43b" fillOpacity=".25" stroke="#d7a43b" strokeWidth=".8" />
-      <circle cx="28" cy="75" r="2.2" fill="#f4d98d" />
-      <path d="M28 69v12M22 75h12" stroke="#f4d98d" strokeWidth=".9" />
-
-      <circle cx="28" cy="50" r="3" fill="none" stroke="#d7a43b" strokeWidth="1" />
-      <circle cx="28" cy="0" r="3" fill="none" stroke="#d7a43b" strokeWidth="1" />
-      <circle cx="28" cy="100" r="3" fill="none" stroke="#d7a43b" strokeWidth="1" />
-
-      <circle cx="57" cy="12.5" r="1.4" fill="#d7a43b" />
-      <circle cx="57" cy="37.5" r="1.4" fill="#d7a43b" />
-      <circle cx="57" cy="62.5" r="1.4" fill="#d7a43b" />
-      <circle cx="57" cy="87.5" r="1.4" fill="#d7a43b" />
+      <circle cx="58" cy="12.5" r="1.4" fill="#f4d98d" />
+      <circle cx="58" cy="37.5" r="1.4" fill="#f4d98d" />
+      <circle cx="58" cy="62.5" r="1.4" fill="#f4d98d" />
+      <circle cx="58" cy="87.5" r="1.4" fill="#f4d98d" />
     </svg>
   )
 }
@@ -42,7 +42,7 @@ export function SongketRailSvg() {
   return (
     <div className="about__songket-rail" aria-hidden="true">
       {Array.from({ length: 18 }, (_, index) => (
-        <SongketRailTile key={index} />
+        <SongketRailTile key={index} index={index} />
       ))}
     </div>
   )
@@ -50,19 +50,22 @@ export function SongketRailSvg() {
 
 export function SongketCorner({ className = '' }: { className?: string }) {
   return (
-    <svg className={className} viewBox="0 0 120 120" fill="none" aria-hidden="true">
-      <g stroke="#d7a43b" strokeWidth="1" opacity=".38">
-        <path d="M120 0L0 120M120 22L22 120M120 44L44 120M120 66L66 120" />
-        <polygon points="88,16 104,32 88,48 72,32" fill="#d7a43b" fillOpacity=".16" />
-        <polygon points="56,48 72,64 56,80 40,64" fill="#d7a43b" fillOpacity=".16" />
-        <polygon points="24,80 40,96 24,112 8,96" fill="#d7a43b" fillOpacity=".16" />
-        <polygon points="94,64 110,80 94,96 78,80" />
-        <polygon points="64,94 80,110 64,126 48,110" />
-        <circle cx="88" cy="32" r="2.2" fill="#d7a43b" />
-        <circle cx="56" cy="64" r="2.2" fill="#d7a43b" />
-        <circle cx="24" cy="96" r="2.2" fill="#d7a43b" />
-      </g>
-    </svg>
+    <div className={`songket-corner ${className}`} aria-hidden="true">
+      <div
+        className="songket-corner__weave"
+        style={{ backgroundImage: `url(${songketSwatch})` }}
+      />
+      <svg className="songket-corner__trim" viewBox="0 0 120 120" fill="none">
+        <path d="M12 0L120 108" stroke="#d7a43b" strokeWidth="1.4" opacity=".82" />
+        <path d="M18 0L120 102" stroke="#f4d98d" strokeWidth=".85" strokeDasharray="3 3" opacity=".62" />
+        <path
+          d="M12 0l2 7 7 2 2 7 7 2 2 7 7 2 2 7 7 2 2 7 7 2 2 7 7 2 2 7 7 2 2 7 7 2 2 7 7 2 2 7 7 2 2 7 7 2 2 7 7 2"
+          stroke="#d7a43b"
+          strokeWidth="1.05"
+          opacity=".75"
+        />
+      </svg>
+    </div>
   )
 }
 
