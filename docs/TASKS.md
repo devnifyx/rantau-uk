@@ -1,5 +1,7 @@
 # Tasks
 
+Pelan penuh dan urutan implementation berada dalam [Implementation Plan](IMPLEMENTATION_PLAN.md).
+
 ## Fasa 1 — Discovery
 
 - [x] Dokumentasikan arah kreatif dan keperluan hackathon.
