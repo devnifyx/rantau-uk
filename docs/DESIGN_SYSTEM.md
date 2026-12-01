@@ -6,17 +6,17 @@
 - Gunakan warisan Malaysia secara terkawal, bukan sebagai dekorasi berlebihan.
 - Motion perlu menyokong naratif perjalanan dan interaksi.
 
-## Palet awal
+## Token warna muktamad
 
-| Peranan | Cadangan |
+| Peranan | Token |
 | --- | --- |
-| Utama | Navy gelap |
-| Warisan / sorotan | Gold songket |
-| Latar cerah | Cream hangat |
-| Aksen | Terracotta |
-| Teks | Navy/charcoal berkontras tinggi |
+| Utama | `--ink-950: #0B1033` |
+| Warisan / sorotan | `--gold-500: #D7A43B` |
+| Latar cerah | `--cream-50: #FFFDF8` |
+| Aksen | `--terracotta-600: #AE573A` |
+| Teks sekunder | `--text-muted: #53607A` |
 
-Nilai warna muktamad akan dipilih semasa implementation.
+Token penuh, type scale, component inventory, dan responsive rules berada dalam [Experience Design](EXPERIENCE_DESIGN.md).
 
 ## Motif dan penggunaan
 

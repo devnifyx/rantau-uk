@@ -265,7 +265,7 @@ src/
 
 1. [x] Audit `content.json`.
 2. [x] Muktamadkan stack dan bootstrap app.
-3. [ ] Kemas kini content mapping + sitemap mengikut data sebenar.
+3. [x] Kemas kini content mapping + sitemap mengikut data sebenar.
 4. [ ] Bina foundation responsif.
 5. [ ] Bina seksyen menggunakan kandungan sebenar.
 6. [ ] Tambah heritage visual.

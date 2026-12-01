@@ -8,13 +8,14 @@
 4. **Festival Rantau** — kandungan acara dengan songket, batik, dan pencahayaan festival sebagai aksen.
 5. **Arrival: Home** — Wau Bulan dan penutup “You've arrived.”
 
-## Rangka navigasi awal
+## Navigation akhir
 
-- Home / Hero
-- About atau Vision
-- Community
-- Events / Festival
-- Partners atau Sponsors
-- Footer / Contact / Socials
+- Home (`#home`)
+- About (`#about`)
+- Our journey (`#journey`)
+- What we stand for (`#vision`)
+- Community (`#community`)
+- Festival 2027 (`#festival`)
+- Contact (`#contact`)
 
-Nama, susunan, dan seksyen akhir akan berpandukan medan sebenar dalam `content.json`.
+Semua anchor, hierarchy kandungan, dan component mapping telah dimuktamadkan dalam [Experience Design](EXPERIENCE_DESIGN.md).

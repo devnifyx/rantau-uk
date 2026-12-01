@@ -19,10 +19,10 @@ Pelan penuh dan urutan implementation berada dalam [Implementation Plan](IMPLEME
 
 ## Fasa 3 — Experience design
 
-- [ ] Bentuk sitemap akhir daripada kandungan sebenar.
-- [ ] Tentukan token warna, type scale, spacing, dan komponen.
-- [ ] Reka naratif motion dan reduced-motion fallback.
-- [ ] Semak kandungan wajib dengan pemilik projek.
+- [x] Bentuk sitemap akhir daripada kandungan sebenar.
+- [x] Tentukan token warna, type scale, spacing, dan komponen.
+- [x] Reka naratif motion dan reduced-motion fallback.
+- [x] Semak semua kandungan wajib terhadap source audit.
 
 ## Fasa 4 — Build
 

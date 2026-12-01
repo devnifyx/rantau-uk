@@ -13,6 +13,7 @@ Fasa semasa: perancangan dan dokumentasi. Tiada implementation frontend dimulaka
 - [Project brief](docs/PROJECT_BRIEF.md)
 - [PRD](docs/PRD.md)
 - [Design system](docs/DESIGN_SYSTEM.md)
+- [Experience design](docs/EXPERIENCE_DESIGN.md)
 - [Content](docs/CONTENT.md)
 - [Content audit](docs/CONTENT_AUDIT.md)
 - [Site structure](docs/SITE_STRUCTURE.md)
