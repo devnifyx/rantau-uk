@@ -1344,6 +1344,551 @@
   }
 }
 
+/* Section 03: Vision, Mission & Values heritage layout */
+.vision {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(4.2rem, 7vw, 5.8rem) var(--g) clamp(4.4rem, 7.5vw, 6.2rem) clamp(3.8rem, 7vw, 6.6rem);
+  background:
+    radial-gradient(circle at 22% 76%, rgb(244 217 141 / 14%), transparent 30rem),
+    repeating-linear-gradient(45deg, transparent 0 2.4rem, rgb(215 164 59 / 3.6%) 2.4rem 2.45rem, transparent 2.45rem 4.9rem),
+    repeating-linear-gradient(-45deg, transparent 0 2.4rem, rgb(215 164 59 / 3.6%) 2.4rem 2.45rem, transparent 2.45rem 4.9rem),
+    var(--cream);
+}
+
+.vision__sky-band {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: clamp(17.5rem, 26vw, 22.8rem);
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+  background: linear-gradient(
+    180deg,
+    #070d25 0%,
+    #0c173c 52%,
+    rgb(14 25 64 / 76%) 74%,
+    transparent 96%
+  );
+}
+
+.vision__london {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: clamp(34rem, 56vw, 52rem);
+  height: 100%;
+  object-fit: cover;
+  object-position: 75% top;
+  mix-blend-mode: lighten;
+  opacity: .88;
+  -webkit-mask-image:
+    radial-gradient(ellipse 88% 88% at 62% 44%, #000 32%, rgb(0 0 0 / 55%) 62%, transparent 94%),
+    linear-gradient(to bottom, #000 0%, #000 54%, transparent 88%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    radial-gradient(ellipse 88% 88% at 62% 44%, #000 32%, rgb(0 0 0 / 55%) 62%, transparent 94%),
+    linear-gradient(to bottom, #000 0%, #000 54%, transparent 88%);
+  mask-composite: intersect;
+}
+
+.vision__wau-glow {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 22rem;
+  height: 16rem;
+  background: radial-gradient(circle at 82% 28%, rgb(11 16 51 / 78%), transparent 72%);
+  pointer-events: none;
+}
+
+.vision__wau {
+  position: absolute;
+  right: clamp(1rem, 2.8vw, 2.8rem);
+  top: clamp(.8rem, 2vw, 1.8rem);
+  width: clamp(7rem, 11.5vw, 10.8rem);
+  height: auto;
+  mix-blend-mode: lighten;
+  opacity: .98;
+  animation: wau-breeze 7.5s ease-in-out infinite;
+}
+
+.vision__flight {
+  position: absolute;
+  right: clamp(12rem, 19vw, 21rem);
+  top: .8rem;
+  width: min(55%, 42rem);
+  height: auto;
+  overflow: visible;
+}
+
+.vision__flight path {
+  animation: flight-dash-flow 11s linear infinite;
+}
+
+.vision__rail-wrap {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: clamp(2.1rem, 4vw, 3.8rem);
+  height: 62%;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 68%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 68%, transparent 100%);
+}
+
+.vision__rail-wrap .about__songket-rail {
+  position: relative;
+  width: 100%;
+}
+
+.vision__sash {
+  position: absolute;
+  bottom: 0;
+  z-index: 1;
+  width: clamp(9.5rem, 16vw, 17rem);
+  height: clamp(3.6rem, 6.2vw, 6.4rem);
+  pointer-events: none;
+}
+
+.vision__sash--bl {
+  left: 0;
+}
+
+.vision__sash--br {
+  right: 0;
+  transform: scaleX(-1);
+}
+
+.vision__sash-terra,
+.vision__sash-navy {
+  position: absolute;
+  inset: 0;
+  background-size: 11rem auto;
+  background-repeat: repeat;
+}
+
+.vision__sash-terra {
+  border-top-right-radius: 100% 100%;
+  border-top: 1.5px solid #d7a43b;
+  border-right: 1.5px solid #d7a43b;
+  opacity: .9;
+}
+
+.vision__sash-navy {
+  top: 26%;
+  right: 18%;
+  border-top-right-radius: 100% 100%;
+  border-top: 1.4px solid #f4d98d;
+  border-right: 1.4px solid #f4d98d;
+  opacity: .96;
+}
+
+.vision__wrap {
+  position: relative;
+  z-index: 3;
+}
+
+.vision__intro {
+  max-width: 40rem;
+  margin-bottom: clamp(2rem, 3.8vw, 3rem);
+}
+
+.vision__eyebrow {
+  margin: 0 0 .55rem;
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  color: var(--palegold);
+  font: 600 .68rem var(--mono);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.vision__eyebrow-rule {
+  width: 2.2rem;
+  height: 1px;
+  background: rgb(215 164 59 / 72%);
+}
+
+.vision__intro h2 {
+  margin: 0 0 .9rem;
+  color: var(--cream);
+  font: 500 clamp(2.45rem, 4.4vw, 3.85rem)/1.03 var(--serif);
+  letter-spacing: -.03em;
+}
+
+.vision__intro h2 em {
+  color: var(--palegold);
+  font-style: italic;
+}
+
+.vision__rule {
+  display: block;
+  width: 3rem;
+  height: 2px;
+  background: var(--gold);
+}
+
+.vision__statements-stage {
+  position: relative;
+  margin: 0 0 clamp(1.2rem, 2.2vw, 1.7rem);
+}
+
+.vision .vision__statements {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(1rem, 2vw, 1.5rem);
+}
+
+.vision .vision__card {
+  position: relative;
+  overflow: hidden;
+  min-height: 15.5rem;
+  padding: clamp(1.7rem, 3vw, 2.4rem) clamp(1.7rem, 3vw, 2.4rem) clamp(2rem, 3.3vw, 2.7rem);
+  border: 1.2px solid #c9973b;
+  border-radius: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 1.05rem;
+}
+
+.vision .vision__card--navy {
+  padding-left: clamp(2.1rem, 3.4vw, 2.8rem);
+  background: linear-gradient(155deg, #102048 0%, #091331 100%);
+  box-shadow:
+    0 1.2rem 2.8rem rgb(11 16 51 / 20%),
+    inset 0 0 0 3px rgb(215 164 59 / 11%);
+  color: var(--cream);
+}
+
+.vision .vision__card--cream {
+  background: linear-gradient(145deg, #fffdf9 0%, #f9f0de 100%);
+  box-shadow:
+    0 1rem 2.4rem rgb(11 16 51 / 10%),
+    inset 0 0 0 3px rgb(215 164 59 / 12%);
+  color: var(--ink);
+}
+
+.vision__card-corner {
+  position: absolute;
+  width: 7.4rem;
+  height: 7.4rem;
+  z-index: 0;
+}
+
+.vision__card-corner--br {
+  right: 0;
+  bottom: 0;
+  transform: rotate(90deg);
+}
+
+.vision__mission-songket {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 9rem;
+  height: 9rem;
+  background-size: 9rem 9rem;
+  clip-path: polygon(10% 0, 100% 0, 100% 90%);
+  mix-blend-mode: multiply;
+  filter: sepia(.65) brightness(1.35) contrast(.72);
+  opacity: .22;
+  -webkit-mask-image: linear-gradient(225deg, #000 30%, transparent 90%);
+  mask-image: linear-gradient(225deg, #000 30%, transparent 90%);
+  pointer-events: none;
+}
+
+.vision__label {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+}
+
+.vision .vision__label span {
+  font: 600 .68rem var(--mono);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+.vision__card--navy .vision__label span {
+  color: var(--palegold);
+}
+
+.vision__card--cream .vision__label span {
+  color: var(--terracotta);
+}
+
+.vision__label i {
+  display: block;
+  width: 2rem;
+  height: 1px;
+  background: rgb(215 164 59 / 68%);
+}
+
+.vision .vision__card p {
+  position: relative;
+  z-index: 2;
+  max-width: 24ch;
+  margin: 0;
+  font: 500 clamp(1.35rem, 2.25vw, 1.95rem)/1.24 var(--serif);
+  letter-spacing: -.02em;
+}
+
+.vision__hibiscus-cluster {
+  position: absolute;
+  left: clamp(-2.9rem, -3.2vw, -1.9rem);
+  bottom: clamp(-2rem, -2.3vw, -1.4rem);
+  width: clamp(6.6rem, 9.5vw, 8.8rem);
+  height: clamp(8.2rem, 11.5vw, 10.6rem);
+  z-index: 4;
+  pointer-events: none;
+}
+
+.vision__foliage {
+  position: absolute;
+  left: .4rem;
+  bottom: 1.8rem;
+  width: 72%;
+  height: auto;
+}
+
+.vision__hibiscus {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 88%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 .35rem .85rem rgb(11 16 51 / 25%));
+}
+
+.vision .commitment-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  overflow: hidden;
+  border: 1.2px solid rgb(215 164 59 / 58%);
+  border-radius: 1.1rem;
+  background: linear-gradient(180deg, #fffdf9 0%, #faf3e4 100%);
+  box-shadow: 0 .75rem 2rem rgb(11 16 51 / 6%);
+}
+
+.vision .commitment-card {
+  position: relative;
+  min-height: 9.6rem;
+  padding: 1.35rem 1.3rem 1.4rem;
+  background: transparent;
+  transition: transform .25s ease, background-color .25s ease;
+}
+
+.vision .commitment-card + .commitment-card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 18%;
+  bottom: 18%;
+  width: 1px;
+  background: rgb(215 164 59 / 28%);
+}
+
+.vision .commitment-card:hover {
+  background: rgb(255 248 232 / 70%);
+  transform: translateY(-2px);
+}
+
+.commitment-card__head {
+  display: flex;
+  align-items: center;
+  gap: .82rem;
+  margin-bottom: .72rem;
+}
+
+.commitment-card__medallion {
+  position: relative;
+  width: 3.15rem;
+  height: 3.15rem;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  color: var(--terracotta);
+}
+
+.commitment-card__frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.commitment-card__glyph {
+  position: relative;
+  z-index: 1;
+  width: 1.45rem;
+  height: 1.45rem;
+}
+
+.vision .commitment-card__number {
+  display: block;
+  margin-bottom: .18rem;
+  color: var(--terracotta);
+  font: 600 .66rem var(--mono);
+  letter-spacing: .08em;
+}
+
+.vision .commitment-card h3 {
+  margin: 0;
+  color: var(--ink);
+  font: 600 clamp(1.12rem, 1.55vw, 1.34rem)/1.12 var(--serif);
+}
+
+.vision .commitment-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: .82rem;
+  line-height: 1.52;
+}
+
+.vision .values {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.05fr repeat(3, 1fr);
+  gap: 1.4rem;
+  margin-top: clamp(2.2rem, 4vw, 3.2rem);
+  padding-top: 1.6rem;
+  border-top: 1px solid rgb(215 164 59 / 34%);
+  align-items: start;
+}
+
+.values__label {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  padding-top: .2rem;
+}
+
+.values__label .eyebrow {
+  margin: 0;
+}
+
+.values__label span {
+  display: block;
+  width: 2rem;
+  height: 1px;
+  background: rgb(215 164 59 / 65%);
+}
+
+.vision .value {
+  position: relative;
+  padding-left: 1.15rem;
+  border-left: 1px solid rgb(215 164 59 / 26%);
+}
+
+.value__head {
+  display: flex;
+  align-items: center;
+  gap: .52rem;
+  margin-bottom: .35rem;
+}
+
+.value__head .about__crest {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.vision .value h3 {
+  margin: 0;
+  color: var(--ink);
+  font: 600 1.08rem/1.15 var(--serif);
+}
+
+.vision .value p {
+  margin: 0;
+  color: var(--muted);
+  font-size: .82rem;
+  line-height: 1.52;
+}
+
+@media (max-width: 1023px) {
+  .vision .commitment-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .vision .commitment-card:nth-of-type(odd)::before {
+    display: none;
+  }
+  .vision .commitment-card:nth-of-type(n+3) {
+    border-top: 1px solid rgb(215 164 59 / 24%);
+  }
+  .vision .values {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .values__label {
+    grid-column: 1 / -1;
+  }
+  .vision .value:nth-of-type(2) {
+    border-left: 0;
+    padding-left: 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .vision {
+    padding: 3.6rem 1.25rem 4.6rem 3.1rem;
+  }
+  .vision__rail-wrap {
+    width: 2rem;
+  }
+  .vision__sky-band {
+    height: 17rem;
+  }
+  .vision__wau {
+    width: 5.2rem;
+    opacity: .65;
+  }
+  .vision__flight {
+    display: none;
+  }
+  .vision .vision__statements {
+    grid-template-columns: 1fr;
+  }
+  .vision .vision__card--navy {
+    padding-left: 1.7rem;
+  }
+  .vision__hibiscus-cluster {
+    display: none;
+  }
+  .vision .commitment-grid {
+    grid-template-columns: 1fr;
+  }
+  .vision .commitment-card + .commitment-card::before {
+    display: none;
+  }
+  .vision .commitment-card + .commitment-card {
+    border-top: 1px solid rgb(215 164 59 / 24%);
+  }
+  .vision .values {
+    grid-template-columns: 1fr;
+    gap: 1.1rem;
+  }
+  .vision .value {
+    border-left: 0;
+    padding-left: 0;
+  }
+  .vision__sash {
+    opacity: .55;
+    width: 7.5rem;
+    height: 2.8rem;
+  }
+}
+
 @media (max-width: 420px) {
   .about .fact-strip--about {
     grid-template-columns: 1fr;
@@ -1642,6 +2187,8 @@
   .about__skyline-flight path,
   .history__flight path,
   .history__botanical,
+  .vision__wau,
+  .vision__flight path,
   .timeline__bulbs circle,
   .hero__journey,
   .hero__content .eyebrow--gold,

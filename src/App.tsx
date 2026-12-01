@@ -5,6 +5,7 @@ import heroJourney from './assets/generated/hero-journey-v2.png'
 import { BoardingPass } from './components/BoardingPass'
 import { AboutSection } from './components/AboutSection'
 import { JourneySection } from './components/JourneySection'
+import { VisionSection } from './components/VisionSection'
 import { useScrollReveal } from './hooks/useScrollReveal'
 
 type ActionName = 'tickets' | 'volunteer' | 'stall' | 'join' | null
@@ -125,24 +126,7 @@ function App() {
 
         <JourneySection />
 
-        <section className="vision section section--cream" id="vision" aria-labelledby="vision-title">
-          <div className="section-wrap">
-            <div data-reveal="fade-up">
-              <SectionIntro eyebrow="03 — What we stand for" title="A home away from home, made together." />
-            </div>
-            <div className="vision__statements">
-              <article data-reveal="fade-up" data-delay="0"><span>Vision</span><p>“{content.vision_mission.vision}”</p></article>
-              <article data-reveal="fade-up" data-delay="1"><span>Mission</span><p>{content.vision_mission.mission}</p></article>
-            </div>
-            <div className="commitment-grid">
-              {content.vision_mission.commitments.map((commitment, index) => <article className="commitment-card" data-reveal="fade-up" data-delay={String(index)} key={commitment.title}><span className="commitment-card__number">0{index + 1}</span><h3>{commitment.title}</h3><p>{commitment.body}</p></article>)}
-            </div>
-            <div className="values" data-reveal="fade-up">
-              <p className="eyebrow">The values we carry</p>
-              {content.vision_mission.values.map((value) => <div className="value" key={value.name}><h3>{value.name}</h3><p>{value.meaning}</p></div>)}
-            </div>
-          </div>
-        </section>
+        <VisionSection />
 
         <section className="community section section--woven" id="community" aria-labelledby="community-title">
           <div className="section-wrap">
