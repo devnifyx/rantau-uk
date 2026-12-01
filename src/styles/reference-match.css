@@ -9,7 +9,7 @@
   padding-top: 6.7rem;
   padding-bottom: 2.6rem;
   grid-template-columns: 1fr 1.15fr;
-  background: #0b1635 url('../assets/generated/hero-wallpaper.webp') center / cover no-repeat;
+  background: #0b1635 url('../assets/generated/hero-wallpaper-v2.webp') center / cover no-repeat;
 }
 
 .hero::before,
@@ -19,6 +19,18 @@
 .hero__content {
   z-index: 2;
   align-self: center;
+}
+
+.hero__journey {
+  position: absolute;
+  z-index: 1;
+  width: min(71%, 68rem);
+  height: auto;
+  right: 1.25rem;
+  bottom: .3rem;
+  pointer-events: none;
+  filter: drop-shadow(0 .7rem 1.2rem rgb(0 0 0 / 18%));
+  animation: in 900ms 160ms both cubic-bezier(.2,.8,.2,1);
 }
 
 .hero h1 {
@@ -38,30 +50,6 @@
 .hero__actions {
   margin-top: 0;
 }
-
-.hero__visual {
-  min-height: 0;
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
-.hero__wau {
-  width: min(20rem, 25%);
-  top: 14%;
-  right: 8%;
-}
-
-.hero__wau--image {
-  height: auto;
-  color: initial;
-  filter: drop-shadow(0 1.2rem 1.5rem rgb(0 0 0 / 25%));
-  animation: float 7s 2s ease-in-out infinite;
-}
-
-.route-label { z-index: 2; text-shadow: 0 .1rem .4rem #07102a; }
-.route-label--kl { left: 26%; top: 74%; }
-.route-label--london { right: 27%; top: 63%; }
 
 .songket-divider {
   height: 2rem;
@@ -204,10 +192,7 @@
 @media (max-width: 767px) {
   .hero { min-height: 43rem; padding-top: 7.8rem; }
   .hero h1 { font-size: clamp(3.1rem, 13vw, 4.25rem); }
-  .hero__visual { min-height: 0; position: absolute; inset: 0; margin: 0; }
-  .hero__wau { width: 47%; top: 48%; right: 2%; }
-  .route-label--kl { left: 10%; top: 77%; }
-  .route-label--london { right: 21%; top: 61%; }
+  .hero__journey { width: 110%; right: -14%; bottom: 3.2rem; opacity: .72; }
   .showcase { padding-top: 2.6rem; }
   .showcase__cards { grid-template-columns: 1fr; gap: .9rem; }
   .showcase-card { min-height: 9.2rem; }

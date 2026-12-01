@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import content from './data/content.json'
-import wauOrnamental from './assets/generated/wau-bulan-ornamental.webp'
+import heroJourney from './assets/generated/hero-journey-v2.png'
 
 type ActionName = 'tickets' | 'volunteer' | 'stall' | 'join' | null
 
@@ -92,11 +92,11 @@ function App() {
               <button className="button button--ghost" type="button" onClick={() => showAction('join')}>{content.about.hero_cta_secondary.label}</button>
             </div>
           </div>
-          <div className="hero__visual" aria-label="A flight path from Kuala Lumpur to London becomes the string of a Wau Bulan">
-            <div className="route-label route-label--kl"><strong>Kuala Lumpur</strong><span>departure</span></div>
-            <div className="route-label route-label--london"><strong>London</strong><span>arrival</span></div>
-            <img className="hero__wau hero__wau--image" src={wauOrnamental} alt="" />
-          </div>
+          <img
+            className="hero__journey"
+            src={heroJourney}
+            alt="A Wau Bulan joins a gold flight path from Kuala Lumpur to London"
+          />
           <a className="hero__scroll" href="#about"><span>Scroll to explore</span><i aria-hidden="true">↓</i></a>
         </section>
 
