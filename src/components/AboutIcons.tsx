@@ -1,4 +1,6 @@
 import songketSwatch from '../assets/generated/songket-navy-gold.webp'
+import aboutSkylineKl from '../assets/generated/about-skyline-kl.webp'
+import aboutSkylineLondon from '../assets/generated/about-skyline-london.webp'
 
 function SongketRailTile({ index }: { index: number }) {
   const patternId = `songket-rail-tex-${index}`
@@ -152,57 +154,36 @@ export function FactIcon({ index }: { index: number }) {
 
 export function KlLondonSkyline() {
   return (
-    <svg className="about__skyline" viewBox="0 0 1440 120" preserveAspectRatio="xMidYMax slice" fill="none" aria-hidden="true">
-      {/* Subtle ground horizon */}
-      <path d="M0 120V108l60-4 45 2 35-3 95 4 70 6h220l180-5 210 5h155l85-6 95 3 190 4V120Z" fill="#ede2cf" opacity=".65" />
+    <div className="about__skyline" aria-hidden="true">
+      <svg className="about__skyline-mist" viewBox="0 0 1440 160" preserveAspectRatio="none" fill="none">
+        <defs>
+          <linearGradient id="skyline-mist-grad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#efe3ce" stopOpacity="0" />
+            <stop offset="55%" stopColor="#efe3ce" stopOpacity=".45" />
+            <stop offset="100%" stopColor="#eadcc4" stopOpacity=".75" />
+          </linearGradient>
+        </defs>
+        <path d="M0 160V98c240-18 480 28 720 16 250-12 490-36 720-10v56H0Z" fill="url(#skyline-mist-grad)" />
+      </svg>
 
-      {/* KL Skyline (Left): Petronas Twin Towers & KL Tower */}
-      <g fill="#dfd0b8" opacity=".88">
-        <rect x="38" y="88" width="20" height="32" />
-        <rect x="64" y="76" width="24" height="44" />
-        {/* Petronas Towers */}
-        <path d="M104 120V52l3-4V32l4-10 4 10v16l3 4v68h-14Z" />
-        <path d="M132 120V52l3-4V32l4-10 4 10v16l3 4v68h-14Z" />
-        {/* Skybridge */}
-        <rect x="117" y="64" width="16" height="4" />
-        {/* KL Tower */}
-        <path d="M180 120v-44h-5l3-10h10l3 10h-5v44h-6Zm2-54V45h2v21h-2Z" />
-        <rect x="206" y="82" width="22" height="38" />
-        <rect x="234" y="92" width="28" height="28" />
-      </g>
+      <img className="about__skyline-kl" src={aboutSkylineKl} alt="" />
+      <img className="about__skyline-london" src={aboutSkylineLondon} alt="" />
 
-      {/* London Skyline (Right): Westminster, Big Ben & London Eye */}
-      <g fill="#dfd0b8" opacity=".88">
-        <rect x="1080" y="94" width="32" height="26" />
-        {/* Palace of Westminster & Victoria Tower */}
-        <path d="M1120 120V74l4-8 4 8v10h42V60l3-12 3 12v24h10v36h-66Z" />
-        {/* Big Ben */}
-        <path d="M1196 120V60l5-16 5 16v60h-10Z" />
-        <circle cx="1201" cy="64" r="3" fill="#fffdf8" />
-        {/* London Eye */}
-        <circle cx="1272" cy="76" r="24" stroke="#dfd0b8" strokeWidth="2.5" fill="none" />
-        <circle cx="1272" cy="76" r="19" stroke="#dfd0b8" strokeWidth="1" strokeDasharray="3 3" fill="none" />
-        <path d="M1272 76l-14 44m14-44 14 44m-14-44V52m0 24v24m-24-24h48" stroke="#dfd0b8" strokeWidth="1.2" />
-        <rect x="1312" y="84" width="26" height="36" />
-        <path d="M1356 120V82c8-10 20-10 28 0v38h-28Z" />
-        <rect x="1394" y="90" width="24" height="30" />
-      </g>
-
-      {/* Gold flight path connecting KL and London */}
-      <path
-        d="M205 92C440 48 610 82 720 64c125-20 260 28 455 10"
-        stroke="#c9973b"
-        strokeWidth="1.6"
-        strokeDasharray="6 6"
-        opacity=".62"
-      />
-      {/* Gold Airplane */}
-      <g transform="translate(708 51) rotate(-8)">
+      <svg className="about__skyline-flight" viewBox="0 0 1440 240" preserveAspectRatio="xMidYMax slice" fill="none">
         <path
-          d="M22 10c0-.9-.8-1.5-1.7-1.5h-5.6L9.1 1H6.9l3 7.5H5.1L3.2 6H1.7l1 4-1 4h1.5l1.9-2.5h4.8l-3 7.5h2.2l5.6-7.5h5.6c.9 0 1.7-.6 1.7-1.5Z"
-          fill="#c9973b"
+          d="M 220 212 Q 720 126 1195 200"
+          stroke="#c9973b"
+          strokeWidth="1.75"
+          strokeDasharray="6 6"
+          opacity=".78"
         />
-      </g>
-    </svg>
+        <g transform="translate(708 158) rotate(-2)">
+          <path
+            d="M24 11c0-1-.8-1.6-1.8-1.6h-6L10.1 1.2H7.7l3.2 8.2H5.6L3.6 6.7H1.9l1.1 4.3-1.1 4.3h1.7l2-2.7h5.3l-3.2 8.2h2.4l6.1-8.2h6c1 0 1.8-.6 1.8-1.6Z"
+            fill="#c9973b"
+          />
+        </g>
+      </svg>
+    </div>
   )
 }
