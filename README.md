@@ -1,0 +1,21 @@
+# Rantau UK 2026
+
+Website hackathon untuk komuniti Rantau UK, dibina dengan arah visual **Modern Malaysian Heritage**.
+
+Dokumentasi projek berada dalam [`docs/`](docs/).
+
+## Status
+
+Fasa semasa: perancangan dan dokumentasi. Tiada implementation frontend dimulakan lagi.
+
+## Dokumentasi
+
+- [Project brief](docs/PROJECT_BRIEF.md)
+- [PRD](docs/PRD.md)
+- [Design system](docs/DESIGN_SYSTEM.md)
+- [Content](docs/CONTENT.md)
+- [Site structure](docs/SITE_STRUCTURE.md)
+- [Features](docs/FEATURES.md)
+- [Tech stack](docs/TECH_STACK.md)
+- [Assets](docs/ASSETS.md)
+- [Tasks](docs/TASKS.md)
