@@ -8,6 +8,7 @@ import { JourneySection } from './components/JourneySection'
 import { VisionSection } from './components/VisionSection'
 import { CommunitySection } from './components/CommunitySection'
 import { FestivalSection } from './components/FestivalSection'
+import { FooterSection } from './components/FooterSection'
 import { useScrollReveal } from './hooks/useScrollReveal'
 
 type ActionName = 'tickets' | 'volunteer' | 'stall' | 'join' | null
@@ -21,21 +22,6 @@ const navItems = [
 
 function SongketDivider() {
   return <div className="songket-divider" aria-hidden="true" />
-}
-
-function WauMark({ className = '' }: { className?: string }) {
-  return (
-    <svg className={`wau-mark ${className}`} viewBox="0 0 320 250" fill="none" aria-hidden="true">
-      <path d="M158 30C121 43 81 64 57 108c31 11 66 8 101-11 35 19 70 22 101 11-24-44-64-65-101-78Z" fill="currentColor" opacity=".17" />
-      <path d="M158 30c-31 28-45 62-45 98 0 38 14 71 45 96 31-25 45-58 45-96 0-36-14-70-45-98Z" fill="currentColor" opacity=".24" />
-      <path d="M158 30C121 43 81 64 57 108c31 11 66 8 101-11 35 19 70 22 101 11-24-44-64-65-101-78Z" stroke="currentColor" strokeWidth="3" />
-      <path d="M158 30c-31 28-45 62-45 98 0 38 14 71 45 96 31-25 45-58 45-96 0-36-14-70-45-98Z" stroke="currentColor" strokeWidth="3" />
-      <path d="M58 108c25 16 56 23 100 19 44 4 75-3 101-19M84 83c18 22 42 36 74 45 32-9 56-23 74-45M113 128c16-8 31-12 45-12 14 0 29 4 45 12" stroke="currentColor" strokeWidth="2" opacity=".9" />
-      <path d="M157 224c8 9 17 13 29 14m-29-14c-7 9-16 13-28 14m29-14c0 11 6 20 15 26m-15-26c0 11-6 20-15 26" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
-      <circle cx="158" cy="79" r="10" fill="currentColor" opacity=".82" />
-      <path d="M146 79h24M158 67v24" stroke="#0B1033" strokeWidth="2" />
-    </svg>
-  )
 }
 
 function App() {
@@ -126,18 +112,7 @@ function App() {
         <FestivalSection onAction={showAction} />
       </main>
 
-      <footer className="site-footer" id="contact">
-        <div className="site-footer__top">
-          <div data-reveal="fade-up"><p className="eyebrow eyebrow--gold">Arrival: home</p><h2>You’ve arrived.</h2><p>Wherever you began, there’s a place for you here.</p></div>
-          <WauMark className="footer__wau" />
-        </div>
-        <div className="site-footer__info">
-          <div><p className="eyebrow">Say hello</p><a href="#contact">{content.contact.email}</a><a href="#contact">{content.contact.festival_email}</a></div>
-          <div><p className="eyebrow">Need a hand?</p><span>{content.contact.helpline}</span><span>{content.contact.address}</span></div>
-          <div><p className="eyebrow">Find us</p><div className="social-links">{Object.entries(content.contact.social).filter(([key]) => key !== '_note').map(([network, handle]) => <a href="#" key={network}>{network}<span>{handle}</span></a>)}</div></div>
-        </div>
-        <div className="site-footer__bottom"><span>Demo content — fictional organisation</span><span>{content.footer.text}</span></div>
-      </footer>
+      <FooterSection />
 
       {action && <div className="toast" role="status"><span>✦</span><p>{toast}</p><button type="button" onClick={() => setAction(null)} aria-label="Dismiss message">×</button></div>}
     </div>
