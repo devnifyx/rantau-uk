@@ -1169,8 +1169,9 @@
 }
 
 .timeline__art-svg--sepia {
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 28%, #000 100%);
-  mask-image: linear-gradient(to right, transparent 0%, #000 28%, #000 100%);
+  mix-blend-mode: multiply;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, rgb(0 0 0 / 55%) 24%, #000 50%, #000 100%);
+  mask-image: linear-gradient(to right, transparent 0%, rgb(0 0 0 / 55%) 24%, #000 50%, #000 100%);
 }
 
 .timeline__art-svg--gold {
