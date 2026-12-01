@@ -6,6 +6,7 @@ import { BoardingPass } from './components/BoardingPass'
 import { AboutSection } from './components/AboutSection'
 import { JourneySection } from './components/JourneySection'
 import { VisionSection } from './components/VisionSection'
+import { CommunitySection } from './components/CommunitySection'
 import { useScrollReveal } from './hooks/useScrollReveal'
 
 type ActionName = 'tickets' | 'volunteer' | 'stall' | 'join' | null
@@ -33,16 +34,6 @@ function WauMark({ className = '' }: { className?: string }) {
       <circle cx="158" cy="79" r="10" fill="currentColor" opacity=".82" />
       <path d="M146 79h24M158 67v24" stroke="#0B1033" strokeWidth="2" />
     </svg>
-  )
-}
-
-function SectionIntro({ eyebrow, title, children, align = 'left' }: { eyebrow: string; title: string; children?: React.ReactNode; align?: 'left' | 'center' }) {
-  return (
-    <div className={`section-intro section-intro--${align}`}>
-      <p className="eyebrow">{eyebrow}</p>
-      <h2>{title}</h2>
-      {children && <div className="section-intro__body">{children}</div>}
-    </div>
   )
 }
 
@@ -128,38 +119,7 @@ function App() {
 
         <VisionSection />
 
-        <section className="community section section--woven" id="community" aria-labelledby="community-title">
-          <div className="section-wrap">
-            <div data-reveal="fade-up">
-              <SectionIntro eyebrow="04 — Our people" title="The people who keep the lights on.">
-                <p>{content.committee.intro} <strong>Term {content.committee.term}.</strong></p>
-              </SectionIntro>
-            </div>
-            <div className="committee-grid">
-              {content.committee.members.map((member, index) => (
-                <article className="committee-card" data-reveal="fade-up" data-delay={String(index % 4)} key={member.name}>
-                  <div className={`portrait portrait--${index % 4}`} aria-hidden="true"><span>{member.name.split(' ').map((part) => part[0]).slice(0, 2).join('')}</span></div>
-                  <div className="committee-card__body">
-                    <p className="committee-card__role">{member.role}</p>
-                    <h3>{member.name}</h3>
-                    <p className="committee-card__place">{member.hometown} <span>→</span> {member.uk_base}</p>
-                    <p>{member.bio}</p>
-                    <blockquote>“{member.quote}”</blockquote>
-                  </div>
-                </article>
-              ))}
-            </div>
-            <div className="voices">
-              {content.optional_extras.testimonials.map((testimonial, index) => <blockquote data-reveal="fade-up" data-delay={String(index)} key={testimonial.name}><p>“{testimonial.quote}”</p><footer><strong>{testimonial.name}</strong><span>{testimonial.context}</span></footer></blockquote>)}
-            </div>
-            <div className="get-involved" id="join" data-reveal="fade-up">
-              <div><p className="eyebrow eyebrow--gold">Find your place</p><h2>There’s room for you in the Rantau.</h2></div>
-              <div className="involved-grid">
-                {content.optional_extras.get_involved.map((item, index) => <button className="involved-card" type="button" onClick={() => showAction(index === 0 ? 'join' : index === 1 ? 'volunteer' : 'stall')} key={item.title}><span>0{index + 1}</span><strong>{item.title}</strong><p>{item.body}</p><i>↗</i></button>)}
-              </div>
-            </div>
-          </div>
-        </section>
+        <CommunitySection onAction={showAction} />
 
         <SongketDivider />
 
