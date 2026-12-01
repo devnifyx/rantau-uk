@@ -192,7 +192,7 @@ function CommunityCrowdSvg() {
       {/* Crossing festoon string lights with glowing bokeh */}
       <path d="M18 40Q172 102 318 28" stroke="#d7a43b" strokeWidth="1.15" opacity=".82" />
       <path d="M48 64Q186 116 318 62" stroke="#f4d98d" strokeWidth=".95" opacity=".68" />
-      <g filter="url(#gold-bloom)">
+      <g className="timeline__bulbs" filter="url(#gold-bloom)">
         <circle cx="56" cy="54" r="3.4" fill="#fff3ca" />
         <circle cx="92" cy="66" r="3.8" fill="#f4d98d" />
         <circle cx="132" cy="73" r="3.5" fill="#fff3ca" />
@@ -274,7 +274,7 @@ export function JourneySection() {
       </div>
 
       {/* Top-right cinematic London twilight skyline + flight arc */}
-      <div className="history__sky" aria-hidden="true">
+      <div className="history__sky" data-reveal="fade" aria-hidden="true">
         <img className="history__london" src={londonSky} alt="" />
         <svg className="history__flight" viewBox="0 0 920 340" fill="none">
           <path
@@ -316,7 +316,7 @@ export function JourneySection() {
       </div>
 
       <div className="section-wrap history__wrap">
-        <div className="history__intro">
+        <div className="history__intro" data-reveal="fade-up">
           <p className="eyebrow eyebrow--gold">02 — Our journey</p>
           <h2 id="history-title">
             From a kitchen table to a <em>nationwide network.</em>
@@ -325,7 +325,7 @@ export function JourneySection() {
           <span className="history__rule" aria-hidden="true" />
         </div>
 
-        <ol className="timeline">
+        <ol className="timeline" data-reveal="spine">
           {content.history.milestones.map((milestone, index) => {
             const isEven = index % 2 === 1
             const art = milestoneImages[index]
@@ -333,6 +333,7 @@ export function JourneySection() {
             return (
               <li
                 className={`timeline__item ${isEven ? 'timeline__item--navy' : 'timeline__item--cream'}`}
+                data-reveal={isEven ? 'timeline-right' : 'timeline-left'}
                 key={milestone.year}
               >
                 <div className="timeline__year">

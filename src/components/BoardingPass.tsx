@@ -1,6 +1,6 @@
 export function BoardingPass() {
   return (
-    <a className="boarding-pass" href="#festival" aria-label="Explore Festival Rantau 2027">
+    <a className="boarding-pass" data-reveal="ticket" href="#festival" aria-label="Explore Festival Rantau 2027">
       <div className="boarding-pass__ticket">
         <div className="boarding-pass__left">
           <svg

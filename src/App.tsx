@@ -1,10 +1,11 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import content from './data/content.json'
 import brandFlower from './assets/generated/brand-hibiscus.png'
 import heroJourney from './assets/generated/hero-journey-v2.png'
 import { BoardingPass } from './components/BoardingPass'
 import { AboutSection } from './components/AboutSection'
 import { JourneySection } from './components/JourneySection'
+import { useScrollReveal } from './hooks/useScrollReveal'
 
 type ActionName = 'tickets' | 'volunteer' | 'stall' | 'join' | null
 
@@ -45,10 +46,13 @@ function SectionIntro({ eyebrow, title, children, align = 'left' }: { eyebrow: s
 }
 
 function App() {
+  const shellRef = useRef<HTMLDivElement>(null)
   const [menuOpen, setMenuOpen] = useState(false)
   const [activeDay, setActiveDay] = useState(0)
   const [action, setAction] = useState<ActionName>(null)
   const [toast, setToast] = useState('')
+
+  useScrollReveal(shellRef)
 
   const showAction = (nextAction: Exclude<ActionName, null>) => {
     const messages = {
@@ -64,7 +68,7 @@ function App() {
   const closeMenu = () => setMenuOpen(false)
 
   return (
-    <div className="site-shell" id="top">
+    <div className="site-shell" id="top" ref={shellRef}>
       <header className="site-header">
         <a className="brand" href="#home" onClick={closeMenu} aria-label="Rantau UK home">
           <img className="brand__mark" src={brandFlower} alt="" />
@@ -103,15 +107,15 @@ function App() {
 
         <section className="showcase" aria-labelledby="showcase-title">
           <div className="showcase__inner">
-            <div className="showcase__heading">
+            <div className="showcase__heading" data-reveal="fade-up">
               <p className="eyebrow">Our Rantau</p>
               <h2 id="showcase-title">Community</h2>
             </div>
-            <div className="showcase__weave" aria-hidden="true" />
+            <div className="showcase__weave" data-reveal="weave" aria-hidden="true" />
             <div className="showcase__cards">
-              <article className="showcase-card showcase-card--songket"><div><h3>Culture</h3><i /></div><p>Share, celebrate and keep our Malaysian roots alive in the UK.</p></article>
-              <article className="showcase-card showcase-card--wood"><div><h3>People</h3><i /></div><p>A welcoming home for Malaysians from all walks of life.</p></article>
-              <article className="showcase-card showcase-card--batik"><div><h3>Opportunity</h3><i /></div><p>Connect, collaborate and grow together in the UK.</p></article>
+              <article className="showcase-card showcase-card--songket" data-reveal="fade-up" data-delay="0"><div><h3>Culture</h3><i /></div><p>Share, celebrate and keep our Malaysian roots alive in the UK.</p></article>
+              <article className="showcase-card showcase-card--wood" data-reveal="fade-up" data-delay="1"><div><h3>People</h3><i /></div><p>A welcoming home for Malaysians from all walks of life.</p></article>
+              <article className="showcase-card showcase-card--batik" data-reveal="fade-up" data-delay="2"><div><h3>Opportunity</h3><i /></div><p>Connect, collaborate and grow together in the UK.</p></article>
             </div>
             <BoardingPass />
           </div>
@@ -123,15 +127,17 @@ function App() {
 
         <section className="vision section section--cream" id="vision" aria-labelledby="vision-title">
           <div className="section-wrap">
-            <SectionIntro eyebrow="03 — What we stand for" title="A home away from home, made together." />
+            <div data-reveal="fade-up">
+              <SectionIntro eyebrow="03 — What we stand for" title="A home away from home, made together." />
+            </div>
             <div className="vision__statements">
-              <article><span>Vision</span><p>“{content.vision_mission.vision}”</p></article>
-              <article><span>Mission</span><p>{content.vision_mission.mission}</p></article>
+              <article data-reveal="fade-up" data-delay="0"><span>Vision</span><p>“{content.vision_mission.vision}”</p></article>
+              <article data-reveal="fade-up" data-delay="1"><span>Mission</span><p>{content.vision_mission.mission}</p></article>
             </div>
             <div className="commitment-grid">
-              {content.vision_mission.commitments.map((commitment, index) => <article className="commitment-card" key={commitment.title}><span className="commitment-card__number">0{index + 1}</span><h3>{commitment.title}</h3><p>{commitment.body}</p></article>)}
+              {content.vision_mission.commitments.map((commitment, index) => <article className="commitment-card" data-reveal="fade-up" data-delay={String(index)} key={commitment.title}><span className="commitment-card__number">0{index + 1}</span><h3>{commitment.title}</h3><p>{commitment.body}</p></article>)}
             </div>
-            <div className="values">
+            <div className="values" data-reveal="fade-up">
               <p className="eyebrow">The values we carry</p>
               {content.vision_mission.values.map((value) => <div className="value" key={value.name}><h3>{value.name}</h3><p>{value.meaning}</p></div>)}
             </div>
@@ -140,12 +146,14 @@ function App() {
 
         <section className="community section section--woven" id="community" aria-labelledby="community-title">
           <div className="section-wrap">
-            <SectionIntro eyebrow="04 — Our people" title="The people who keep the lights on.">
-              <p>{content.committee.intro} <strong>Term {content.committee.term}.</strong></p>
-            </SectionIntro>
+            <div data-reveal="fade-up">
+              <SectionIntro eyebrow="04 — Our people" title="The people who keep the lights on.">
+                <p>{content.committee.intro} <strong>Term {content.committee.term}.</strong></p>
+              </SectionIntro>
+            </div>
             <div className="committee-grid">
               {content.committee.members.map((member, index) => (
-                <article className="committee-card" key={member.name}>
+                <article className="committee-card" data-reveal="fade-up" data-delay={String(index % 4)} key={member.name}>
                   <div className={`portrait portrait--${index % 4}`} aria-hidden="true"><span>{member.name.split(' ').map((part) => part[0]).slice(0, 2).join('')}</span></div>
                   <div className="committee-card__body">
                     <p className="committee-card__role">{member.role}</p>
@@ -158,9 +166,9 @@ function App() {
               ))}
             </div>
             <div className="voices">
-              {content.optional_extras.testimonials.map((testimonial) => <blockquote key={testimonial.name}><p>“{testimonial.quote}”</p><footer><strong>{testimonial.name}</strong><span>{testimonial.context}</span></footer></blockquote>)}
+              {content.optional_extras.testimonials.map((testimonial, index) => <blockquote data-reveal="fade-up" data-delay={String(index)} key={testimonial.name}><p>“{testimonial.quote}”</p><footer><strong>{testimonial.name}</strong><span>{testimonial.context}</span></footer></blockquote>)}
             </div>
-            <div className="get-involved" id="join">
+            <div className="get-involved" id="join" data-reveal="fade-up">
               <div><p className="eyebrow eyebrow--gold">Find your place</p><h2>There’s room for you in the Rantau.</h2></div>
               <div className="involved-grid">
                 {content.optional_extras.get_involved.map((item, index) => <button className="involved-card" type="button" onClick={() => showAction(index === 0 ? 'join' : index === 1 ? 'volunteer' : 'stall')} key={item.title}><span>0{index + 1}</span><strong>{item.title}</strong><p>{item.body}</p><i>↗</i></button>)}
@@ -173,7 +181,7 @@ function App() {
 
         <section className="festival section section--festival" id="festival" aria-labelledby="festival-title">
           <div className="section-wrap">
-            <div className="festival__masthead">
+            <div className="festival__masthead" data-reveal="fade-up">
               <div>
                 <p className="eyebrow eyebrow--gold">{content.flagship_event.edition}</p>
                 <h2 id="festival-title">{content.flagship_event.name}</h2>
@@ -181,25 +189,25 @@ function App() {
               </div>
               <div className="festival__date"><span>{content.flagship_event.dates.display}</span><strong>{content.flagship_event.hours}</strong><small>{content.flagship_event.dates.timezone}</small></div>
             </div>
-            <p className="festival__description">{content.flagship_event.description}</p>
-            <div className="festival__venue"><span>⌖</span><p><strong>{content.flagship_event.venue}</strong><small>Illustrated location — no real map used</small></p></div>
-            <div className="fact-strip fact-strip--festival" aria-label="Last year at Festival Rantau">
+            <p className="festival__description" data-reveal="fade-up">{content.flagship_event.description}</p>
+            <div className="festival__venue" data-reveal="fade-up"><span>⌖</span><p><strong>{content.flagship_event.venue}</strong><small>Illustrated location — no real map used</small></p></div>
+            <div className="fact-strip fact-strip--festival" data-reveal="fade-up" aria-label="Last year at Festival Rantau">
               {content.flagship_event.last_year.map((fact) => <div className="fact" key={fact.label}><strong>{fact.value}</strong><span>{fact.label}</span></div>)}
             </div>
             <div className="festival-highlights">
-              {content.flagship_event.highlights.map((highlight, index) => <article key={highlight.title}><span>0{index + 1}</span><h3>{highlight.title}</h3><p>{highlight.body}</p></article>)}
+              {content.flagship_event.highlights.map((highlight, index) => <article data-reveal="fade-up" data-delay={String(index % 3)} key={highlight.title}><span>0{index + 1}</span><h3>{highlight.title}</h3><p>{highlight.body}</p></article>)}
             </div>
             <div className="festival__lower-grid">
-              <div className="programme">
+              <div className="programme" data-reveal="fade-up">
                 <div className="programme__heading"><p className="eyebrow">Programme</p><h3>Two days, countless reasons to stay.</h3></div>
                 <div className="programme__tabs" role="tablist" aria-label="Festival programme days">
                   {content.flagship_event.programme.map((day, index) => <button type="button" role="tab" aria-selected={activeDay === index} key={day.day} onClick={() => setActiveDay(index)}>{day.day}</button>)}
                 </div>
-                <ol className="programme__list">
+                <ol className="programme__list" key={activeDay}>
                   {content.flagship_event.programme[activeDay].items.map((item) => <li key={`${item.time}-${item.title}`}><time>{item.time}</time><span>{item.title}</span></li>)}
                 </ol>
               </div>
-              <div className="tickets" id="tickets">
+              <div className="tickets" id="tickets" data-reveal="fade-up" data-delay="1">
                 <p className="eyebrow">Your pass</p><h3>Come for the taste of home.</h3>
                 {content.flagship_event.tickets.map((ticket) => <div className="ticket" key={ticket.type}><span>{ticket.type}</span><strong>{ticket.price}</strong></div>)}
                 <button type="button" className="button button--terracotta" onClick={() => showAction('tickets')}>{content.flagship_event.ctas[0].label} <span>↗</span></button>
@@ -215,7 +223,7 @@ function App() {
 
       <footer className="site-footer" id="contact">
         <div className="site-footer__top">
-          <div><p className="eyebrow eyebrow--gold">Arrival: home</p><h2>You’ve arrived.</h2><p>Wherever you began, there’s a place for you here.</p></div>
+          <div data-reveal="fade-up"><p className="eyebrow eyebrow--gold">Arrival: home</p><h2>You’ve arrived.</h2><p>Wherever you began, there’s a place for you here.</p></div>
           <WauMark className="footer__wau" />
         </div>
         <div className="site-footer__info">

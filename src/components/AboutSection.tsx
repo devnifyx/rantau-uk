@@ -2,6 +2,7 @@ import content from '../data/content.json'
 import aboutWestminster from '../assets/generated/about-westminster.jpg'
 import aboutHibiscus from '../assets/generated/about-hibiscus.png'
 import aboutWau from '../assets/generated/about-wau.png'
+import { CountUpNumber } from './CountUpNumber'
 import {
   FactIcon,
   HibiscusCrest,
@@ -43,11 +44,11 @@ export function AboutSection() {
 
       <div className="about__inner">
         <div className="about__grid">
-          <div className="about__backdrop" aria-hidden="true">
+          <div className="about__backdrop" data-reveal="fade" aria-hidden="true">
             <img className="about__westminster" src={aboutWestminster} alt="" />
           </div>
 
-          <div className="about__copy">
+          <div className="about__copy" data-reveal="fade-up">
             <p className="about__eyebrow">
               <span className="about__eyebrow-rule" aria-hidden="true" />
               <span>01 — A network with heart</span>
@@ -75,7 +76,7 @@ export function AboutSection() {
             <p className="about__description">{content.about.description}</p>
           </div>
 
-          <aside className="about__chapters" aria-labelledby="chapters-title">
+          <aside className="about__chapters" data-reveal="slide-left" aria-labelledby="chapters-title">
             <SongketCorner className="about__chapters-corner about__chapters-corner--tr" />
             <SongketCorner className="about__chapters-corner about__chapters-corner--br" />
 
@@ -89,8 +90,8 @@ export function AboutSection() {
             </h3>
 
             <ul>
-              {content.about.chapters.map((chapter) => (
-                <li key={chapter}>
+              {content.about.chapters.map((chapter, index) => (
+                <li key={chapter} data-delay={String(index)}>
                   <MapPinIcon />
                   <span>{chapter}</span>
                 </li>
@@ -98,14 +99,14 @@ export function AboutSection() {
             </ul>
           </aside>
 
-          <div className="about__foreground" aria-hidden="true">
+          <div className="about__foreground" data-reveal="fade" aria-hidden="true">
             <div className="about__hibiscus-frame">
               <img className="about__hibiscus" src={aboutHibiscus} alt="" />
             </div>
           </div>
         </div>
 
-        <div className="fact-strip fact-strip--about" aria-label="Rantau UK key facts">
+        <div className="fact-strip fact-strip--about" data-reveal="fade-up" aria-label="Rantau UK key facts">
           <SongketCorner className="fact-strip__corner fact-strip__corner--left" />
           <SongketCorner className="fact-strip__corner fact-strip__corner--right" />
 
@@ -113,7 +114,9 @@ export function AboutSection() {
             <div className="fact" key={fact.label}>
               <FactIcon index={index} />
               <div className="fact__text">
-                <strong>{fact.value}</strong>
+                <strong>
+                  <CountUpNumber value={fact.value} startFrom={index === 0 ? 1980 : 0} />
+                </strong>
                 <span>{fact.label}</span>
               </div>
             </div>
