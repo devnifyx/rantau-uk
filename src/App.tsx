@@ -4,6 +4,7 @@ import brandFlower from './assets/generated/brand-hibiscus.png'
 import heroJourney from './assets/generated/hero-journey-v2.png'
 import { BoardingPass } from './components/BoardingPass'
 import { AboutSection } from './components/AboutSection'
+import { JourneySection } from './components/JourneySection'
 
 type ActionName = 'tickets' | 'volunteer' | 'stall' | 'join' | null
 
@@ -118,25 +119,7 @@ function App() {
 
         <AboutSection />
 
-        <section className="history section section--ink" id="journey" aria-labelledby="history-title">
-          <div className="section-wrap">
-            <SectionIntro eyebrow="02 — Our journey" title="From a kitchen table to a nationwide network.">
-              <p>{content.history.intro}</p>
-            </SectionIntro>
-            <ol className="timeline">
-              {content.history.milestones.map((milestone, index) => (
-                <li className="timeline__item" key={milestone.year}>
-                  <div className="timeline__year">{milestone.year}</div>
-                  <article>
-                    <span className="timeline__index">0{index + 1}</span>
-                    <h3>{milestone.title}</h3>
-                    <p>{milestone.body}</p>
-                  </article>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
+        <JourneySection />
 
         <section className="vision section section--cream" id="vision" aria-labelledby="vision-title">
           <div className="section-wrap">
