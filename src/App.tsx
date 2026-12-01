@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import content from './data/content.json'
+import brandFlower from './assets/generated/brand-hibiscus.png'
 import heroJourney from './assets/generated/hero-journey-v2.png'
 
 type ActionName = 'tickets' | 'volunteer' | 'stall' | 'join' | null
@@ -61,14 +62,9 @@ function App() {
 
   return (
     <div className="site-shell" id="top">
-      <div className="demo-banner" role="note">
-        <span>Demo content — fictional organisation</span>
-        <span className="demo-banner__detail">WEB ’26 virtual hackathon</span>
-      </div>
-
       <header className="site-header">
         <a className="brand" href="#home" onClick={closeMenu} aria-label="Rantau UK home">
-          <span className="brand__mark">✿</span>
+          <img className="brand__mark" src={brandFlower} alt="" />
           <span>Rantau UK <em>’26</em></span>
         </a>
         <button className="menu-button" type="button" aria-expanded={menuOpen} aria-controls="site-nav" onClick={() => setMenuOpen(!menuOpen)}>
