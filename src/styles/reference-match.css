@@ -440,10 +440,12 @@
 }
 
 .about__wau {
-  width: clamp(3.8rem, 5.8vw, 5.1rem);
+  width: clamp(3.9rem, 5.6vw, 5.2rem);
   height: auto;
+  display: block;
   flex: 0 0 auto;
-  transform: translateY(-.15rem);
+  mix-blend-mode: multiply;
+  transform: translateY(-.2rem);
 }
 
 .about__full-name {

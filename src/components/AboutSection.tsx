@@ -1,6 +1,7 @@
 import content from '../data/content.json'
 import aboutWestminster from '../assets/generated/about-westminster.jpg'
 import aboutHibiscus from '../assets/generated/about-hibiscus.png'
+import aboutWau from '../assets/generated/about-wau.png'
 import {
   FactIcon,
   HibiscusCrest,
@@ -8,7 +9,6 @@ import {
   MapPinIcon,
   SongketCorner,
   SongketRailSvg,
-  WauInlineMark,
 } from './AboutIcons'
 
 function renderLeadMeaning(meaning: string) {
@@ -58,7 +58,7 @@ export function AboutSection() {
               <h2 id="about-title" className="about__title">
                 Rantau <span>UK</span>
               </h2>
-              <WauInlineMark />
+              <img className="about__wau" src={aboutWau} alt="" aria-hidden="true" />
             </div>
 
             <p className="about__full-name">

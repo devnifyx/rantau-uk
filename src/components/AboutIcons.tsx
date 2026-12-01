@@ -48,40 +48,6 @@ export function SongketRailSvg() {
   )
 }
 
-export function WauInlineMark() {
-  return (
-    <svg className="about__wau" viewBox="0 0 120 96" fill="none" aria-hidden="true">
-      <g transform="rotate(-14 60 48)" stroke="#b57d26" strokeLinecap="round" strokeLinejoin="round">
-        {/* Top pointed crown */}
-        <path d="M60 8l5 12h-10l5-12Z" fill="#d7a43b" fillOpacity=".24" strokeWidth="1.4" />
-        {/* Upper swept wings */}
-        <path
-          d="M60 18C42 22 22 30 10 47c15 7 32 5 50-4 18 9 35 11 50 4C98 30 78 22 60 18Z"
-          fill="#d7a43b"
-          fillOpacity=".15"
-          strokeWidth="1.6"
-        />
-        {/* Lower moon body */}
-        <path
-          d="M60 18c-13 12-19 27-19 42 0 16 7 29 19 36 12-7 19-20 19-36 0-15-6-30-19-42Z"
-          fill="#d7a43b"
-          fillOpacity=".18"
-          strokeWidth="1.6"
-        />
-        {/* Decorative internal filigree */}
-        <path d="M60 18v78" strokeWidth="1.2" />
-        <path d="M18 46c13 5 27 6 42 2 15 4 29 3 42-2" strokeWidth="1" opacity=".85" />
-        <path d="M32 33c8 8 17 13 28 15 11-2 20-7 28-15" strokeWidth=".95" opacity=".75" />
-        <path d="M46 61c5-5 10-7 14-7s9 2 14 7c-5 5-10 7-14 7s-9-2-14-7Z" strokeWidth=".95" opacity=".8" />
-        <circle cx="60" cy="37" r="4" fill="#d7a43b" fillOpacity=".25" strokeWidth="1.1" />
-        {/* Wingtip & tail tassels */}
-        <path d="M12 48l-4 11m4-11l-1 12m97-12l4 11m-4-11l1 12" strokeWidth="1" opacity=".85" />
-        <path d="M60 96c-6 4-13 6-19 6m19-6c6 4 13 6 19 6m-19-6c-2 5-5 8-9 10m9-10c2 5 5 8 9 10" strokeWidth="1.15" />
-      </g>
-    </svg>
-  )
-}
-
 export function SongketCorner({ className = '' }: { className?: string }) {
   return (
     <svg className={className} viewBox="0 0 120 120" fill="none" aria-hidden="true">
