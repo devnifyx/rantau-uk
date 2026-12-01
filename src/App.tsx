@@ -3,6 +3,7 @@ import content from './data/content.json'
 import brandFlower from './assets/generated/brand-hibiscus.png'
 import heroJourney from './assets/generated/hero-journey-v2.png'
 import { BoardingPass } from './components/BoardingPass'
+import { AboutSection } from './components/AboutSection'
 
 type ActionName = 'tickets' | 'volunteer' | 'stall' | 'join' | null
 
@@ -115,23 +116,7 @@ function App() {
           </div>
         </section>
 
-        <section className="about section section--cream" id="about" aria-labelledby="about-title">
-          <div className="about__copy">
-            <SectionIntro eyebrow="01 — A network with heart" title={content.about.name}>
-              <p className="about__full-name">{content.about.full_name} <span>·</span> {content.about.full_name_malay} <span>·</span> {content.about.based_in}</p>
-              <p className="lead">{content.about.name_meaning}</p>
-              <p>{content.about.description}</p>
-            </SectionIntro>
-          </div>
-          <aside className="about__chapters" aria-labelledby="chapters-title">
-            <p className="eyebrow" id="chapters-title">Across the country</p>
-            <h3>Seven chapters, one shared sense of home.</h3>
-            <ul>{content.about.chapters.map((chapter) => <li key={chapter}><span>✦</span>{chapter}</li>)}</ul>
-          </aside>
-          <div className="fact-strip fact-strip--about" aria-label="Rantau UK key facts">
-            {content.about.key_facts.map((fact) => <div className="fact" key={fact.label}><strong>{fact.value}</strong><span>{fact.label}</span></div>)}
-          </div>
-        </section>
+        <AboutSection />
 
         <section className="history section section--ink" id="journey" aria-labelledby="history-title">
           <div className="section-wrap">
