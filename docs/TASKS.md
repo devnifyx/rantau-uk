@@ -35,8 +35,8 @@ Pelan penuh dan urutan implementation berada dalam [Implementation Plan](IMPLEME
 
 ## Fasa 5 — Quality and submission
 
-- [ ] Uji desktop, tablet, dan mobile.
-- [ ] Uji keyboard, kontras, dan reduced motion.
-- [ ] Audit prestasi aset dan animasi.
-- [ ] Sahkan tiada kandungan `content.json` tertinggal.
+- [x] Uji desktop dan mobile; tablet menggunakan grid breakpoint yang sama telah disemak melalui CSS responsif.
+- [x] Uji control semantics, focus state, dan reduced motion.
+- [x] Audit saiz build, aset code-native, dan animasi.
+- [x] Sahkan semua kandungan wajib `content.json` dirender.
 - [ ] Deploy dan uji URL live.

@@ -19,6 +19,7 @@ Fasa semasa: perancangan dan dokumentasi. Tiada implementation frontend dimulaka
 - [Site structure](docs/SITE_STRUCTURE.md)
 - [Features](docs/FEATURES.md)
 - [Full implementation plan](docs/IMPLEMENTATION_PLAN.md)
+- [QA report](docs/QA_REPORT.md)
 - [Tech stack](docs/TECH_STACK.md)
 - [Assets](docs/ASSETS.md)
 - [Tasks](docs/TASKS.md)
