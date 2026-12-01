@@ -263,11 +263,11 @@ src/
 
 ## 10. Urutan kerja seterusnya
 
-1. Audit `content.json`.
-2. Muktamadkan stack dan bootstrap app.
-3. Kemas kini content mapping + sitemap mengikut data sebenar.
-4. Bina foundation responsif.
-5. Bina seksyen menggunakan kandungan sebenar.
-6. Tambah heritage visual.
-7. Tambah motion dan reduced-motion fallback.
-8. Uji, optimize, deploy, dan buat audit akhir.
+1. [x] Audit `content.json`.
+2. [x] Muktamadkan stack dan bootstrap app.
+3. [ ] Kemas kini content mapping + sitemap mengikut data sebenar.
+4. [ ] Bina foundation responsif.
+5. [ ] Bina seksyen menggunakan kandungan sebenar.
+6. [ ] Tambah heritage visual.
+7. [ ] Tambah motion dan reduced-motion fallback.
+8. [ ] Uji, optimize, deploy, dan buat audit akhir.

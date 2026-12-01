@@ -6,24 +6,32 @@ Pelan penuh dan urutan implementation berada dalam [Implementation Plan](IMPLEME
 
 - [x] Dokumentasikan arah kreatif dan keperluan hackathon.
 - [x] Baca dan audit struktur `content.json`.
-- [ ] Kenal pasti stack/projek sedia ada atau bootstrap frontend.
+- [x] Kenal pasti stack/projek sedia ada atau bootstrap frontend.
 - [x] Senaraikan aset yang perlu dihasilkan/digantikan dengan treatment grafik.
 
-## Fasa 2 — Experience design
+## Fasa 2 — Technical setup
+
+- [x] Pilih React + TypeScript + Vite sebagai stack frontend statik.
+- [x] Bootstrap app tanpa menindih dokumentasi projek.
+- [x] Sediakan struktur `components`, `sections`, `data`, `assets`, dan `styles`.
+- [x] Konfigurasi production build dan reduced-motion baseline.
+- [x] Jalankan production build dengan berjaya.
+
+## Fasa 3 — Experience design
 
 - [ ] Bentuk sitemap akhir daripada kandungan sebenar.
 - [ ] Tentukan token warna, type scale, spacing, dan komponen.
 - [ ] Reka naratif motion dan reduced-motion fallback.
 - [ ] Semak kandungan wajib dengan pemilik projek.
 
-## Fasa 3 — Build
+## Fasa 4 — Build
 
 - [ ] Bangunkan layout responsif dan komponen.
 - [ ] Masukkan semua kandungan `content.json`.
 - [ ] Implementasikan motion yang ringan.
 - [ ] Tambah pautan penaja dan metadata asas.
 
-## Fasa 4 — Quality and submission
+## Fasa 5 — Quality and submission
 
 - [ ] Uji desktop, tablet, dan mobile.
 - [ ] Uji keyboard, kontras, dan reduced motion.
