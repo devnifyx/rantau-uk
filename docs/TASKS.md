@@ -5,9 +5,9 @@ Pelan penuh dan urutan implementation berada dalam [Implementation Plan](IMPLEME
 ## Fasa 1 — Discovery
 
 - [x] Dokumentasikan arah kreatif dan keperluan hackathon.
-- [ ] Baca dan audit struktur `content.json`.
+- [x] Baca dan audit struktur `content.json`.
 - [ ] Kenal pasti stack/projek sedia ada atau bootstrap frontend.
-- [ ] Senaraikan aset rasmi yang boleh digunakan.
+- [x] Senaraikan aset yang perlu dihasilkan/digantikan dengan treatment grafik.
 
 ## Fasa 2 — Experience design
 
