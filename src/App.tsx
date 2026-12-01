@@ -7,6 +7,7 @@ import { AboutSection } from './components/AboutSection'
 import { JourneySection } from './components/JourneySection'
 import { VisionSection } from './components/VisionSection'
 import { CommunitySection } from './components/CommunitySection'
+import { FestivalSection } from './components/FestivalSection'
 import { useScrollReveal } from './hooks/useScrollReveal'
 
 type ActionName = 'tickets' | 'volunteer' | 'stall' | 'join' | null
@@ -40,7 +41,6 @@ function WauMark({ className = '' }: { className?: string }) {
 function App() {
   const shellRef = useRef<HTMLDivElement>(null)
   const [menuOpen, setMenuOpen] = useState(false)
-  const [activeDay, setActiveDay] = useState(0)
   const [action, setAction] = useState<ActionName>(null)
   const [toast, setToast] = useState('')
 
@@ -123,46 +123,7 @@ function App() {
 
         <SongketDivider />
 
-        <section className="festival section section--festival" id="festival" aria-labelledby="festival-title">
-          <div className="section-wrap">
-            <div className="festival__masthead" data-reveal="fade-up">
-              <div>
-                <p className="eyebrow eyebrow--gold">{content.flagship_event.edition}</p>
-                <h2 id="festival-title">{content.flagship_event.name}</h2>
-                <p className="festival__tagline">{content.flagship_event.tagline}</p>
-              </div>
-              <div className="festival__date"><span>{content.flagship_event.dates.display}</span><strong>{content.flagship_event.hours}</strong><small>{content.flagship_event.dates.timezone}</small></div>
-            </div>
-            <p className="festival__description" data-reveal="fade-up">{content.flagship_event.description}</p>
-            <div className="festival__venue" data-reveal="fade-up"><span>⌖</span><p><strong>{content.flagship_event.venue}</strong><small>Illustrated location — no real map used</small></p></div>
-            <div className="fact-strip fact-strip--festival" data-reveal="fade-up" aria-label="Last year at Festival Rantau">
-              {content.flagship_event.last_year.map((fact) => <div className="fact" key={fact.label}><strong>{fact.value}</strong><span>{fact.label}</span></div>)}
-            </div>
-            <div className="festival-highlights">
-              {content.flagship_event.highlights.map((highlight, index) => <article data-reveal="fade-up" data-delay={String(index % 3)} key={highlight.title}><span>0{index + 1}</span><h3>{highlight.title}</h3><p>{highlight.body}</p></article>)}
-            </div>
-            <div className="festival__lower-grid">
-              <div className="programme" data-reveal="fade-up">
-                <div className="programme__heading"><p className="eyebrow">Programme</p><h3>Two days, countless reasons to stay.</h3></div>
-                <div className="programme__tabs" role="tablist" aria-label="Festival programme days">
-                  {content.flagship_event.programme.map((day, index) => <button type="button" role="tab" aria-selected={activeDay === index} key={day.day} onClick={() => setActiveDay(index)}>{day.day}</button>)}
-                </div>
-                <ol className="programme__list" key={activeDay}>
-                  {content.flagship_event.programme[activeDay].items.map((item) => <li key={`${item.time}-${item.title}`}><time>{item.time}</time><span>{item.title}</span></li>)}
-                </ol>
-              </div>
-              <div className="tickets" id="tickets" data-reveal="fade-up" data-delay="1">
-                <p className="eyebrow">Your pass</p><h3>Come for the taste of home.</h3>
-                {content.flagship_event.tickets.map((ticket) => <div className="ticket" key={ticket.type}><span>{ticket.type}</span><strong>{ticket.price}</strong></div>)}
-                <button type="button" className="button button--terracotta" onClick={() => showAction('tickets')}>{content.flagship_event.ctas[0].label} <span>↗</span></button>
-              </div>
-            </div>
-            <div className="festival__actions">
-              <button type="button" onClick={() => showAction('volunteer')}>{content.flagship_event.ctas[1].label} <span>→</span></button>
-              <button type="button" onClick={() => showAction('stall')}>{content.flagship_event.ctas[2].label} <span>→</span></button>
-            </div>
-          </div>
-        </section>
+        <FestivalSection onAction={showAction} />
       </main>
 
       <footer className="site-footer" id="contact">

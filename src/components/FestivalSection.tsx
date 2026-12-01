@@ -1,0 +1,462 @@
+import { useState } from 'react';
+import content from '../data/content.json';
+import { CountUpNumber } from './CountUpNumber';
+import { MapPinIcon } from './AboutIcons';
+import songketPanelImg from '../assets/generated/songket-panel.webp';
+import songketNavyGoldImg from '../assets/generated/songket-navy-gold.webp';
+import hibiscusImg from '../assets/generated/about-hibiscus.png';
+import watermarkHibiscusImg from '../assets/generated/brand-hibiscus.png';
+import londonSkyImg from '../assets/generated/journey-london-sky.webp';
+
+export type FestivalAction = 'tickets' | 'volunteer' | 'stall' | 'join';
+
+interface FestivalSectionProps {
+  onAction: (action: FestivalAction) => void;
+}
+
+function FestivalStatIcon({ kind }: { kind: string }) {
+  const lower = kind.toLowerCase();
+  if (lower.includes('visitor')) {
+    return (
+      <svg viewBox="0 0 40 36" fill="none" aria-hidden="true">
+        <circle cx="20" cy="11.5" r="4.8" stroke="currentColor" strokeWidth="1.9" />
+        <path d="M11.5 29c.5-4.9 4-8.2 8.5-8.2s8 3.3 8.5 8.2" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" />
+        <circle cx="9.8" cy="14.5" r="3.4" stroke="currentColor" strokeWidth="1.6" />
+        <path d="M3.5 28.5c.3-3.6 2.7-6 6-6.2" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+        <circle cx="30.2" cy="14.5" r="3.4" stroke="currentColor" strokeWidth="1.6" />
+        <path d="M36.5 28.5c-.3-3.6-2.7-6-6-6.2" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+      </svg>
+    );
+  }
+  if (lower.includes('stall')) {
+    return (
+      <svg viewBox="0 0 40 36" fill="none" aria-hidden="true">
+        <path d="M7.5 13.5 10.5 6.5h19l3 7" stroke="currentColor" strokeWidth="1.9" strokeLinejoin="round" />
+        <path d="M7 13.5c0 2.5 2.2 4 4.3 4s4.3-1.5 4.3-4c0 2.5 2.2 4 4.4 4s4.4-1.5 4.4-4c0 2.5 2.1 4 4.3 4s4.3-1.5 4.3-4" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
+        <path d="M9.5 17.5V30h21V17.5M6.5 30h27" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" />
+        <rect x="14.5" y="21.5" width="11" height="8.5" rx="1" stroke="currentColor" strokeWidth="1.6" />
+      </svg>
+    );
+  }
+  if (lower.includes('performance')) {
+    return (
+      <svg viewBox="0 0 40 36" fill="none" aria-hidden="true">
+        <path d="M7 8.5c4.5 1.5 9.5 1.5 14 0v10.2c0 5-3.2 8.7-7 9.8-3.8-1.1-7-4.8-7-9.8V8.5Z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
+        <path d="M11 14.5h2M15.5 14.5h2M11.5 19.5c1.6 1.5 3.4 1.5 5 0" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+        <path d="M21 12.2c4 1.3 8.5 1.3 12.5 0v8.9c0 4.6-2.9 7.9-6.3 8.9-3.4-1-6.2-4.3-6.2-8.9v-8.9Z" fill="#fffaf0" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
+        <path d="M24.2 17.8h1.8M28.5 17.8h1.8M25 23.2c1.4-1.3 3-1.3 4.4 0" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+      </svg>
+    );
+  }
+  return (
+    <svg viewBox="0 0 40 36" fill="none" aria-hidden="true">
+      <path d="M20 31s-11-6.7-11-15.2a6.4 6.4 0 0 1 11-4.3 6.4 6.4 0 0 1 11 4.3C31 24.3 20 31 20 31Z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
+      <path d="M13.5 18.2 17 21.6l3-2.6 3.1 2.7 3.4-3.3" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M16.5 14.8h7" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function HighlightIcon({ index }: { index: number }) {
+  switch (index) {
+    case 0:
+      return (
+        <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <path d="M6 17h20a10 10 0 0 1-20 0Z" stroke="currentColor" strokeWidth="1.6" />
+          <path d="M11 26.5h10M11 9.5c0-1.5 1-2 1-3.5M16 9.5c0-1.5 1-2 1-3.5M21 9.5c0-1.5 1-2 1-3.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+          <path d="M19 14.5 26 9M21.5 16l5-3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+        </svg>
+      );
+    case 1:
+      return (
+        <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <path d="M5 10.5c5.5-2.5 16.5-2.5 22 0v14.5H5V10.5Z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
+          <path d="M5 12c3.5 2 5 6 5 13M27 12c-3.5 2-5 6-5 13M16 14v5M13.5 21.5a2.5 2.5 0 1 1 2.5-2.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+        </svg>
+      );
+    case 2:
+      return (
+        <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <path d="M16 5.5c4.5 3.6 7 7 7 10.2 0 2.5-2.1 4.2-4.6 4.2-1.1 0-1.9-.4-2.4-1.1-.5.7-1.3 1.1-2.4 1.1-2.5 0-4.6-1.7-4.6-4.2 0-3.2 2.5-6.6 7-10.2Z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
+          <path d="M16 19.5c2 3.2 2 5.7 0 8.5M10 15.5c2 .6 9.9.6 12 0" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+        </svg>
+      );
+    case 3:
+      return (
+        <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect x="12.5" y="5.5" width="7" height="11" rx="3.5" stroke="currentColor" strokeWidth="1.6" />
+          <path d="M9.5 14a6.5 6.5 0 0 0 13 0M16 20.5v5.5M11.5 26h9" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+        </svg>
+      );
+    default:
+      return (
+        <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <path d="M4.5 9.5c7 4.2 16 4.2 23 0" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+          <circle cx="9" cy="15" r="2.6" stroke="currentColor" strokeWidth="1.5" />
+          <circle cx="16" cy="17.5" r="2.6" stroke="currentColor" strokeWidth="1.5" />
+          <circle cx="23" cy="15" r="2.6" stroke="currentColor" strokeWidth="1.5" />
+          <path d="M9 12.2v-1M16 14.5v-1.2M23 12.2v-1M6.5 26.5h19" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+        </svg>
+      );
+  }
+}
+
+function DateCardIcon({ kind }: { kind: 'calendar' | 'clock' | 'pin' }) {
+  if (kind === 'calendar') {
+    return (
+      <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <rect x="3" y="4.2" width="14" height="12.8" rx="2.2" stroke="currentColor" strokeWidth="1.5" />
+        <path d="M3 8.2h14M6.8 2.6v3M13.2 2.6v3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+      </svg>
+    );
+  }
+  if (kind === 'clock') {
+    return (
+      <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <circle cx="10" cy="10" r="7" stroke="currentColor" strokeWidth="1.5" />
+        <path d="M10 6.2V10l2.6 1.8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    );
+  }
+  return (
+    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+      <path d="M10 17.2s5-4.8 5-9a5 5 0 0 0-10 0c0 4.2 5 9 5 9Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+      <circle cx="10" cy="8.2" r="1.8" stroke="currentColor" strokeWidth="1.5" />
+    </svg>
+  );
+}
+
+function LondonSkylineIllustration() {
+  return (
+    <svg
+      className="festival__skyline-svg"
+      viewBox="0 0 760 220"
+      fill="none"
+      preserveAspectRatio="xMidYMax meet"
+      aria-hidden="true"
+    >
+      <defs>
+        <linearGradient id="westminsterGold" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stopColor="#d7a43b" stopOpacity="0.25" />
+          <stop offset="35%" stopColor="#f4d98d" stopOpacity="0.88" />
+          <stop offset="85%" stopColor="#e8ba58" stopOpacity="0.92" />
+          <stop offset="100%" stopColor="#d7a43b" stopOpacity="0.45" />
+        </linearGradient>
+        <linearGradient id="westminsterFill" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stopColor="#f4d98d" stopOpacity="0.22" />
+          <stop offset="100%" stopColor="#0b1033" stopOpacity="0.05" />
+        </linearGradient>
+      </defs>
+
+      {/* Left Palace of Westminster wing & Victoria Tower */}
+      <g stroke="url(#westminsterGold)" strokeWidth="1.35" strokeLinejoin="round">
+        <path
+          d="M42 178V142l6-8 6 8v36M54 146h54v32M72 146v-16l5-6 5 6v16M108 178v-68l3-10 2-12 2 12 3 10v68"
+          fill="url(#westminsterFill)"
+        />
+        <path
+          d="M118 144h184v34M138 144v-12l3-8 3 8v12M166 144v-18l4-8 4 8v18M204 144v-28l4-10 4 10v28M244 144v-16l4-7 4 7v16M278 144v-12l3-7 3 7v12"
+          fill="url(#westminsterFill)"
+        />
+        {/* Arcade windows rhythm */}
+        <path
+          d="M62 156v14M70 156v14M88 156v14M96 156v14M126 154v16M136 154v16M146 154v16M156 154v16M178 154v16M188 154v16M198 154v16M216 154v16M226 154v16M236 154v16M258 154v16M268 154v16M288 154v16M296 154v16"
+          strokeOpacity="0.72"
+        />
+        <path d="M118 151h184M118 164h184" strokeOpacity="0.55" />
+      </g>
+
+      {/* Big Ben / Elizabeth Tower */}
+      <g stroke="url(#westminsterGold)" strokeWidth="1.5" strokeLinejoin="round">
+        <path
+          d="M304 178V76h24v102M302 76h28l-2-10h-24l-2 10ZM305 66l3-22h16l3 22M309 44l7-24 7 24M316 20V8"
+          fill="url(#westminsterFill)"
+        />
+        {/* Glowing Clock Dial */}
+        <circle cx="316" cy="94" r="9.5" fill="#f4d98d" fillOpacity="0.2" stroke="#f7e3a8" strokeWidth="1.6" />
+        <path d="M316 88.5V94l3.5 2.2" stroke="#fff6db" strokeWidth="1.4" strokeLinecap="round" />
+        <path d="M308 112v58M313 112v58M319 112v58M324 112v58" strokeOpacity="0.65" />
+        <path d="M304 109h24M304 128h24" strokeOpacity="0.6" />
+      </g>
+
+      {/* Westminster Bridge arches spanning right */}
+      <g stroke="url(#westminsterGold)" strokeWidth="1.45" strokeLinejoin="round">
+        <path d="M332 150h396M332 156h396M332 178h396" strokeOpacity="0.88" />
+        <path d="M342 178c10-20 42-20 52 0M408 178c12-22 50-22 62 0M484 178c12-22 50-22 62 0M560 178c12-22 50-22 62 0M636 178c10-20 42-20 52 0" />
+        {/* Bridge piers and Victorian streetlamps */}
+        <path d="M401 150v28M477 150v28M553 150v28M629 150v28" />
+        <path d="M372 150v-11M442 150v-11M518 150v-11M594 150v-11M668 150v-11" strokeOpacity="0.85" />
+        <circle cx="372" cy="137" r="2" fill="#f4d98d" stroke="none" />
+        <circle cx="442" cy="137" r="2" fill="#f4d98d" stroke="none" />
+        <circle cx="518" cy="137" r="2" fill="#f4d98d" stroke="none" />
+        <circle cx="594" cy="137" r="2" fill="#f4d98d" stroke="none" />
+        <circle cx="668" cy="137" r="2" fill="#f4d98d" stroke="none" />
+      </g>
+
+      {/* Thames reflection ripples */}
+      <g stroke="#f4d98d" strokeLinecap="round" strokeOpacity="0.34" strokeWidth="1.1">
+        <path d="M84 186h210M130 193h165M294 186h64M304 193h48M310 200h34M416 186h196M448 193h140" />
+      </g>
+    </svg>
+  );
+}
+
+export function FestivalSection({ onAction }: FestivalSectionProps) {
+  const [activeDay, setActiveDay] = useState(0);
+  const festival = content.flagship_event;
+  const stats = festival.last_year;
+
+  return (
+    <section
+      className="festival section section--festival"
+      id="festival"
+      aria-labelledby="festival-title"
+    >
+      <div className="festival__hero-zone">
+        <div
+          className="festival__twilight-bg"
+          style={{ backgroundImage: `url(${londonSkyImg})` }}
+          aria-hidden="true"
+        />
+        <div
+          className="festival__songket-corner festival__songket-corner--tr"
+          aria-hidden="true"
+        >
+          <img src={songketPanelImg} alt="" />
+        </div>
+        <div
+          className="festival__songket-corner festival__songket-corner--bl"
+          aria-hidden="true"
+        >
+          <img src={songketPanelImg} alt="" />
+        </div>
+
+        <div className="festival__skyline-wrap" aria-hidden="true">
+          <LondonSkylineIllustration />
+        </div>
+
+        <img
+          src={hibiscusImg}
+          alt=""
+          className="festival__hibiscus"
+          aria-hidden="true"
+        />
+
+        <div className="section-wrap festival__hero-wrap">
+          <div className="festival__masthead">
+            <div className="festival__intro" data-reveal="fade-up">
+              <div className="festival__eyebrow-row">
+                <p className="eyebrow eyebrow--gold">{festival.edition}</p>
+                <span className="festival__eyebrow-rule" aria-hidden="true" />
+              </div>
+
+              <h2 id="festival-title">{festival.name}</h2>
+
+              <div className="festival__tagline-row">
+                <p className="festival__tagline">{festival.tagline}</p>
+                <svg
+                  className="festival__tagline-flourish"
+                  viewBox="0 0 180 18"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M2 14C56 3.5 118 2 178 6.5c-46 1.8-98 4.8-156 10.2"
+                    fill="#d7a43b"
+                    fillOpacity="0.88"
+                  />
+                </svg>
+              </div>
+
+              <p className="festival__description">{festival.description}</p>
+
+              <div className="festival__venue">
+                <span className="festival__venue-pin" aria-hidden="true">
+                  <MapPinIcon />
+                </span>
+                <p>
+                  <strong>{festival.venue}</strong>
+                  <small>Illustrated location — no real map used</small>
+                </p>
+              </div>
+            </div>
+
+            <aside className="festival__date-card" data-reveal="fade-up" data-delay="1">
+              <ul className="festival__date-meta">
+                <li>
+                  <span className="festival__meta-icon" aria-hidden="true">
+                    <DateCardIcon kind="calendar" />
+                  </span>
+                  <span>{festival.dates.display}</span>
+                </li>
+                <li>
+                  <span className="festival__meta-icon" aria-hidden="true">
+                    <DateCardIcon kind="clock" />
+                  </span>
+                  <strong>{festival.hours}</strong>
+                </li>
+                <li>
+                  <span className="festival__meta-icon" aria-hidden="true">
+                    <DateCardIcon kind="pin" />
+                  </span>
+                  <small>{festival.dates.timezone}</small>
+                </li>
+              </ul>
+
+              <button
+                type="button"
+                className="festival__hero-cta"
+                onClick={() => onAction('tickets')}
+              >
+                <span>{festival.ctas[0].label}</span>
+                <span aria-hidden="true">↗</span>
+              </button>
+            </aside>
+          </div>
+        </div>
+      </div>
+
+      <div className="festival__cream-zone">
+        <div className="section-wrap festival__cream-wrap">
+          <div
+            className="fact-strip fact-strip--festival"
+            data-reveal="fade-up"
+            aria-label="Last year at Festival Rantau"
+          >
+            {stats.map((fact) => (
+              <div className="fact" key={fact.label}>
+                <span className="fact__icon" aria-hidden="true">
+                  <FestivalStatIcon kind={fact.label} />
+                </span>
+                <div className="fact__copy">
+                  <strong>
+                    <CountUpNumber value={fact.value} />
+                  </strong>
+                  <span>{fact.label}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div
+            className="festival-highlights"
+            aria-label="Festival activities and highlights"
+          >
+            {festival.highlights.map((highlight, index) => (
+              <article
+                className="festival-highlight-card"
+                data-reveal="fade-up"
+                data-delay={String(index % 3)}
+                key={highlight.title}
+              >
+                <div className="festival-highlight-card__top">
+                  <span className="festival-highlight-card__index">
+                    0{index + 1}
+                  </span>
+                  <span
+                    className="festival-highlight-card__icon"
+                    aria-hidden="true"
+                  >
+                    <HighlightIcon index={index} />
+                  </span>
+                </div>
+                <h3>{highlight.title}</h3>
+                <p>{highlight.body}</p>
+              </article>
+            ))}
+          </div>
+
+          <div className="festival__lower-grid">
+            <div className="programme" data-reveal="fade-up">
+              <img
+                src={watermarkHibiscusImg}
+                alt=""
+                className="programme__watermark"
+                aria-hidden="true"
+              />
+              <div className="programme__heading">
+                <div className="festival__card-eyebrow-row">
+                  <p className="eyebrow">Programme</p>
+                  <span className="festival__card-rule" aria-hidden="true" />
+                </div>
+                <h3>Two days, countless reasons to stay.</h3>
+              </div>
+
+              <div
+                className="programme__tabs"
+                role="tablist"
+                aria-label="Festival programme days"
+              >
+                {festival.programme.map((day, index) => (
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={activeDay === index}
+                    key={day.day}
+                    onClick={() => setActiveDay(index)}
+                  >
+                    {day.day}
+                  </button>
+                ))}
+              </div>
+
+              <ol className="programme__list" key={activeDay}>
+                {festival.programme[activeDay].items.map((item) => (
+                  <li key={`${item.time}-${item.title}`}>
+                    <time>{item.time}</time>
+                    <span>{item.title}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+
+            <div
+              className="tickets"
+              id="tickets"
+              data-reveal="fade-up"
+              data-delay="1"
+            >
+              <div className="tickets__corner-songket" aria-hidden="true">
+                <img src={songketNavyGoldImg} alt="" />
+              </div>
+
+              <div className="festival__card-eyebrow-row festival__card-eyebrow-row--light">
+                <p className="eyebrow">Your pass</p>
+                <span className="festival__card-rule festival__card-rule--light" aria-hidden="true" />
+              </div>
+
+              <h3>Come for the taste of home.</h3>
+
+              <div className="tickets__rows">
+                {festival.tickets.map((ticket) => (
+                  <div className="ticket" key={ticket.type}>
+                    <span>{ticket.type}</span>
+                    <strong>{ticket.price}</strong>
+                  </div>
+                ))}
+              </div>
+
+              <button
+                type="button"
+                className="button button--cream-pill"
+                onClick={() => onAction('tickets')}
+              >
+                <span>{festival.ctas[0].label}</span>
+                <span aria-hidden="true">↗</span>
+              </button>
+            </div>
+          </div>
+
+          <div className="festival__actions" data-reveal="fade-up">
+            <button type="button" onClick={() => onAction('volunteer')}>
+              {festival.ctas[1].label} <span aria-hidden="true">→</span>
+            </button>
+            <button type="button" onClick={() => onAction('stall')}>
+              {festival.ctas[2].label} <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
