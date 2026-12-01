@@ -26,10 +26,12 @@ Pelan penuh dan urutan implementation berada dalam [Implementation Plan](IMPLEME
 
 ## Fasa 4 — Build
 
-- [ ] Bangunkan layout responsif dan komponen.
-- [ ] Masukkan semua kandungan `content.json`.
-- [ ] Implementasikan motion yang ringan.
-- [ ] Tambah pautan penaja dan metadata asas.
+- [x] Bangunkan layout responsif dan komponen.
+- [x] Masukkan semua kandungan `content.json`.
+- [x] Implementasikan motion yang ringan.
+- [x] Tambah metadata asas dan pastikan CTA/link mengikut peraturan kandungan fiksyen.
+
+> Nota: `content.json` secara jelas melarang pautan organisasi sebenar dan penggunaan nama/logo BPN UK sebenar. Syarat mengikuti akaun penaja perlu dipenuhi melalui borang submission, bukan dengan meletakkan pautan sebenar pada website demo ini.
 
 ## Fasa 5 — Quality and submission
 
