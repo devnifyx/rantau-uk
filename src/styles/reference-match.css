@@ -1739,7 +1739,6 @@ html {
   width: clamp(14rem, 22vw, 22rem);
   height: clamp(5.8rem, 9.2vw, 9.2rem);
   pointer-events: none;
-  filter: drop-shadow(0 -.25rem .9rem rgb(11 16 51 / 22%));
   -webkit-mask-image: linear-gradient(to top, transparent 0%, rgb(0 0 0 / 42%) 20%, rgb(0 0 0 / 88%) 44%, #000 62%);
   mask-image: linear-gradient(to top, transparent 0%, rgb(0 0 0 / 42%) 20%, rgb(0 0 0 / 88%) 44%, #000 62%);
 }
@@ -3100,7 +3099,7 @@ html {
   position: relative;
   z-index: 2;
   display: flow-root;
-  padding: 0 var(--g) clamp(4rem, 6.5vw, 5.5rem);
+  padding: 0 var(--g) clamp(2.2rem, 3.2vw, 2.9rem);
   background: linear-gradient(180deg, #fdf8ee 0%, #f8efe0 58%, #f3e7d4 100%);
 }
 
@@ -3515,7 +3514,7 @@ html {
 
 /* Secondary actions strip on cream */
 .festival .festival__actions {
-  margin-top: 1.7rem;
+  margin-top: clamp(1.25rem, 2.2vw, 1.55rem);
   display: flex;
   flex-wrap: wrap;
   gap: .9rem;
@@ -3592,7 +3591,7 @@ html {
     font-size: clamp(2.4rem, 9.2vw, 3.1rem);
   }
   .festival__cream-zone {
-    padding: 0 1.25rem 3.4rem;
+    padding: 0 1.25rem 2.2rem;
   }
   .festival__hibiscus {
     width: 6.2rem;
