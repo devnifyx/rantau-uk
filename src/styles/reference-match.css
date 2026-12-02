@@ -792,7 +792,7 @@
 .history {
   position: relative;
   overflow: hidden;
-  padding: clamp(4.8rem, 8vw, 6.6rem) var(--g) clamp(5rem, 8.5vw, 7rem);
+  padding: clamp(4.8rem, 8vw, 6.6rem) var(--g) clamp(7.5rem, 11.5vw, 11rem);
   background:
     radial-gradient(circle at 18% 20%, rgb(30 48 104 / 35%), transparent 32rem),
     radial-gradient(circle at 50% 62%, rgb(215 164 59 / 6%), transparent 36rem),
@@ -841,68 +841,89 @@
   overflow: visible;
 }
 
+.history__kl-sky {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: min(60%, 54rem);
+  height: clamp(18rem, 29.5vw, 26.5rem);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.history__kl {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left bottom;
+  opacity: .88;
+  -webkit-mask-image:
+    radial-gradient(ellipse 92% 92% at 28% 66%, #000 40%, rgb(0 0 0 / 58%) 70%, transparent 98%),
+    linear-gradient(to bottom, transparent 0%, #000 22%, #000 94%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    radial-gradient(ellipse 92% 92% at 28% 66%, #000 40%, rgb(0 0 0 / 58%) 70%, transparent 98%),
+    linear-gradient(to bottom, transparent 0%, #000 22%, #000 94%, transparent 100%);
+  mask-composite: intersect;
+}
+
+.history__flight--kl {
+  left: 0;
+  top: auto;
+  bottom: 4%;
+  width: 92%;
+}
+
 .history__drape {
   position: absolute;
   z-index: 2;
-  overflow: hidden;
   pointer-events: none;
-  box-shadow: 0 .6rem 2rem rgb(0 0 0 / 45%);
-}
-
-.history__drape-weave {
-  position: absolute;
-  inset: 0;
-  background-size: 10rem 10rem;
-  background-repeat: repeat;
-  opacity: .86;
+  filter: drop-shadow(0 .45rem 1.4rem rgb(0 0 0 / 50%));
 }
 
 .history__drape--tl {
   top: 0;
   left: 0;
-  width: clamp(5.8rem, 7.8vw, 8.2rem);
-  height: clamp(3.8rem, 5.2vw, 5.4rem);
-  border-bottom-right-radius: 95% 100%;
-  border-right: 1.5px solid #d7a43b;
-  border-bottom: 1.5px solid #d7a43b;
+  width: clamp(11.5rem, 19.5vw, 18rem);
+  height: clamp(7.2rem, 12.2vw, 11.2rem);
 }
 
 .history__drape--br {
   bottom: 0;
   right: 0;
-  width: clamp(10rem, 17vw, 18rem);
-  height: clamp(6rem, 10.5vw, 11rem);
-  border-top-left-radius: 95% 100%;
-  border-top: 1.5px solid #d7a43b;
-  border-left: 1.5px solid #d7a43b;
+  width: clamp(13rem, 23vw, 21.5rem);
+  height: clamp(7rem, 12vw, 11.2rem);
 }
 
 .history__botanical {
   position: absolute;
-  left: -.45rem;
-  bottom: -.45rem;
-  width: clamp(9rem, 13.5vw, 13.2rem);
-  height: clamp(11rem, 16vw, 15.5rem);
+  left: -.65rem;
+  bottom: -1.15rem;
+  width: clamp(11.5rem, 17vw, 16.5rem);
+  height: clamp(13rem, 19vw, 18.5rem);
   z-index: 2;
   pointer-events: none;
 }
 
 .history__foliage {
   position: absolute;
-  left: .5rem;
-  bottom: 2.2rem;
-  width: 72%;
+  left: .2rem;
+  bottom: 0;
+  width: 96%;
   height: auto;
+  display: block;
 }
 
 .history__hibiscus {
   position: absolute;
-  left: 0;
-  bottom: 0;
-  width: 82%;
+  left: -.2rem;
+  bottom: -.2rem;
+  width: 68%;
   height: auto;
   display: block;
-  filter: drop-shadow(0 .4rem 1rem rgb(0 0 0 / 45%));
+  filter: drop-shadow(0 .55rem 1.25rem rgb(0 0 0 / 55%));
 }
 
 .history__intro {
@@ -1316,10 +1337,25 @@
   .about__skyline {
     height: 4.4rem;
   }
-  .history__drape--tl,
-  .history__drape--br,
+  .history__drape--tl {
+    width: 8.5rem;
+    height: 5.4rem;
+    opacity: .75;
+  }
+  .history__drape--br {
+    width: 10.5rem;
+    height: 5.8rem;
+    opacity: .75;
+  }
   .history__botanical {
-    opacity: .6;
+    width: 8.2rem;
+    height: 9.4rem;
+    opacity: .78;
+  }
+  .history__kl-sky {
+    width: 100%;
+    height: 13.5rem;
+    opacity: .56;
   }
   .history .timeline__card {
     grid-template-columns: 1fr;
