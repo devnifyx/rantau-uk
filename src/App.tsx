@@ -28,6 +28,19 @@ function SongketDivider() {
   return <div className="songket-divider" aria-hidden="true" />
 }
 
+function renderHeroTagline(tagline: string) {
+  const commaIdx = tagline.indexOf(', ')
+  if (commaIdx === -1) return tagline
+  const firstLine = tagline.slice(0, commaIdx + 1)
+  const secondLine = tagline.slice(commaIdx + 1)
+  return (
+    <>
+      <span className="hero__title-line">{firstLine}</span>
+      <span className="hero__title-line">{secondLine}</span>
+    </>
+  )
+}
+
 function App() {
   const shellRef = useRef<HTMLDivElement>(null)
   const progressBarRef = useRef<HTMLDivElement>(null)
@@ -174,7 +187,7 @@ function App() {
         <section className="hero" id="home" aria-labelledby="hero-title">
           <div className="hero__content">
             <p className="eyebrow eyebrow--gold">Malaysian Diaspora Network UK</p>
-            <h1 id="hero-title">{content.about.tagline}</h1>
+            <h1 id="hero-title">{renderHeroTagline(content.about.tagline)}</h1>
             <p className="hero__summary">{content.about.summary}</p>
             <div className="hero__actions">
               <a className="button button--gold" href={content.about.hero_cta_primary.href}>
