@@ -1,25 +1,71 @@
-# Rantau UK 2026
+# Rantau UK ’26 — Malaysian Diaspora Network UK
 
-Website hackathon untuk komuniti Rantau UK, dibina dengan arah visual **Modern Malaysian Heritage**.
+A responsive community web application for **Rantau UK**, crafted with a **Modern Malaysian Heritage** editorial visual direction for the **WEB ’26 Hackathon**.
 
-Dokumentasi projek berada dalam [`docs/`](docs/).
+> **Note:** All organisation statistics, committee profiles, testimonials, contact emails, and Festival Rantau 2027 schedules are fictional demo content created for showcase purposes.
 
-## Status
+## Tech Stack
 
-Fasa semasa: perancangan dan dokumentasi. Tiada implementation frontend dimulakan lagi.
+- **React 19** (`react`, `react-dom`)
+- **TypeScript 5.9**
+- **Vite 8** (`@vitejs/plugin-react`)
+- **Custom CSS** (`src/styles/global.css`, `src/styles/reference-match.css`) with responsive desktop, tablet, and mobile breakpoints
+- **Structured Data** (`src/data/content.json`)
 
-## Dokumentasi
+## Key Sections & Features
 
-- [Project brief](docs/PROJECT_BRIEF.md)
-- [PRD](docs/PRD.md)
-- [Design system](docs/DESIGN_SYSTEM.md)
-- [Experience design](docs/EXPERIENCE_DESIGN.md)
-- [Content](docs/CONTENT.md)
-- [Content audit](docs/CONTENT_AUDIT.md)
-- [Site structure](docs/SITE_STRUCTURE.md)
-- [Features](docs/FEATURES.md)
-- [Full implementation plan](docs/IMPLEMENTATION_PLAN.md)
-- [QA report](docs/QA_REPORT.md)
-- [Tech stack](docs/TECH_STACK.md)
-- [Assets](docs/ASSETS.md)
-- [Tasks](docs/TASKS.md)
+- **Hero & Smart Navigation (`src/App.tsx`)**: Full-width KL-to-London hero banner, scroll-progress bar, `IntersectionObserver`-driven active navigation highlighting, keyboard-accessible mobile menu (`Escape` support), and a floating `↑ Top` button.
+- **Community Pillars & Boarding Pass (`WeaveRibbon.tsx`, `BoardingPass.tsx`)**: Cultural showcase (*Culture*, *People*, *Opportunity*) paired with a perforated boarding pass motif.
+- **01 — About (`AboutSection.tsx`, `AboutIcons.tsx`, `CountUpNumber.tsx`)**: Overview of *‘merantau’*, a 7-chapter UK regional directory card, scroll-animated key fact counters (`1998`, `42`, `7`, `5,800+`, `100%`), Songket border accents, and a KL–London skyline transition.
+- **02 — Our Journey (`JourneySection.tsx`)**: Alternating cream and midnight-navy editorial timeline covering 8 milestones (1998–2026) with blended heritage illustrations and twilight skyline backdrops.
+- **03 — Vision, Mission & Values (`VisionSection.tsx`)**: Side-by-side Vision & Mission cards, 4 community commitments (*Connect*, *Support*, *Celebrate*, *Give back*), and Malaysian values (*Muhibbah*, *Gotong-royong*, *Hormat*).
+- **04 — People & Community (`CommunitySection.tsx`)**: 8-member committee grid, community testimonials (*Voices*), and interactive *Get Involved* cards connected to the action modal.
+- **05 — Festival Rantau 2027 (`FestivalSection.tsx`)**: Event highlights, ticket tiers, and an accessible Day 1 / Day 2 programme schedule supporting `ArrowLeft`, `ArrowRight`, `Home`, and `End` keyboard tab switching.
+- **06 — Contact, Modal & Feedback (`FooterSection.tsx`, `ActionModal.tsx`)**: Accessible dialog with focus trap (`Tab` / `Shift+Tab`), `Escape` close handling, body scroll lock, focus restoration, clipboard copy buttons with inline `Copied` indicators, and screen-reader toast notifications (`aria-live="polite"`).
+
+## Project Structure
+
+```text
+rantau-uk/
+├── index.html                  # Document metadata and multi-size Bunga Raya favicons
+├── public/                     # Static favicon & Apple Touch Icon assets
+└── src/
+    ├── App.tsx                 # Main page shell, navigation, modal, and toast state
+    ├── main.tsx                # React root mount & stylesheet imports
+    ├── assets/generated/       # Generated cultural, skyline, and portrait visuals
+    ├── components/             # Section, icon, modal, and animation components
+    ├── data/content.json       # Structured site copy, timeline, people & festival data
+    ├── hooks/useScrollReveal.ts# IntersectionObserver scroll-reveal hook
+    └── styles/
+        ├── global.css          # Core theme variables and base rules
+        └── reference-match.css # Section layouts and responsive rules
+```
+
+## Getting Started
+
+### Prerequisites
+
+- **Node.js** (v18+ recommended) and **npm**
+
+### Installation & Local Development
+
+```bash
+npm install
+npm run dev
+```
+
+Vite starts the local development server (default `http://localhost:5173`).
+
+### Available Scripts
+
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the Vite development server with HMR |
+| `npm run build` | Type-check (`tsc -b`) and build production assets to `dist/` |
+| `npm run preview` | Preview the built `dist/` bundle locally |
+
+### Verification
+
+```bash
+npm run build
+```
