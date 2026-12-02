@@ -4,7 +4,42 @@ import songketPanel from '../assets/generated/songket-panel.webp'
 import aboutHibiscus from '../assets/generated/about-hibiscus.webp'
 import brandHibiscus from '../assets/generated/brand-hibiscus.webp'
 import londonSkylineSilhouette from '../assets/generated/about-skyline-london.webp'
+import portraitHaris from '../assets/generated/committee-01-haris.webp'
+import portraitMeiLing from '../assets/generated/committee-02-meiling.webp'
+import portraitKavitha from '../assets/generated/committee-03-kavitha.webp'
+import portraitAdam from '../assets/generated/committee-04-adam.webp'
+import portraitDaniel from '../assets/generated/committee-06-daniel.webp'
+import portraitArvin from '../assets/generated/committee-07-arvin.webp'
+import portraitJessica from '../assets/generated/committee-08-jessica.webp'
 import { MapPinIcon } from './AboutIcons'
+
+const committeePortraits: Array<string | null> = [
+  portraitHaris,
+  portraitMeiLing,
+  portraitKavitha,
+  portraitAdam,
+  null,
+  portraitDaniel,
+  portraitArvin,
+  portraitJessica,
+]
+
+function HeritageMonogramSeal({ initials }: { initials: string }) {
+  return (
+    <div className="portrait__crest">
+      <svg className="portrait__crest-ring" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+        <circle cx="60" cy="60" r="52" stroke="#d7a43b" strokeWidth="1" strokeDasharray="3 4" opacity=".68" />
+        <circle cx="60" cy="60" r="44" stroke="#b9862c" strokeWidth="1.2" opacity=".55" />
+        <path
+          d="M60 12c2.5 4.2 2.5 8.2 0 11.2-2.5-3-2.5-7 0-11.2Zm0 84.8c2.5 3 2.5 7 0 11.2-2.5-4.2-2.5-8.2 0-11.2ZM12 60c4.2-2.5 8.2-2.5 11.2 0-3 2.5-7 2.5-11.2 0Zm84.8 0c3-2.5 7-2.5 11.2 0-4.2 2.5-8.2 2.5-11.2 0Z"
+          fill="#d7a43b"
+          opacity=".65"
+        />
+      </svg>
+      <span className="portrait__initials">{initials}</span>
+    </div>
+  )
+}
 
 type ActionName = 'tickets' | 'volunteer' | 'stall' | 'join' | 'affiliate' | 'partner'
 
@@ -78,7 +113,8 @@ export function CommunitySection({ onAction }: { onAction: (action: ActionName) 
 
         <div className="committee-grid">
           {content.committee.members.map((member, index) => {
-            const variant = index % 4
+            const delay = index % 4
+            const portraitSrc = committeePortraits[index] ?? null
             const initials = member.name
               .split(' ')
               .map((part) => part[0])
@@ -89,19 +125,23 @@ export function CommunitySection({ onAction }: { onAction: (action: ActionName) 
               <article
                 className="committee-card"
                 data-reveal="fade-up"
-                data-delay={String(variant)}
+                data-delay={String(delay)}
                 key={member.name}
               >
-                <div className={`portrait portrait--${variant}`} aria-hidden="true">
-                  {variant === 2 ? (
-                    <img className="portrait__hibiscus" src={brandHibiscus} alt="" loading="lazy" decoding="async" />
-                  ) : (
-                    <div
-                      className="portrait__songket"
-                      style={{ backgroundImage: `url(${variant === 1 ? songketPanel : songketSwatch})` }}
+                <div className={`portrait ${portraitSrc ? '' : 'portrait--emblem'}`} aria-hidden="true">
+                  {portraitSrc ? (
+                    <img
+                      className="portrait__photo"
+                      src={portraitSrc}
+                      alt=""
+                      width={640}
+                      height={480}
+                      loading="lazy"
+                      decoding="async"
                     />
+                  ) : (
+                    <HeritageMonogramSeal initials={initials} />
                   )}
-                  <span>{initials}</span>
                 </div>
 
                 <div className="committee-card__body">
