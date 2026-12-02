@@ -225,9 +225,9 @@
 }
 
 .songket-divider {
-  height: 2rem;
-  border-top: 2px solid var(--cream);
-  border-bottom: 2px solid var(--cream);
+  height: calc(1.6rem + 4px);
+  border-top: 2px solid var(--gold);
+  border-bottom: 2px solid var(--gold);
   background-size: .8rem .8rem;
   background-position: 0 0, .4rem .4rem;
 }
