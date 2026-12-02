@@ -1413,10 +1413,10 @@ html {
 .timeline__art-img--gold {
   object-fit: contain;
   object-position: center;
-  padding: 0;
+  padding: .15rem .35rem .15rem 0;
   mix-blend-mode: lighten;
-  -webkit-mask-image: radial-gradient(ellipse 68% 68% at 54% 50%, #000 36%, rgb(0 0 0 / 50%) 62%, transparent 92%);
-  mask-image: radial-gradient(ellipse 68% 68% at 54% 50%, #000 36%, rgb(0 0 0 / 50%) 62%, transparent 92%);
+  -webkit-mask-image: none;
+  mask-image: none;
 }
 
 .timeline__art-svg {
