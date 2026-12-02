@@ -173,11 +173,11 @@ export function FooterSection({ onNotice }: FooterSectionProps) {
 
   const handleEmailClick = (email: string) => {
     navigator.clipboard?.writeText(email).catch(() => {});
-    onNotice?.(`Demo email copied (${email}) — no live inbox connected.`);
+    onNotice?.(`Copied ${email} (demo contact).`);
   };
 
   const handleSocialClick = (network: string, handle: string) => {
-    onNotice?.(`Demo ${network} handle (${handle}) — links remain '#' for hackathon demo.`);
+    onNotice?.(`${network}: ${handle} (demo link).`);
   };
 
   return (

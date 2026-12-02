@@ -21,46 +21,46 @@ const MODAL_META: Record<
   { eyebrow: string; title: string; subtitle: string; optionsLabel: string; ctaLabel: string }
 > = {
   tickets: {
-    eyebrow: 'Festival Rantau 2027 — Demo Pass',
-    title: 'Preview your festival pass.',
+    eyebrow: 'Festival Rantau 2027',
+    title: 'Reserve your festival pass.',
     subtitle: `${content.flagship_event.dates.display} · ${content.flagship_event.hours} (${content.flagship_event.dates.timezone})`,
-    optionsLabel: 'Choose a pass tier (demo)',
-    ctaLabel: 'Confirm demo pass preview',
+    optionsLabel: 'Choose a pass tier',
+    ctaLabel: 'Confirm pass selection',
   },
   join: {
     eyebrow: 'Membership — Free',
     title: 'Join Rantau UK as an anak rantau.',
     subtitle: 'Free for Malaysian students, families, and professionals across the UK.',
     optionsLabel: 'Pick your nearest chapter',
-    ctaLabel: 'Simulate free sign-up',
+    ctaLabel: 'Complete free sign-up',
   },
   volunteer: {
     eyebrow: 'Gotong-royong — Crew',
     title: 'Volunteer with the team.',
     subtitle: 'Lend a hand at Festival Rantau 2027, Arrival Buddy mentoring, or the helpline rota.',
     optionsLabel: 'Preferred festival / crew zone',
-    ctaLabel: 'Register demo interest',
+    ctaLabel: 'Register interest',
   },
   stall: {
     eyebrow: 'Jalan Makan & Pasar Malam',
     title: 'Apply for a festival stall.',
     subtitle: 'Join 58+ food, craft, and heritage stalls planned for Riverside Fields.',
     optionsLabel: 'Category you would showcase',
-    ctaLabel: 'Submit demo stall preview',
+    ctaLabel: 'Submit stall enquiry',
   },
   affiliate: {
     eyebrow: '42 Associations & Growing',
     title: 'Affiliate your society or chapter.',
     subtitle: 'Connect your university Malaysian Society or regional community association.',
     optionsLabel: 'Select regional chapter',
-    ctaLabel: 'Send demo affiliation check',
+    ctaLabel: 'Submit affiliation request',
   },
   partner: {
     eyebrow: 'Community & Cultural Support',
     title: 'Partner with Rantau UK.',
     subtitle: 'Support community welfare programmes, youth schemes, or Festival Rantau 2027.',
     optionsLabel: 'Area of collaboration',
-    ctaLabel: 'Preview partnership note',
+    ctaLabel: 'Send partnership enquiry',
   },
 }
 
@@ -137,7 +137,7 @@ export function DemoModal({ action, onClose }: DemoModalProps) {
           type="button"
           className="demo-modal__close"
           onClick={onClose}
-          aria-label="Close demo preview"
+          aria-label="Close modal"
         >
           ×
         </button>
@@ -191,13 +191,13 @@ export function DemoModal({ action, onClose }: DemoModalProps) {
           <div className={`demo-modal__preview ${confirmed ? 'is-confirmed' : ''}`}>
             <div>
               <span className="demo-modal__preview-tag">
-                {confirmed ? '✓ Demo confirmed' : 'Live interactive preview'}
+                {confirmed ? '✓ Selection confirmed' : 'Summary'}
               </span>
               <strong>{activeOption.label}</strong>
               <small>
                 {action === 'tickets'
-                  ? `${dayChoices[selectedDay]} · Riverside Fields, London (fictional)`
-                  : 'Demo preview — no personal data is collected or stored'}
+                  ? `${dayChoices[selectedDay]} · ${content.flagship_event.venue}`
+                  : 'Interactive preview — no personal data is collected or stored'}
               </small>
             </div>
             {activeOption.detail && (
@@ -212,10 +212,10 @@ export function DemoModal({ action, onClose }: DemoModalProps) {
             className="demo-modal__primary"
             onClick={() => setConfirmed(true)}
           >
-            {confirmed ? 'Demo confirmation ready ✓' : `${meta.ctaLabel} ↗`}
+            {confirmed ? 'Confirmed ✓' : `${meta.ctaLabel} ↗`}
           </button>
           <p className="demo-modal__disclaimer">
-            Demo content — fictional organisation. Interactive simulation only.
+            Demo content — fictional organisation. Simulated preview only.
           </p>
         </div>
       </div>
