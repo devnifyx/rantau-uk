@@ -1,7 +1,6 @@
 import content from '../data/content.json'
 import songketSwatch from '../assets/generated/songket-navy-gold.webp'
 import songketPanel from '../assets/generated/songket-panel.webp'
-import aboutHibiscus from '../assets/generated/about-hibiscus.webp'
 import londonSky from '../assets/generated/journey-london-sky.webp'
 import klSky from '../assets/generated/journey-kl-sky.webp'
 import img01Bloomsbury from '../assets/generated/journey-01-bloomsbury.webp'
@@ -136,48 +135,6 @@ export function JourneySection() {
             />
           </g>
         </svg>
-      </div>
-
-      {/* Bottom-left crimson hibiscus & gold botanical foliage */}
-      <div className="history__botanical" aria-hidden="true">
-        <svg className="history__foliage" viewBox="0 0 220 260" fill="none">
-          <defs>
-            <linearGradient id="journey-leaf-gold" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="#d7aa4c" />
-              <stop offset="65%" stopColor="#8d7232" />
-              <stop offset="100%" stopColor="#4f4824" />
-            </linearGradient>
-            <linearGradient id="journey-leaf-olive" x1="0" y1="1" x2="1" y2="0">
-              <stop offset="0%" stopColor="#5c6230" />
-              <stop offset="100%" stopColor="#c99b3f" />
-            </linearGradient>
-          </defs>
-
-          {/* Upper arching stem & pointed tropical leaves */}
-          <path d="M44 232C40 162 46 92 64 24" stroke="#c89b3f" strokeWidth="1.8" strokeLinecap="round" />
-          <path d="M42 152C16 142 6 118 14 96c22 6 34 26 28 56Z" fill="url(#journey-leaf-olive)" stroke="#e4bc62" strokeWidth=".9" />
-          <path d="M48 128c16-20 42-28 60-14-14 20-38 26-60 14Z" fill="url(#journey-leaf-gold)" stroke="#e4bc62" strokeWidth=".9" />
-          <path d="M52 88C28 74 20 50 28 30c20 8 32 28 24 58Z" fill="url(#journey-leaf-gold)" stroke="#e4bc62" strokeWidth=".9" />
-          <path d="M58 64c14-18 36-26 52-16-10 18-32 24-52 16Z" fill="url(#journey-leaf-olive)" stroke="#e4bc62" strokeWidth=".9" />
-          <path d="M62 34c-6-14-2-24 6-30 8 10 8 22-6 30Z" fill="url(#journey-leaf-gold)" stroke="#e4bc62" strokeWidth=".9" />
-
-          {/* Lower right-extending botanical sprig behind blossom */}
-          <path d="M74 224c38-18 76-28 118-24" stroke="#c89b3f" strokeWidth="1.6" strokeLinecap="round" />
-          <path d="M118 206c14-18 36-24 56-16-12 18-34 24-56 16Z" fill="url(#journey-leaf-olive)" stroke="#e4bc62" strokeWidth=".9" />
-          <path d="M142 204c18 2 34 10 46 20-16 8-34 2-46-20Z" fill="url(#journey-leaf-gold)" stroke="#e4bc62" strokeWidth=".9" />
-          <path d="M98 226c22 8 44 12 66 8-14 14-42 12-66-8Z" fill="url(#journey-leaf-olive)" stroke="#e4bc62" strokeWidth=".9" />
-
-          {/* Warm golden jasmine-style accent buds */}
-          <g fill="#f4d98d">
-            <circle cx="88" cy="144" r="5.2" />
-            <circle cx="96" cy="136" r="4" fill="#d7a43b" />
-            <circle cx="80" cy="136" r="3.6" fill="#fff2cb" />
-            <circle cx="114" cy="160" r="4.8" />
-            <circle cx="122" cy="153" r="3.2" fill="#e5b858" />
-            <circle cx="106" cy="166" r="3.4" fill="#fff2cb" />
-          </g>
-        </svg>
-        <img className="history__hibiscus" src={aboutHibiscus} alt="" loading="lazy" decoding="async" />
       </div>
 
       {/* Bottom-right songket drape */}
