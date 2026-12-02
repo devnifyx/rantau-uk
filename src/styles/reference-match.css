@@ -1805,7 +1805,7 @@ html {
 
 .vision__statements-stage {
   position: relative;
-  margin: 0 0 clamp(1.2rem, 2.2vw, 1.7rem);
+  margin: 0 0 clamp(1.05rem, 2vw, 1.45rem);
 }
 
 .vision .vision__statements {
@@ -1818,18 +1818,18 @@ html {
 .vision .vision__card {
   position: relative;
   overflow: hidden;
-  min-height: 15.5rem;
-  padding: clamp(1.7rem, 3vw, 2.4rem) clamp(1.7rem, 3vw, 2.4rem) clamp(2rem, 3.3vw, 2.7rem);
+  min-height: auto;
+  padding: clamp(1.45rem, 2.4vw, 1.95rem) clamp(1.7rem, 2.8vw, 2.3rem) clamp(1.55rem, 2.4vw, 2rem);
   border: 1.2px solid #c9973b;
   border-radius: 1.15rem;
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
-  gap: 1.05rem;
+  gap: .85rem;
 }
 
 .vision .vision__card--navy {
-  padding-left: clamp(3.2rem, 5vw, 4.6rem);
+  padding-left: clamp(3rem, 4.8vw, 4.3rem);
   background: linear-gradient(155deg, #102048 0%, #091331 100%);
   box-shadow:
     0 1.2rem 2.8rem rgb(11 16 51 / 20%),
@@ -2133,11 +2133,15 @@ html {
   .vision .vision__statements {
     grid-template-columns: 1fr;
   }
+  .vision .vision__card {
+    min-height: auto;
+    padding: clamp(1.35rem, 2.6vw, 1.85rem) clamp(1.45rem, 2.8vw, 2rem);
+  }
   .vision .vision__card--navy {
-    padding-left: clamp(1.7rem, 3vw, 2.4rem);
+    padding-left: clamp(1.45rem, 2.8vw, 2rem);
   }
   .vision .vision__card--cream {
-    padding-right: clamp(1.7rem, 3vw, 2.4rem);
+    padding-right: clamp(1.45rem, 2.8vw, 2rem);
   }
   .vision__hibiscus-cluster,
   .vision__wau-cluster {
@@ -2161,11 +2165,15 @@ html {
   .vision .vision__statements {
     grid-template-columns: 1fr;
   }
+  .vision .vision__card {
+    min-height: auto;
+    padding: 1.35rem 1.45rem;
+  }
   .vision .vision__card--navy {
-    padding-left: 1.7rem;
+    padding-left: 1.45rem;
   }
   .vision .vision__card--cream {
-    padding-right: 1.7rem;
+    padding-right: 1.45rem;
   }
   .vision__hibiscus-cluster,
   .vision__wau-cluster {
@@ -2173,6 +2181,10 @@ html {
   }
   .vision .commitment-grid {
     grid-template-columns: 1fr;
+  }
+  .vision .commitment-card {
+    min-height: auto;
+    padding: 1.15rem 1.25rem;
   }
   .vision .commitment-card + .commitment-card::before {
     display: none;
