@@ -1609,16 +1609,16 @@
   width: clamp(34rem, 56vw, 52rem);
   height: 100%;
   object-fit: cover;
-  object-position: 75% top;
+  object-position: 75% 38%;
   mix-blend-mode: lighten;
-  opacity: .88;
+  opacity: .9;
   -webkit-mask-image:
-    radial-gradient(ellipse 88% 88% at 62% 44%, #000 32%, rgb(0 0 0 / 55%) 62%, transparent 94%),
-    linear-gradient(to bottom, #000 0%, #000 54%, transparent 88%);
+    radial-gradient(ellipse 88% 88% at 62% 42%, #000 34%, rgb(0 0 0 / 58%) 64%, transparent 94%),
+    linear-gradient(to bottom, transparent 0%, #000 10%, #000 60%, transparent 88%);
   -webkit-mask-composite: source-in;
   mask-image:
-    radial-gradient(ellipse 88% 88% at 62% 44%, #000 32%, rgb(0 0 0 / 55%) 62%, transparent 94%),
-    linear-gradient(to bottom, #000 0%, #000 54%, transparent 88%);
+    radial-gradient(ellipse 88% 88% at 62% 42%, #000 34%, rgb(0 0 0 / 58%) 64%, transparent 94%),
+    linear-gradient(to bottom, transparent 0%, #000 10%, #000 60%, transparent 88%);
   mask-composite: intersect;
 }
 
@@ -1644,8 +1644,24 @@
   z-index: 2;
   overflow: hidden;
   pointer-events: none;
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 68%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 0%, #000 68%, transparent 100%);
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgb(0 0 0 / 32%) 2.8rem,
+    rgb(0 0 0 / 85%) 5.6rem,
+    #000 8rem,
+    #000 68%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgb(0 0 0 / 32%) 2.8rem,
+    rgb(0 0 0 / 85%) 5.6rem,
+    #000 8rem,
+    #000 68%,
+    transparent 100%
+  );
 }
 
 .vision__rail-wrap .about__songket-rail {
@@ -2041,10 +2057,6 @@
   .vision__sky-band {
     height: 17rem;
   }
-  .vision__wau {
-    width: 5.2rem;
-    opacity: .65;
-  }
   .vision__flight {
     display: none;
   }
@@ -2411,10 +2423,14 @@
   color: var(--palegold);
 }
 
+.get-involved-stage {
+  position: relative;
+}
+
 .community .get-involved {
   position: relative;
   overflow: hidden;
-  padding: clamp(2rem, 3.2vw, 2.6rem) clamp(5.8rem, 8.5vw, 7.6rem) clamp(2.6rem, 4vw, 3.3rem) clamp(2.2rem, 3.8vw, 3.2rem);
+  padding: clamp(2rem, 3.2vw, 2.6rem) clamp(4.4rem, 6.2vw, 5.6rem) clamp(2.6rem, 4vw, 3.3rem) clamp(2.2rem, 3.8vw, 3.2rem);
   display: grid;
   grid-template-columns: minmax(15rem, 19.5rem) 1fr;
   align-items: center;
@@ -2551,13 +2567,22 @@
 
 .get-involved__hibiscus {
   position: absolute;
-  right: -.55rem;
-  bottom: -.65rem;
-  width: clamp(6.2rem, 8.8vw, 8.2rem);
+  right: -5.4rem;
+  bottom: -3.2rem;
+  width: clamp(8.6rem, 10.5vw, 9.8rem);
   height: auto;
-  z-index: 2;
+  z-index: 4;
   pointer-events: none;
-  filter: drop-shadow(0 .3rem .8rem rgb(0 0 0 / 38%));
+  transform: scaleX(-1);
+  filter: drop-shadow(0 .35rem .85rem rgb(11 16 51 / 25%));
+}
+
+@media (max-width: 1359px) {
+  .get-involved__hibiscus {
+    right: clamp(-3.2rem, -4.3vw, -2.8rem);
+    bottom: clamp(-3rem, -3.5vw, -2.3rem);
+    width: clamp(7.4rem, 9.8vw, 8.8rem);
+  }
 }
 
 @media (max-width: 1120px) {
@@ -2585,6 +2610,11 @@
     border: 1px solid rgb(215 164 59 / 26%);
     border-radius: .85rem;
     padding: 1.1rem;
+  }
+  .get-involved__hibiscus {
+    right: clamp(-2.7rem, -4.2vw, -1.9rem);
+    bottom: -2.6rem;
+    width: clamp(6.6rem, 9vw, 8rem);
   }
 }
 
@@ -2628,8 +2658,10 @@
     grid-template-columns: 1fr;
   }
   .get-involved__hibiscus {
-    width: 4.8rem;
-    opacity: .8;
+    right: -1rem;
+    bottom: -2.4rem;
+    width: 6rem;
+    opacity: .9;
   }
 }
 

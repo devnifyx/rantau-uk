@@ -1,7 +1,7 @@
 import content from '../data/content.json'
 import songketSwatch from '../assets/generated/songket-navy-gold.webp'
 import songketPanel from '../assets/generated/songket-panel.webp'
-import aboutHibiscus from '../assets/generated/about-hibiscus.webp'
+import visionHibiscusSprig from '../assets/generated/vision-hibiscus-sprig.webp'
 import brandHibiscus from '../assets/generated/brand-hibiscus.webp'
 import londonSkylineSilhouette from '../assets/generated/about-skyline-london.webp'
 import portraitHaris from '../assets/generated/committee-01-haris.webp'
@@ -206,75 +206,77 @@ export function CommunitySection({ onAction }: { onAction: (action: ActionName) 
           ))}
         </div>
 
-        <div className="get-involved" id="join" data-reveal="fade-up">
-          <svg
-            className="get-involved__songket"
-            viewBox="0 0 220 120"
-            preserveAspectRatio="none"
-            aria-hidden="true"
-          >
-            <defs>
-              <clipPath id="get-involved-songket-clip">
-                <path d="M0 120V30C48 48 106 80 184 120H0Z" />
-              </clipPath>
-              <linearGradient id="get-involved-songket-shade" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stopColor="#091331" stopOpacity=".12" />
-                <stop offset="100%" stopColor="#091331" stopOpacity=".46" />
-              </linearGradient>
-            </defs>
-            <g clipPath="url(#get-involved-songket-clip)">
-              <image
-                href={songketPanel}
-                x="-12"
-                y="-12"
-                width="244"
-                height="144"
-                preserveAspectRatio="xMidYMid slice"
+        <div className="get-involved-stage" id="join" data-reveal="fade-up">
+          <div className="get-involved">
+            <svg
+              className="get-involved__songket"
+              viewBox="0 0 220 120"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              <defs>
+                <clipPath id="get-involved-songket-clip">
+                  <path d="M0 120V30C48 48 106 80 184 120H0Z" />
+                </clipPath>
+                <linearGradient id="get-involved-songket-shade" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stopColor="#091331" stopOpacity=".12" />
+                  <stop offset="100%" stopColor="#091331" stopOpacity=".46" />
+                </linearGradient>
+              </defs>
+              <g clipPath="url(#get-involved-songket-clip)">
+                <image
+                  href={songketPanel}
+                  x="-12"
+                  y="-12"
+                  width="244"
+                  height="144"
+                  preserveAspectRatio="xMidYMid slice"
+                />
+                <rect width="220" height="120" fill="url(#get-involved-songket-shade)" />
+              </g>
+              <path
+                d="M0 30C48 48 106 80 184 120"
+                stroke="#e4bc62"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+                opacity=".88"
               />
-              <rect width="220" height="120" fill="url(#get-involved-songket-shade)" />
-            </g>
-            <path
-              d="M0 30C48 48 106 80 184 120"
-              stroke="#e4bc62"
-              strokeWidth="1.6"
-              strokeLinecap="round"
-              opacity=".88"
-            />
-          </svg>
-
-          <div className="get-involved__lead">
-            <p className="get-involved__eyebrow">
-              <span>Find your place</span>
-              <i aria-hidden="true" />
-            </p>
-            <h2>There’s room for you in the Rantau.</h2>
-            <svg className="get-involved__flourish" viewBox="0 0 140 14" fill="none" aria-hidden="true">
-              <path d="M2 10Q68 2 138 6" stroke="#d7a43b" strokeWidth="2.2" strokeLinecap="round" />
             </svg>
+
+            <div className="get-involved__lead">
+              <p className="get-involved__eyebrow">
+                <span>Find your place</span>
+                <i aria-hidden="true" />
+              </p>
+              <h2>There’s room for you in the Rantau.</h2>
+              <svg className="get-involved__flourish" viewBox="0 0 140 14" fill="none" aria-hidden="true">
+                <path d="M2 10Q68 2 138 6" stroke="#d7a43b" strokeWidth="2.2" strokeLinecap="round" />
+              </svg>
+            </div>
+
+            <div className="involved-grid">
+              {content.optional_extras.get_involved.map((item, index) => {
+                const actions: ActionName[] = ['join', 'volunteer', 'affiliate', 'partner']
+                return (
+                  <button
+                    className="involved-card"
+                    type="button"
+                    onClick={() => onAction(actions[index] ?? 'join')}
+                    key={item.title}
+                  >
+                  <div className="involved-card__top">
+                    <InvolvedIcon index={index} />
+                    <i aria-hidden="true">↗</i>
+                  </div>
+                    <strong>{item.title}</strong>
+                    <p>{item.body}</p>
+                  </button>
+                )
+              })}
+            </div>
           </div>
 
-          <div className="involved-grid">
-            {content.optional_extras.get_involved.map((item, index) => {
-              const actions: ActionName[] = ['join', 'volunteer', 'affiliate', 'partner']
-              return (
-                <button
-                  className="involved-card"
-                  type="button"
-                  onClick={() => onAction(actions[index] ?? 'join')}
-                  key={item.title}
-                >
-                <div className="involved-card__top">
-                  <InvolvedIcon index={index} />
-                  <i aria-hidden="true">↗</i>
-                </div>
-                  <strong>{item.title}</strong>
-                  <p>{item.body}</p>
-                </button>
-              )
-            })}
-          </div>
-
-          <img className="get-involved__hibiscus" src={aboutHibiscus} alt="" loading="lazy" decoding="async" aria-hidden="true" />
+          <img className="get-involved__hibiscus" src={visionHibiscusSprig} width={426} height={640} alt="" loading="lazy" decoding="async" aria-hidden="true" />
         </div>
       </div>
     </section>
