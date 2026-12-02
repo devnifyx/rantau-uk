@@ -2,7 +2,7 @@
 
 ## Sumber kebenaran
 
-`/Users/hanifnzm/Downloads/content.json` (v2.1, 26 Nov 2026) ialah sumber kandungan tunggal untuk website. Ia telah diaudit pada Fasa 1.
+[`src/data/content.json`](../src/data/content.json) (v2.1, 26 Nov 2026) ialah sumber kandungan tunggal untuk website. Ia telah diaudit pada Fasa 1.
 
 ## Peraturan kandungan yang wajib
 
