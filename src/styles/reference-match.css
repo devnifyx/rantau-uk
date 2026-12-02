@@ -4407,12 +4407,11 @@
   transform: translateY(-1px) scale(.99);
 }
 
-/* Scroll-triggered reveals */
+/* Scroll-triggered reveals (bidirectional down & up) */
 [data-reveal] {
   transition:
     opacity .68s cubic-bezier(.2,.8,.2,1),
     transform .72s cubic-bezier(.2,.8,.2,1);
-  transition-delay: var(--reveal-delay, 0ms);
 }
 
 [data-reveal][data-delay='1'] { --reveal-delay: 90ms; }
@@ -4421,14 +4420,23 @@
 
 [data-reveal][data-reveal-state='hidden'] {
   opacity: 0;
+  transition: none;
 }
 
 [data-reveal='fade-up'][data-reveal-state='hidden'] {
   transform: translateY(1.35rem);
 }
 
+[data-reveal='fade-up'][data-reveal-from='top'][data-reveal-state='hidden'] {
+  transform: translateY(-1.2rem);
+}
+
 [data-reveal='fade'][data-reveal-state='hidden'] {
   transform: translateY(.5rem);
+}
+
+[data-reveal='fade'][data-reveal-from='top'][data-reveal-state='hidden'] {
+  transform: translateY(-.5rem);
 }
 
 [data-reveal='slide-left'][data-reveal-state='hidden'] {
@@ -4437,6 +4445,10 @@
 
 [data-reveal='ticket'][data-reveal-state='hidden'] {
   transform: translateY(1.4rem) scale(.985);
+}
+
+[data-reveal='ticket'][data-reveal-from='top'][data-reveal-state='hidden'] {
+  transform: translateY(-1.15rem) scale(.985);
 }
 
 [data-reveal='weave'][data-reveal-state='hidden'] {
@@ -4454,6 +4466,7 @@
 [data-reveal][data-reveal-state='visible'] {
   opacity: 1;
   transform: none;
+  transition-delay: var(--reveal-delay, 0ms);
 }
 
 /* Staggered list items inside Dark Navy Chapters Card */
@@ -4464,6 +4477,7 @@
 .about__chapters[data-reveal-state='hidden'] li {
   opacity: 0;
   transform: translateX(.65rem);
+  transition: none;
 }
 
 .about__chapters[data-reveal-state='visible'] li {
@@ -4485,8 +4499,13 @@
   transition: transform 1.1s cubic-bezier(.2,.8,.2,1);
 }
 
+.history .timeline[data-reveal-from='top']::before {
+  transform-origin: bottom center;
+}
+
 .history .timeline[data-reveal-state='hidden']::before {
   transform: translateX(-50%) scaleY(0);
+  transition: none;
 }
 
 .history .timeline[data-reveal-state='visible']::before {
@@ -4500,6 +4519,7 @@
 .history .timeline__item[data-reveal-state='hidden']::after {
   opacity: 0;
   transform: scale(.55);
+  transition: none;
 }
 
 .history .timeline__item[data-reveal-state='visible']::after {
@@ -4512,6 +4532,11 @@
   [data-reveal='timeline-right'][data-reveal-state='hidden'],
   [data-reveal='slide-left'][data-reveal-state='hidden'] {
     transform: translateY(1.2rem);
+  }
+  [data-reveal='timeline-left'][data-reveal-from='top'][data-reveal-state='hidden'],
+  [data-reveal='timeline-right'][data-reveal-from='top'][data-reveal-state='hidden'],
+  [data-reveal='slide-left'][data-reveal-from='top'][data-reveal-state='hidden'] {
+    transform: translateY(-1.1rem);
   }
   .history .timeline[data-reveal-state='hidden']::before {
     transform: scaleY(0);

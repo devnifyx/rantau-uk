@@ -36,7 +36,8 @@ export function CountUpNumber({ value, startFrom }: { value: string; startFrom?:
     const startAnimation = () => {
       if (started) return
       started = true
-      const duration = 950
+      cancelAnimationFrame(rafId)
+      const duration = 900
       const startTime = performance.now()
 
       const tick = (now: number) => {
@@ -54,19 +55,27 @@ export function CountUpNumber({ value, startFrom }: { value: string; startFrom?:
     }
 
     const rect = el.getBoundingClientRect()
-    if (rect.top < window.innerHeight * 0.96) {
+    if (rect.bottom > 0 && rect.top < window.innerHeight * 0.96) {
       startAnimation()
-      return () => cancelAnimationFrame(rafId)
+    } else {
+      setDisplay(formatStat(value, from))
     }
 
     const observer = new IntersectionObserver(
       (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          startAnimation()
-          observer.disconnect()
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            if (entry.intersectionRatio >= 0.2 || entry.intersectionRect.height >= 16) {
+              startAnimation()
+            }
+          } else if (started) {
+            started = false
+            cancelAnimationFrame(rafId)
+            setDisplay(formatStat(value, from))
+          }
         }
       },
-      { threshold: 0.2 },
+      { threshold: [0, 0.2] },
     )
 
     observer.observe(el)
