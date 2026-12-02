@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import content from '../data/content.json';
 import aboutWauImg from '../assets/generated/about-wau.webp';
 import hibiscusImg from '../assets/generated/about-hibiscus.webp';
@@ -167,12 +168,21 @@ function FooterCornerDrape({ position }: { position: 'tr' | 'bl' }) {
 }
 
 export function FooterSection({ onNotice }: FooterSectionProps) {
+  const [copiedEmail, setCopiedEmail] = useState<string | null>(null);
   const socialEntries = Object.entries(content.contact.social).filter(
     ([key]) => key !== '_note',
   );
+  const contactEmails = [content.contact.email, content.contact.festival_email];
+
+  useEffect(() => {
+    if (!copiedEmail) return;
+    const timer = window.setTimeout(() => setCopiedEmail(null), 1800);
+    return () => window.clearTimeout(timer);
+  }, [copiedEmail]);
 
   const handleEmailClick = (email: string) => {
     navigator.clipboard?.writeText(email).catch(() => {});
+    setCopiedEmail(email);
     onNotice?.(`Copied ${email} (demo contact).`);
   };
 
@@ -251,26 +261,19 @@ export function FooterSection({ onNotice }: FooterSectionProps) {
               <p className="eyebrow">Say hello</p>
             </div>
             <div className="footer__col-body">
-              <a
-                className="footer__link"
-                href="#contact"
-                onClick={(event) => {
-                  event.preventDefault();
-                  handleEmailClick(content.contact.email);
-                }}
-              >
-                {content.contact.email}
-              </a>
-              <a
-                className="footer__link"
-                href="#contact"
-                onClick={(event) => {
-                  event.preventDefault();
-                  handleEmailClick(content.contact.festival_email);
-                }}
-              >
-                {content.contact.festival_email}
-              </a>
+              {contactEmails.map((email) => (
+                <button
+                  type="button"
+                  key={email}
+                  className="footer__link footer__link--action"
+                  onClick={() => handleEmailClick(email)}
+                >
+                  <span>{email}</span>
+                  {copiedEmail === email && (
+                    <span className="footer__copied">Copied</span>
+                  )}
+                </button>
+              ))}
             </div>
           </div>
 
@@ -301,20 +304,18 @@ export function FooterSection({ onNotice }: FooterSectionProps) {
             </div>
             <div className="social-links">
               {socialEntries.map(([network, handle]) => (
-                <a
-                  href="#"
+                <button
+                  type="button"
+                  className="social-links__item"
                   key={network}
-                  onClick={(event) => {
-                    event.preventDefault();
-                    handleSocialClick(network, handle);
-                  }}
+                  onClick={() => handleSocialClick(network, handle)}
                 >
                   <span className="social-links__icon" aria-hidden="true">
                     <SocialNetworkIcon network={network} />
                   </span>
                   <strong className="social-links__name">{network}</strong>
                   <span className="social-links__handle">{handle}</span>
-                </a>
+                </button>
               ))}
             </div>
           </div>

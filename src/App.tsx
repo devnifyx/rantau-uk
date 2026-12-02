@@ -287,17 +287,25 @@ function App() {
 
       <a
         href="#top"
-        className={`back-to-top ${showBackToTop ? 'is-visible' : ''}`}
+        className={`back-to-top ${showBackToTop && !modalAction ? 'is-visible' : ''}`}
         aria-label="Back to top"
       >
         <span aria-hidden="true">↑</span>
         <span>Top</span>
       </a>
 
-      <ActionModal action={modalAction} onClose={() => setModalAction(null)} />
+      <ActionModal
+        action={modalAction}
+        onClose={() => setModalAction(null)}
+        onConfirmNotice={setToast}
+      />
 
       {toast && (
-        <div className="toast" role="status">
+        <div
+          className={`toast ${showBackToTop && !modalAction ? 'toast--above-top' : ''}`}
+          role="status"
+          aria-live="polite"
+        >
           <span>✦</span>
           <p>{toast}</p>
           <button type="button" onClick={() => setToast('')} aria-label="Dismiss message">

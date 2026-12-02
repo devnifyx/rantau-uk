@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import content from '../data/content.json'
 import songketPanel from '../assets/generated/songket-panel.webp'
 
@@ -14,6 +14,7 @@ export type ActionModalAction =
 interface ActionModalProps {
   action: ActionModalAction
   onClose: () => void
+  onConfirmNotice?: (message: string) => void
 }
 
 const MODAL_META: Record<
@@ -64,10 +65,13 @@ const MODAL_META: Record<
   },
 }
 
-export function ActionModal({ action, onClose }: ActionModalProps) {
+export function ActionModal({ action, onClose, onConfirmNotice }: ActionModalProps) {
   const [selectedIndex, setSelectedIndex] = useState(0)
   const [selectedDay, setSelectedDay] = useState(0)
   const [confirmed, setConfirmed] = useState(false)
+  const dialogRef = useRef<HTMLDivElement>(null)
+  const closeButtonRef = useRef<HTMLButtonElement>(null)
+  const previousFocusRef = useRef<HTMLElement | null>(null)
 
   useEffect(() => {
     setSelectedIndex(0)
@@ -77,11 +81,53 @@ export function ActionModal({ action, onClose }: ActionModalProps) {
 
   useEffect(() => {
     if (!action) return
+    previousFocusRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+
+    const focusTimer = window.requestAnimationFrame(() => {
+      closeButtonRef.current?.focus({ preventScroll: true })
+    })
+
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') onClose()
+      if (event.key === 'Escape') {
+        onClose()
+        return
+      }
+      if (event.key !== 'Tab' || !dialogRef.current) return
+
+      const focusables = Array.from(
+        dialogRef.current.querySelectorAll<HTMLElement>(
+          'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        ),
+      )
+      if (!focusables.length) return
+
+      const first = focusables[0]
+      const last = focusables[focusables.length - 1]
+      const active = document.activeElement
+
+      if (event.shiftKey) {
+        if (active === first || !dialogRef.current.contains(active)) {
+          event.preventDefault()
+          last.focus()
+        }
+      } else if (active === last || !dialogRef.current.contains(active)) {
+        event.preventDefault()
+        first.focus()
+      }
     }
+
     window.addEventListener('keydown', onKeyDown)
-    return () => window.removeEventListener('keydown', onKeyDown)
+    return () => {
+      window.cancelAnimationFrame(focusTimer)
+      window.removeEventListener('keydown', onKeyDown)
+      document.body.style.overflow = previousOverflow
+      const prev = previousFocusRef.current
+      if (prev && prev.isConnected) {
+        prev.focus({ preventScroll: true })
+      }
+    }
   }, [action, onClose])
 
   if (!action) return null
@@ -122,6 +168,7 @@ export function ActionModal({ action, onClose }: ActionModalProps) {
       }}
     >
       <div
+        ref={dialogRef}
         className="action-modal"
         role="dialog"
         aria-modal="true"
@@ -134,6 +181,7 @@ export function ActionModal({ action, onClose }: ActionModalProps) {
         />
 
         <button
+          ref={closeButtonRef}
           type="button"
           className="action-modal__close"
           onClick={onClose}
@@ -210,7 +258,12 @@ export function ActionModal({ action, onClose }: ActionModalProps) {
           <button
             type="button"
             className="action-modal__primary"
-            onClick={() => setConfirmed(true)}
+            onClick={() => {
+              setConfirmed(true)
+              onConfirmNotice?.(
+                `${meta.eyebrow}: “${activeOption.label}” preview confirmed.`,
+              )
+            }}
           >
             {confirmed ? 'Confirmed ✓' : `${meta.ctaLabel} ↗`}
           </button>

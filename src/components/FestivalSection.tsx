@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState, type KeyboardEvent } from 'react';
 import content from '../data/content.json';
 import { CountUpNumber } from './CountUpNumber';
 import { MapPinIcon } from './AboutIcons';
@@ -203,8 +203,24 @@ function LondonSkylineIllustration() {
 
 export function FestivalSection({ onAction }: FestivalSectionProps) {
   const [activeDay, setActiveDay] = useState(0);
+  const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const festival = content.flagship_event;
   const stats = festival.last_year;
+
+  const handleTabKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
+    const count = festival.programme.length;
+    if (!count) return;
+    let nextIndex: number | null = null;
+    if (event.key === 'ArrowRight') nextIndex = (index + 1) % count;
+    else if (event.key === 'ArrowLeft') nextIndex = (index - 1 + count) % count;
+    else if (event.key === 'Home') nextIndex = 0;
+    else if (event.key === 'End') nextIndex = count - 1;
+
+    if (nextIndex === null) return;
+    event.preventDefault();
+    setActiveDay(nextIndex);
+    tabRefs.current[nextIndex]?.focus();
+  };
 
   return (
     <section
@@ -393,13 +409,18 @@ export function FestivalSection({ onAction }: FestivalSectionProps) {
               >
                 {festival.programme.map((day, index) => (
                   <button
+                    ref={(el) => {
+                      tabRefs.current[index] = el;
+                    }}
                     type="button"
                     role="tab"
                     id={`programme-tab-${index}`}
                     aria-controls={`programme-panel-${index}`}
                     aria-selected={activeDay === index}
+                    tabIndex={activeDay === index ? 0 : -1}
                     key={day.day}
                     onClick={() => setActiveDay(index)}
+                    onKeyDown={(event) => handleTabKeyDown(event, index)}
                   >
                     {day.day}
                   </button>
@@ -410,6 +431,7 @@ export function FestivalSection({ onAction }: FestivalSectionProps) {
                 role="tabpanel"
                 id={`programme-panel-${activeDay}`}
                 aria-labelledby={`programme-tab-${activeDay}`}
+                tabIndex={0}
               >
                 <ol className="programme__list" key={activeDay}>
                   {festival.programme[activeDay].items.map((item, idx) => (
