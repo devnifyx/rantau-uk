@@ -860,12 +860,12 @@
   object-position: left bottom;
   opacity: .98;
   -webkit-mask-image:
-    radial-gradient(ellipse 96% 96% at 28% 58%, #000 54%, rgb(0 0 0 / 72%) 76%, transparent 99%),
-    linear-gradient(to bottom, transparent 0%, rgb(0 0 0 / 25%) 12%, #000 26%, #000 96%, transparent 100%);
+    linear-gradient(to right, #000 0%, #000 48%, rgb(0 0 0 / 42%) 70%, transparent 92%),
+    linear-gradient(to bottom, transparent 0%, rgb(0 0 0 / 28%) 12%, #000 26%, #000 96%, transparent 100%);
   -webkit-mask-composite: source-in;
   mask-image:
-    radial-gradient(ellipse 96% 96% at 28% 58%, #000 54%, rgb(0 0 0 / 72%) 76%, transparent 99%),
-    linear-gradient(to bottom, transparent 0%, rgb(0 0 0 / 25%) 12%, #000 26%, #000 96%, transparent 100%);
+    linear-gradient(to right, #000 0%, #000 48%, rgb(0 0 0 / 42%) 70%, transparent 92%),
+    linear-gradient(to bottom, transparent 0%, rgb(0 0 0 / 28%) 12%, #000 26%, #000 96%, transparent 100%);
   mask-composite: intersect;
 }
 
@@ -1384,7 +1384,7 @@
 .vision {
   position: relative;
   overflow: hidden;
-  padding: clamp(4.2rem, 7vw, 5.8rem) var(--g) clamp(4.4rem, 7.5vw, 6.2rem) clamp(3.8rem, 7vw, 6.6rem);
+  padding: clamp(4.2rem, 7vw, 5.8rem) var(--g) clamp(5.4rem, 8.5vw, 7.4rem) clamp(3.8rem, 7vw, 6.6rem);
   background:
     radial-gradient(circle at 22% 76%, rgb(244 217 141 / 14%), transparent 30rem),
     repeating-linear-gradient(45deg, transparent 0 2.4rem, rgb(215 164 59 / 3.6%) 2.4rem 2.45rem, transparent 2.45rem 4.9rem),
@@ -1486,9 +1486,10 @@
   position: absolute;
   bottom: 0;
   z-index: 1;
-  width: clamp(9.5rem, 16vw, 17rem);
-  height: clamp(3.6rem, 6.2vw, 6.4rem);
+  width: clamp(14rem, 22vw, 22rem);
+  height: clamp(5.8rem, 9.2vw, 9.2rem);
   pointer-events: none;
+  filter: drop-shadow(0 -.25rem .9rem rgb(11 16 51 / 22%));
 }
 
 .vision__sash--bl {
@@ -1497,31 +1498,6 @@
 
 .vision__sash--br {
   right: 0;
-  transform: scaleX(-1);
-}
-
-.vision__sash-terra,
-.vision__sash-navy {
-  position: absolute;
-  inset: 0;
-  background-size: 11rem auto;
-  background-repeat: repeat;
-}
-
-.vision__sash-terra {
-  border-top-right-radius: 100% 100%;
-  border-top: 1.5px solid #d7a43b;
-  border-right: 1.5px solid #d7a43b;
-  opacity: .9;
-}
-
-.vision__sash-navy {
-  top: 26%;
-  right: 18%;
-  border-top-right-radius: 100% 100%;
-  border-top: 1.4px solid #f4d98d;
-  border-right: 1.4px solid #f4d98d;
-  opacity: .96;
 }
 
 .vision__wrap {
@@ -1919,9 +1895,9 @@
     padding-left: 0;
   }
   .vision__sash {
-    opacity: .55;
-    width: 7.5rem;
-    height: 2.8rem;
+    opacity: .85;
+    width: 9.5rem;
+    height: 4rem;
   }
 }
 

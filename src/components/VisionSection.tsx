@@ -1,6 +1,7 @@
 import content from '../data/content.json'
 import songketSwatch from '../assets/generated/songket-navy-gold.webp'
 import songketTerracotta from '../assets/generated/songket-panel.webp'
+import batikPanel from '../assets/generated/batik-panel.webp'
 import aboutHibiscus from '../assets/generated/about-hibiscus.png'
 import londonSky from '../assets/generated/journey-london-sky.webp'
 import wauFiligree from '../assets/generated/journey-02-wau.webp'
@@ -80,6 +81,81 @@ function CommitmentIcon({ index }: { index: number }) {
   )
 }
 
+function VisionCornerSash({ position }: { position: 'bl' | 'br' }) {
+  const isLeft = position === 'bl'
+  const outerClipId = `vision-outer-${position}`
+  const innerClipId = `vision-inner-${position}`
+
+  return (
+    <svg
+      className={`vision__sash vision__sash--${position}`}
+      viewBox="0 0 360 170"
+      preserveAspectRatio="none"
+      aria-hidden="true"
+    >
+      <defs>
+        <clipPath id={outerClipId}>
+          {isLeft ? (
+            <path d="M0 14C78 28 168 86 308 170H0V14Z" />
+          ) : (
+            <path d="M52 170C156 126 244 82 360 56V170H52Z" />
+          )}
+        </clipPath>
+        <clipPath id={innerClipId}>
+          {isLeft ? (
+            <path d="M0 78C86 92 162 126 248 170H0V78Z" />
+          ) : (
+            <path d="M126 170C208 118 286 64 360 10V170H126Z" />
+          )}
+        </clipPath>
+      </defs>
+
+      {/* Outer warm crimson-terracotta batik silk fold */}
+      <g clipPath={`url(#${outerClipId})`}>
+        <rect x="0" y="0" width="360" height="170" fill="#9c4228" />
+        <image
+          href={batikPanel}
+          x="-60"
+          y="-20"
+          width="460"
+          height="240"
+          preserveAspectRatio="xMaxYMid slice"
+          opacity="0.92"
+        />
+      </g>
+
+      {/* Inner navy-and-gold songket weave fold */}
+      <g clipPath={`url(#${innerClipId})`}>
+        <image
+          href={songketTerracotta}
+          x="0"
+          y="-10"
+          width="360"
+          height="200"
+          preserveAspectRatio="xMidYMid slice"
+        />
+      </g>
+
+      {/* Gold piping along each silk crease */}
+      {isLeft ? (
+        <>
+          <path d="M0 14C78 28 168 86 308 170" stroke="#e5b858" strokeWidth="2.2" fill="none" />
+          <path d="M0 24C74 37 158 92 288 170" stroke="#f4d98d" strokeWidth="1" strokeOpacity="0.72" fill="none" />
+          <path d="M0 78C86 92 162 126 248 170" stroke="#f4d98d" strokeWidth="2.4" fill="none" />
+          <path d="M0 90C80 103 150 133 228 170" stroke="#d7a43b" strokeWidth="1.15" strokeOpacity="0.84" fill="none" />
+        </>
+      ) : (
+        <>
+          <path d="M52 170C156 126 244 82 360 56" stroke="#e5b858" strokeWidth="2.1" fill="none" />
+          <path d="M72 170C166 130 250 88 360 64" stroke="#f4d98d" strokeWidth="1" strokeOpacity="0.7" fill="none" />
+          <path d="M126 170C208 118 286 64 360 10" stroke="#f4d98d" strokeWidth="2.5" fill="none" />
+          <path d="M146 170C220 122 292 72 360 22" stroke="#d7a43b" strokeWidth="1.2" strokeOpacity="0.86" fill="none" />
+        </>
+      )}
+    </svg>
+  )
+}
+
 export function VisionSection() {
   return (
     <section className="vision section section--cream" id="vision" aria-labelledby="vision-title">
@@ -108,15 +184,8 @@ export function VisionSection() {
         <SongketRailSvg />
       </div>
 
-      <div className="vision__sash vision__sash--bl" aria-hidden="true">
-        <div className="vision__sash-terra" style={{ backgroundImage: `url(${songketTerracotta})` }} />
-        <div className="vision__sash-navy" style={{ backgroundImage: `url(${songketSwatch})` }} />
-      </div>
-
-      <div className="vision__sash vision__sash--br" aria-hidden="true">
-        <div className="vision__sash-terra" style={{ backgroundImage: `url(${songketTerracotta})` }} />
-        <div className="vision__sash-navy" style={{ backgroundImage: `url(${songketSwatch})` }} />
-      </div>
+      <VisionCornerSash position="bl" />
+      <VisionCornerSash position="br" />
 
       <div className="section-wrap vision__wrap">
         <div className="vision__intro" data-reveal="fade-up">
