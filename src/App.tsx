@@ -9,7 +9,7 @@ import { VisionSection } from './components/VisionSection'
 import { CommunitySection } from './components/CommunitySection'
 import { FestivalSection } from './components/FestivalSection'
 import { FooterSection } from './components/FooterSection'
-import { DemoModal, type DemoModalAction } from './components/DemoModal'
+import { ActionModal, type ActionModalAction } from './components/ActionModal'
 import { WeaveRibbon } from './components/WeaveRibbon'
 import { useScrollReveal } from './hooks/useScrollReveal'
 
@@ -49,7 +49,7 @@ function App() {
   const [scrolled, setScrolled] = useState(false)
   const [showBackToTop, setShowBackToTop] = useState(false)
   const [activeSection, setActiveSection] = useState<string>('top')
-  const [modalAction, setModalAction] = useState<DemoModalAction>(null)
+  const [modalAction, setModalAction] = useState<ActionModalAction>(null)
   const [toast, setToast] = useState('')
 
   useScrollReveal(shellRef)
@@ -122,7 +122,7 @@ function App() {
     return () => window.clearTimeout(timer)
   }, [toast])
 
-  const openActionModal = (nextAction: Exclude<DemoModalAction, null>) => {
+  const openActionModal = (nextAction: Exclude<ActionModalAction, null>) => {
     setModalAction(nextAction)
   }
 
@@ -280,7 +280,7 @@ function App() {
         <span>Top</span>
       </a>
 
-      <DemoModal action={modalAction} onClose={() => setModalAction(null)} />
+      <ActionModal action={modalAction} onClose={() => setModalAction(null)} />
 
       {toast && (
         <div className="toast" role="status">

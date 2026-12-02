@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import content from '../data/content.json'
 import songketPanel from '../assets/generated/songket-panel.webp'
 
-export type DemoModalAction =
+export type ActionModalAction =
   | 'tickets'
   | 'volunteer'
   | 'stall'
@@ -11,13 +11,13 @@ export type DemoModalAction =
   | 'partner'
   | null
 
-interface DemoModalProps {
-  action: DemoModalAction
+interface ActionModalProps {
+  action: ActionModalAction
   onClose: () => void
 }
 
 const MODAL_META: Record<
-  Exclude<DemoModalAction, null>,
+  Exclude<ActionModalAction, null>,
   { eyebrow: string; title: string; subtitle: string; optionsLabel: string; ctaLabel: string }
 > = {
   tickets: {
@@ -64,7 +64,7 @@ const MODAL_META: Record<
   },
 }
 
-export function DemoModal({ action, onClose }: DemoModalProps) {
+export function ActionModal({ action, onClose }: ActionModalProps) {
   const [selectedIndex, setSelectedIndex] = useState(0)
   const [selectedDay, setSelectedDay] = useState(0)
   const [confirmed, setConfirmed] = useState(false)
@@ -115,47 +115,47 @@ export function DemoModal({ action, onClose }: DemoModalProps) {
 
   return (
     <div
-      className="demo-modal-backdrop"
+      className="action-modal-backdrop"
       role="presentation"
       onClick={(event) => {
         if (event.target === event.currentTarget) onClose()
       }}
     >
       <div
-        className="demo-modal"
+        className="action-modal"
         role="dialog"
         aria-modal="true"
-        aria-labelledby="demo-modal-title"
+        aria-labelledby="action-modal-title"
       >
         <div
-          className="demo-modal__songket"
+          className="action-modal__songket"
           style={{ backgroundImage: `url(${songketPanel})` }}
           aria-hidden="true"
         />
 
         <button
           type="button"
-          className="demo-modal__close"
+          className="action-modal__close"
           onClick={onClose}
           aria-label="Close modal"
         >
           ×
         </button>
 
-        <div className="demo-modal__header">
+        <div className="action-modal__header">
           <p className="eyebrow eyebrow--gold">{meta.eyebrow}</p>
-          <h3 id="demo-modal-title">{meta.title}</h3>
-          <p className="demo-modal__sub">{meta.subtitle}</p>
+          <h3 id="action-modal-title">{meta.title}</h3>
+          <p className="action-modal__sub">{meta.subtitle}</p>
         </div>
 
-        <div className="demo-modal__body">
-          <p className="demo-modal__label">{meta.optionsLabel}</p>
-          <div className="demo-modal__choices">
+        <div className="action-modal__body">
+          <p className="action-modal__label">{meta.optionsLabel}</p>
+          <div className="action-modal__choices">
             {options.map((opt, idx) => (
               <button
                 key={opt.label}
                 type="button"
-                className={`demo-modal__choice ${selectedIndex === idx ? 'is-selected' : ''}`}
+                className={`action-modal__choice ${selectedIndex === idx ? 'is-selected' : ''}`}
                 onClick={() => {
                   setSelectedIndex(idx)
                   setConfirmed(false)
@@ -169,13 +169,13 @@ export function DemoModal({ action, onClose }: DemoModalProps) {
 
           {action === 'tickets' && (
             <>
-              <p className="demo-modal__label">Select attendance day</p>
-              <div className="demo-modal__days">
+              <p className="action-modal__label">Select attendance day</p>
+              <div className="action-modal__days">
                 {dayChoices.map((dayLabel, idx) => (
                   <button
                     key={dayLabel}
                     type="button"
-                    className={`demo-modal__day ${selectedDay === idx ? 'is-selected' : ''}`}
+                    className={`action-modal__day ${selectedDay === idx ? 'is-selected' : ''}`}
                     onClick={() => {
                       setSelectedDay(idx)
                       setConfirmed(false)
@@ -188,9 +188,9 @@ export function DemoModal({ action, onClose }: DemoModalProps) {
             </>
           )}
 
-          <div className={`demo-modal__preview ${confirmed ? 'is-confirmed' : ''}`}>
+          <div className={`action-modal__preview ${confirmed ? 'is-confirmed' : ''}`}>
             <div>
-              <span className="demo-modal__preview-tag">
+              <span className="action-modal__preview-tag">
                 {confirmed ? '✓ Selection confirmed' : 'Summary'}
               </span>
               <strong>{activeOption.label}</strong>
@@ -201,20 +201,20 @@ export function DemoModal({ action, onClose }: DemoModalProps) {
               </small>
             </div>
             {activeOption.detail && (
-              <span className="demo-modal__preview-price">{activeOption.detail}</span>
+              <span className="action-modal__preview-price">{activeOption.detail}</span>
             )}
           </div>
         </div>
 
-        <div className="demo-modal__footer">
+        <div className="action-modal__footer">
           <button
             type="button"
-            className="demo-modal__primary"
+            className="action-modal__primary"
             onClick={() => setConfirmed(true)}
           >
             {confirmed ? 'Confirmed ✓' : `${meta.ctaLabel} ↗`}
           </button>
-          <p className="demo-modal__disclaimer">
+          <p className="action-modal__disclaimer">
             Demo content — fictional organisation. Simulated preview only.
           </p>
         </div>
