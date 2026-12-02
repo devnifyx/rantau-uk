@@ -2397,7 +2397,7 @@
 .community .get-involved {
   position: relative;
   overflow: hidden;
-  padding: clamp(1.9rem, 3.2vw, 2.6rem) clamp(5.8rem, 8.5vw, 7.6rem) clamp(1.9rem, 3.2vw, 2.6rem) clamp(2.2rem, 3.8vw, 3.2rem);
+  padding: clamp(2rem, 3.2vw, 2.6rem) clamp(5.8rem, 8.5vw, 7.6rem) clamp(2.6rem, 4vw, 3.3rem) clamp(2.2rem, 3.8vw, 3.2rem);
   display: grid;
   grid-template-columns: minmax(15rem, 19.5rem) 1fr;
   align-items: center;
@@ -2415,19 +2415,18 @@
   position: absolute;
   left: 0;
   bottom: 0;
-  width: 7.6rem;
-  height: 3.5rem;
-  background-size: 8.5rem 8.5rem;
-  border-top-right-radius: 100% 100%;
-  border-top: 1.3px solid rgb(215 164 59 / 75%);
-  border-right: 1.3px solid rgb(215 164 59 / 75%);
-  opacity: .72;
+  width: clamp(9.5rem, 13vw, 13.5rem);
+  height: clamp(3.4rem, 4.8vw, 4.9rem);
+  display: block;
+  z-index: 1;
+  filter: drop-shadow(0 -.25rem .85rem rgb(0 0 0 / 38%));
   pointer-events: none;
 }
 
 .get-involved__lead {
   position: relative;
   z-index: 2;
+  padding-bottom: 1.2rem;
 }
 
 .get-involved__eyebrow {
@@ -2551,6 +2550,14 @@
   .community .get-involved {
     grid-template-columns: 1fr;
     padding: 2rem clamp(2rem, 4vw, 3rem) 3rem;
+  }
+  .get-involved__lead {
+    padding-bottom: 0;
+  }
+  .get-involved__songket {
+    width: 8.5rem;
+    height: 3rem;
+    opacity: .85;
   }
   .community .involved-grid {
     grid-template-columns: repeat(2, 1fr);

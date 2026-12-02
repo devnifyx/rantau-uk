@@ -207,11 +207,40 @@ export function CommunitySection({ onAction }: { onAction: (action: ActionName) 
         </div>
 
         <div className="get-involved" id="join" data-reveal="fade-up">
-          <div
+          <svg
             className="get-involved__songket"
-            style={{ backgroundImage: `url(${songketSwatch})` }}
+            viewBox="0 0 220 120"
+            preserveAspectRatio="none"
             aria-hidden="true"
-          />
+          >
+            <defs>
+              <clipPath id="get-involved-songket-clip">
+                <path d="M0 120V30C48 48 106 80 184 120H0Z" />
+              </clipPath>
+              <linearGradient id="get-involved-songket-shade" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stopColor="#091331" stopOpacity=".12" />
+                <stop offset="100%" stopColor="#091331" stopOpacity=".46" />
+              </linearGradient>
+            </defs>
+            <g clipPath="url(#get-involved-songket-clip)">
+              <image
+                href={songketPanel}
+                x="-12"
+                y="-12"
+                width="244"
+                height="144"
+                preserveAspectRatio="xMidYMid slice"
+              />
+              <rect width="220" height="120" fill="url(#get-involved-songket-shade)" />
+            </g>
+            <path
+              d="M0 30C48 48 106 80 184 120"
+              stroke="#e4bc62"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+              opacity=".88"
+            />
+          </svg>
 
           <div className="get-involved__lead">
             <p className="get-involved__eyebrow">
