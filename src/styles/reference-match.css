@@ -262,17 +262,26 @@
   background: var(--gold);
 }
 
-.showcase__weave {
-  height: 5.5rem;
+.showcase__stage {
+  position: relative;
+}
+
+.showcase__weave-wrap {
   position: absolute;
   z-index: 0;
-  right: -10vw;
-  left: -10vw;
-  top: 10rem;
-  opacity: .72;
-  background:
-    repeating-linear-gradient(25deg, transparent 0 1.15rem, rgb(215 164 59 / 72%) 1.2rem 1.27rem, transparent 1.33rem 2.48rem),
-    repeating-linear-gradient(-25deg, transparent 0 1.15rem, rgb(215 164 59 / 72%) 1.2rem 1.27rem, transparent 1.33rem 2.48rem);
+  top: 50%;
+  left: 50%;
+  width: 100vw;
+  height: 13.75rem;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.showcase__weave {
+  width: 100%;
+  height: 100%;
+  display: block;
+  transform-origin: center;
 }
 
 .showcase__cards {
@@ -284,40 +293,87 @@
 }
 
 .showcase-card {
-  min-height: 10.8rem;
-  padding: 1.45rem;
+  min-height: 11rem;
+  padding: 1.5rem 1.55rem;
   overflow: hidden;
   position: relative;
-  border: 1px solid #e6d9c6;
-  border-radius: .85rem;
-  box-shadow: 0 .65rem 1.5rem rgb(11 16 51 / 10%);
-  background: #fcf6eb;
+  border: 1px solid #e5d8c3;
+  border-radius: .92rem;
+  box-shadow: 0 .65rem 1.55rem rgb(11 16 51 / 9%), 0 .12rem .35rem rgb(11 16 51 / 4%);
+  background: linear-gradient(135deg, #fcf7ec 0%, #f8f1e3 100%);
 }
 
 .showcase-card::after {
-  width: 43%;
+  width: 74%;
   height: 100%;
   position: absolute;
   top: 0;
   right: 0;
   content: '';
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(
+    102deg,
+    transparent 20%,
+    rgb(0 0 0 / 16%) 34%,
+    rgb(0 0 0 / 56%) 49%,
+    rgb(0 0 0 / 90%) 62%,
+    #000 72%
+  );
+  mask-image: linear-gradient(
+    102deg,
+    transparent 20%,
+    rgb(0 0 0 / 16%) 34%,
+    rgb(0 0 0 / 56%) 49%,
+    rgb(0 0 0 / 90%) 62%,
+    #000 72%
+  );
 }
 
 .showcase-card--songket::after {
-  background: url('../assets/generated/songket-panel.webp') center / cover no-repeat;
+  background: url('../assets/generated/songket-panel.webp') 58% 50% / cover no-repeat;
 }
 
 .showcase-card--wood::after {
-  background: url('../assets/generated/ukiran-panel.webp') center / cover no-repeat;
+  background: url('../assets/generated/ukiran-panel.webp') 80% 48% / cover no-repeat;
+  -webkit-mask-image: linear-gradient(
+    106deg,
+    transparent 26%,
+    rgb(0 0 0 / 18%) 40%,
+    rgb(0 0 0 / 62%) 56%,
+    #000 72%
+  );
+  mask-image: linear-gradient(
+    106deg,
+    transparent 26%,
+    rgb(0 0 0 / 18%) 40%,
+    rgb(0 0 0 / 62%) 56%,
+    #000 72%
+  );
 }
 
 .showcase-card--batik::after {
-  background: url('../assets/generated/batik-panel.webp') center / cover no-repeat;
+  background: url('../assets/generated/batik-panel.webp') 88% 48% / cover no-repeat;
+  mix-blend-mode: multiply;
+  opacity: .94;
+  -webkit-mask-image: linear-gradient(
+    100deg,
+    transparent 24%,
+    rgb(0 0 0 / 28%) 39%,
+    rgb(0 0 0 / 82%) 56%,
+    #000 70%
+  );
+  mask-image: linear-gradient(
+    100deg,
+    transparent 24%,
+    rgb(0 0 0 / 28%) 39%,
+    rgb(0 0 0 / 82%) 56%,
+    #000 70%
+  );
 }
 
-.showcase-card > * { position: relative; z-index: 1; max-width: 55%; }
-.showcase-card h3 { margin: 0; font: 500 clamp(1.45rem, 2vw, 2rem)/1 var(--serif); }
-.showcase-card i { width: 1.7rem; height: 2px; margin: 1rem 0; display: block; background: var(--gold); }
+.showcase-card > * { position: relative; z-index: 1; max-width: 54%; }
+.showcase-card h3 { margin: 0; font: 600 clamp(1.45rem, 2vw, 2rem)/1 var(--serif); }
+.showcase-card i { width: 1.6rem; height: 2px; margin: .85rem 0 .9rem; display: block; background: var(--gold); }
 .showcase-card p { margin: 0; font: .86rem/1.48 var(--serif); }
 
 .boarding-pass {
@@ -1432,8 +1488,10 @@
   .hero__scroll { left: var(--g); bottom: 1.15rem; }
   .hero__journey { width: 110%; right: -14%; bottom: 3.2rem; opacity: .72; }
   .showcase { padding-top: 2.6rem; }
+  .showcase__weave-wrap { height: 8.5rem; opacity: .55; }
   .showcase__cards { grid-template-columns: 1fr; gap: .9rem; }
   .showcase-card { min-height: 9.2rem; }
+  .showcase-card::after { width: 68%; }
   .boarding-pass { margin-top: 2rem; }
   .boarding-pass__ticket {
     grid-template-columns: 1fr;

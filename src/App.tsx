@@ -10,6 +10,7 @@ import { CommunitySection } from './components/CommunitySection'
 import { FestivalSection } from './components/FestivalSection'
 import { FooterSection } from './components/FooterSection'
 import { DemoModal, type DemoModalAction } from './components/DemoModal'
+import { WeaveRibbon } from './components/WeaveRibbon'
 import { useScrollReveal } from './hooks/useScrollReveal'
 
 const navItems = [
@@ -225,29 +226,31 @@ function App() {
               <p className="eyebrow">Our Rantau</p>
               <h2 id="showcase-title">Community</h2>
             </div>
-            <div className="showcase__weave" data-reveal="weave" aria-hidden="true" />
-            <div className="showcase__cards">
-              <article className="showcase-card showcase-card--songket" data-reveal="fade-up" data-delay="0">
-                <div>
-                  <h3>Culture</h3>
-                  <i />
-                </div>
-                <p>Share, celebrate and keep our Malaysian roots alive in the UK.</p>
-              </article>
-              <article className="showcase-card showcase-card--wood" data-reveal="fade-up" data-delay="1">
-                <div>
-                  <h3>People</h3>
-                  <i />
-                </div>
-                <p>A welcoming home for Malaysians from all walks of life.</p>
-              </article>
-              <article className="showcase-card showcase-card--batik" data-reveal="fade-up" data-delay="2">
-                <div>
-                  <h3>Opportunity</h3>
-                  <i />
-                </div>
-                <p>Connect, collaborate and grow together in the UK.</p>
-              </article>
+            <div className="showcase__stage">
+              <WeaveRibbon />
+              <div className="showcase__cards">
+                <article className="showcase-card showcase-card--songket" data-reveal="fade-up" data-delay="0">
+                  <div>
+                    <h3>Culture</h3>
+                    <i />
+                  </div>
+                  <p>Share, celebrate and keep our Malaysian roots alive in the UK.</p>
+                </article>
+                <article className="showcase-card showcase-card--wood" data-reveal="fade-up" data-delay="1">
+                  <div>
+                    <h3>People</h3>
+                    <i />
+                  </div>
+                  <p>A welcoming home for Malaysians from all walks of life.</p>
+                </article>
+                <article className="showcase-card showcase-card--batik" data-reveal="fade-up" data-delay="2">
+                  <div>
+                    <h3>Opportunity</h3>
+                    <i />
+                  </div>
+                  <p>Connect, collaborate and grow together in the UK.</p>
+                </article>
+              </div>
             </div>
             <BoardingPass />
           </div>
