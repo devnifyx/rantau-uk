@@ -845,8 +845,8 @@
   position: absolute;
   bottom: 0;
   left: 0;
-  width: min(56%, 50rem);
-  height: clamp(16.5rem, 24.5vw, 23rem);
+  width: min(50%, 50rem);
+  height: clamp(18.5rem, 28vw, 35.5rem);
   z-index: 1;
   pointer-events: none;
 }
@@ -858,14 +858,14 @@
   height: 100%;
   object-fit: cover;
   object-position: left bottom;
-  opacity: .88;
+  opacity: .98;
   -webkit-mask-image:
-    radial-gradient(ellipse 92% 92% at 28% 66%, #000 40%, rgb(0 0 0 / 58%) 70%, transparent 98%),
-    linear-gradient(to bottom, transparent 0%, #000 22%, #000 94%, transparent 100%);
+    radial-gradient(ellipse 96% 96% at 28% 58%, #000 54%, rgb(0 0 0 / 72%) 76%, transparent 99%),
+    linear-gradient(to bottom, transparent 0%, rgb(0 0 0 / 25%) 12%, #000 26%, #000 96%, transparent 100%);
   -webkit-mask-composite: source-in;
   mask-image:
-    radial-gradient(ellipse 92% 92% at 28% 66%, #000 40%, rgb(0 0 0 / 58%) 70%, transparent 98%),
-    linear-gradient(to bottom, transparent 0%, #000 22%, #000 94%, transparent 100%);
+    radial-gradient(ellipse 96% 96% at 28% 58%, #000 54%, rgb(0 0 0 / 72%) 76%, transparent 99%),
+    linear-gradient(to bottom, transparent 0%, rgb(0 0 0 / 25%) 12%, #000 26%, #000 96%, transparent 100%);
   mask-composite: intersect;
 }
 
