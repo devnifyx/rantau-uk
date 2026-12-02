@@ -527,6 +527,7 @@
   overflow: hidden;
   padding: clamp(3.6rem, 6.5vw, 5.5rem) var(--g) clamp(6.4rem, 10vw, 8.8rem) clamp(3.8rem, 7vw, 6.6rem);
   background:
+    linear-gradient(to bottom, var(--cream) 0%, transparent 5.5rem),
     radial-gradient(circle at 64% 34%, rgb(244 217 141 / 20%), transparent 34rem),
     repeating-linear-gradient(45deg, transparent 0 2.4rem, rgb(215 164 59 / 4%) 2.4rem 2.45rem, transparent 2.45rem 4.9rem),
     repeating-linear-gradient(-45deg, transparent 0 2.4rem, rgb(215 164 59 / 4%) 2.4rem 2.45rem, transparent 2.45rem 4.9rem),
@@ -542,6 +543,25 @@
   overflow: hidden;
   z-index: 3;
   pointer-events: none;
+}
+
+.about > .about__songket-rail {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgb(0 0 0 / 30%) 3.2rem,
+    rgb(0 0 0 / 82%) 6.8rem,
+    #000 9.5rem,
+    #000 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgb(0 0 0 / 30%) 3.2rem,
+    rgb(0 0 0 / 82%) 6.8rem,
+    #000 9.5rem,
+    #000 100%
+  );
 }
 
 .about__songket-rail-svg {
