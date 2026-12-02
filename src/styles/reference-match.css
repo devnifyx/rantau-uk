@@ -1577,6 +1577,7 @@
   overflow: hidden;
   padding: clamp(4.2rem, 7vw, 5.8rem) var(--g) clamp(5.4rem, 8.5vw, 7.4rem) clamp(3.8rem, 7vw, 6.6rem);
   background:
+    linear-gradient(to top, var(--cream) 0%, transparent 5.5rem),
     radial-gradient(circle at 22% 76%, rgb(244 217 141 / 14%), transparent 30rem),
     repeating-linear-gradient(45deg, transparent 0 2.4rem, rgb(215 164 59 / 3.6%) 2.4rem 2.45rem, transparent 2.45rem 4.9rem),
     repeating-linear-gradient(-45deg, transparent 0 2.4rem, rgb(215 164 59 / 3.6%) 2.4rem 2.45rem, transparent 2.45rem 4.9rem),
@@ -1682,6 +1683,8 @@
   height: clamp(5.8rem, 9.2vw, 9.2rem);
   pointer-events: none;
   filter: drop-shadow(0 -.25rem .9rem rgb(11 16 51 / 22%));
+  -webkit-mask-image: linear-gradient(to top, transparent 0%, rgb(0 0 0 / 42%) 20%, rgb(0 0 0 / 88%) 44%, #000 62%);
+  mask-image: linear-gradient(to top, transparent 0%, rgb(0 0 0 / 42%) 20%, rgb(0 0 0 / 88%) 44%, #000 62%);
 }
 
 .vision__sash--bl {
@@ -2099,8 +2102,9 @@
   overflow: hidden;
   padding: clamp(4.2rem, 7vw, 6rem) var(--g) clamp(4.5rem, 7.5vw, 6.2rem);
   background:
-    radial-gradient(circle at 82% 8%, rgb(244 217 141 / 20%), transparent 28rem),
-    linear-gradient(180deg, #faf4e8 0%, var(--cream) 38%, #fbf5e9 100%);
+    linear-gradient(to bottom, var(--cream) 0%, transparent 6.5rem),
+    radial-gradient(circle at 82% 12%, rgb(244 217 141 / 20%), transparent 28rem),
+    linear-gradient(180deg, var(--cream) 0%, #faf4e8 24%, var(--cream) 52%, #fbf5e9 100%);
 }
 
 .community::before {
@@ -2118,8 +2122,14 @@
   mix-blend-mode: multiply;
   filter: sepia(.72) brightness(1.48) contrast(.65);
   opacity: .22;
-  -webkit-mask-image: radial-gradient(ellipse 88% 86% at 86% 14%, #000 18%, rgb(0 0 0 / 50%) 52%, transparent 86%);
-  mask-image: radial-gradient(ellipse 88% 86% at 86% 14%, #000 18%, rgb(0 0 0 / 50%) 52%, transparent 86%);
+  -webkit-mask-image:
+    radial-gradient(ellipse 88% 86% at 86% 20%, #000 16%, rgb(0 0 0 / 50%) 52%, transparent 86%),
+    linear-gradient(to bottom, transparent 0%, rgb(0 0 0 / 35%) 18%, #000 38%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    radial-gradient(ellipse 88% 86% at 86% 20%, #000 16%, rgb(0 0 0 / 50%) 52%, transparent 86%),
+    linear-gradient(to bottom, transparent 0%, rgb(0 0 0 / 35%) 18%, #000 38%);
+  mask-composite: intersect;
   pointer-events: none;
   z-index: 0;
 }
