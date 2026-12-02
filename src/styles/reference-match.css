@@ -258,8 +258,8 @@ html {
 }
 
 .showcase {
-  overflow: hidden;
-  padding: 3.1rem var(--g) 2.7rem;
+  overflow-x: clip;
+  padding: 3.1rem var(--g) 3.8rem;
   position: relative;
   background:
     radial-gradient(circle at 20% 16%, rgb(215 164 59 / 9%), transparent 15rem),
@@ -406,13 +406,13 @@ html {
   display: block;
   position: relative;
   text-decoration: none;
-  filter: drop-shadow(0 .65rem 1.4rem rgb(11 16 51 / 9%));
+  filter: drop-shadow(0 .45rem 1rem rgb(11 16 51 / 7%));
   transition: transform .25s ease, filter .25s ease;
 }
 
 .boarding-pass:hover {
   transform: translateY(-.25rem);
-  filter: drop-shadow(0 .9rem 1.8rem rgb(11 16 51 / 14%));
+  filter: drop-shadow(0 .65rem 1.25rem rgb(11 16 51 / 11%));
 }
 
 .boarding-pass__ticket {
