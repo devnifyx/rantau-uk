@@ -1,7 +1,7 @@
 import content from '../data/content.json'
 import songketSwatch from '../assets/generated/songket-navy-gold.webp'
 import songketPanel from '../assets/generated/songket-panel.webp'
-import aboutHibiscus from '../assets/generated/about-hibiscus.png'
+import aboutHibiscus from '../assets/generated/about-hibiscus.webp'
 import londonSky from '../assets/generated/journey-london-sky.webp'
 import klSky from '../assets/generated/journey-kl-sky.webp'
 import img01Bloomsbury from '../assets/generated/journey-01-bloomsbury.webp'
@@ -100,7 +100,7 @@ export function JourneySection() {
 
       {/* Top-right cinematic London twilight skyline + flight arc */}
       <div className="history__sky" data-reveal="fade" aria-hidden="true">
-        <img className="history__london" src={londonSky} alt="" />
+        <img className="history__london" src={londonSky} alt="" loading="lazy" decoding="async" />
         <svg className="history__flight" viewBox="0 0 920 340" fill="none">
           <path
             d="M 160 250 C 280 210, 390 112, 575 82"
@@ -120,7 +120,7 @@ export function JourneySection() {
 
       {/* Bottom-left Kuala Lumpur twilight skyline + departing flight arc */}
       <div className="history__kl-sky" data-reveal="fade" aria-hidden="true">
-        <img className="history__kl" src={klSky} alt="" />
+        <img className="history__kl" src={klSky} alt="" loading="lazy" decoding="async" />
         <svg className="history__flight history__flight--kl" viewBox="0 0 920 360" fill="none">
           <path
             d="M 290 120 C 370 68, 470 42, 590 36"
@@ -177,7 +177,7 @@ export function JourneySection() {
             <circle cx="106" cy="166" r="3.4" fill="#fff2cb" />
           </g>
         </svg>
-        <img className="history__hibiscus" src={aboutHibiscus} alt="" />
+        <img className="history__hibiscus" src={aboutHibiscus} alt="" loading="lazy" decoding="async" />
       </div>
 
       {/* Bottom-right songket drape */}
@@ -237,6 +237,8 @@ export function JourneySection() {
                         className={`timeline__art-img timeline__art-img--${art.mode}`}
                         src={art.src}
                         alt=""
+                        loading="lazy"
+                        decoding="async"
                       />
                     )}
                   </div>

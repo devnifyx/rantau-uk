@@ -2,7 +2,7 @@ import content from '../data/content.json'
 import songketSwatch from '../assets/generated/songket-navy-gold.webp'
 import songketTerracotta from '../assets/generated/songket-panel.webp'
 import batikPanel from '../assets/generated/batik-panel.webp'
-import aboutHibiscus from '../assets/generated/about-hibiscus.png'
+import aboutHibiscus from '../assets/generated/about-hibiscus.webp'
 import londonSky from '../assets/generated/journey-london-sky.webp'
 import wauFiligree from '../assets/generated/journey-02-wau.webp'
 import { HibiscusCrest, SongketCorner, SongketRailSvg } from './AboutIcons'
@@ -160,9 +160,9 @@ export function VisionSection() {
   return (
     <section className="vision section section--cream" id="vision" aria-labelledby="vision-title">
       <div className="vision__sky-band" aria-hidden="true">
-        <img className="vision__london" src={londonSky} alt="" />
+        <img className="vision__london" src={londonSky} alt="" loading="lazy" decoding="async" />
         <div className="vision__wau-glow" />
-        <img className="vision__wau" src={wauFiligree} alt="" />
+        <img className="vision__wau" src={wauFiligree} alt="" loading="lazy" decoding="async" />
         <svg className="vision__flight" viewBox="0 0 900 280" fill="none">
           <path
             d="M 220 206 Q 385 186 525 84"
@@ -236,7 +236,7 @@ export function VisionSection() {
                 <circle cx="92" cy="82" r="3" fill="#e8ba50" stroke="none" opacity=".88" />
               </g>
             </svg>
-            <img className="vision__hibiscus" src={aboutHibiscus} alt="" />
+            <img className="vision__hibiscus" src={aboutHibiscus} alt="" loading="lazy" decoding="async" />
           </div>
         </div>
 

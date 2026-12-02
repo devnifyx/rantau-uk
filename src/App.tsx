@@ -1,7 +1,7 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import content from './data/content.json'
-import brandFlower from './assets/generated/brand-hibiscus.png'
-import heroJourney from './assets/generated/hero-journey-v2.png'
+import brandFlower from './assets/generated/brand-hibiscus.webp'
+import heroJourney from './assets/generated/hero-journey-v2.webp'
 import { BoardingPass } from './components/BoardingPass'
 import { AboutSection } from './components/AboutSection'
 import { JourneySection } from './components/JourneySection'
@@ -9,16 +9,20 @@ import { VisionSection } from './components/VisionSection'
 import { CommunitySection } from './components/CommunitySection'
 import { FestivalSection } from './components/FestivalSection'
 import { FooterSection } from './components/FooterSection'
+import { DemoModal, type DemoModalAction } from './components/DemoModal'
 import { useScrollReveal } from './hooks/useScrollReveal'
 
-type ActionName = 'tickets' | 'volunteer' | 'stall' | 'join' | null
-
 const navItems = [
-  ['Home', '#home'],
-  ['Community', '#community'],
-  ['Festival', '#festival'],
+  ['Home', '#top'],
   ['About', '#about'],
+  ['Journey', '#journey'],
+  ['Vision', '#vision'],
+  ['People', '#community'],
+  ['Festival', '#festival'],
+  ['Contact', '#contact'],
 ] as const
+
+const TRACKED_SECTIONS = ['about', 'journey', 'vision', 'community', 'festival', 'contact']
 
 function SongketDivider() {
   return <div className="songket-divider" aria-hidden="true" />
@@ -26,59 +30,178 @@ function SongketDivider() {
 
 function App() {
   const shellRef = useRef<HTMLDivElement>(null)
+  const progressBarRef = useRef<HTMLDivElement>(null)
   const [menuOpen, setMenuOpen] = useState(false)
-  const [action, setAction] = useState<ActionName>(null)
+  const [scrolled, setScrolled] = useState(false)
+  const [showBackToTop, setShowBackToTop] = useState(false)
+  const [activeSection, setActiveSection] = useState<string>('top')
+  const [modalAction, setModalAction] = useState<DemoModalAction>(null)
   const [toast, setToast] = useState('')
 
   useScrollReveal(shellRef)
 
-  const showAction = (nextAction: Exclude<ActionName, null>) => {
-    const messages = {
-      tickets: 'This is a demo ticket action — no booking or payment is collected.',
-      volunteer: 'Thanks for your interest! This demo does not collect personal details.',
-      stall: 'Stall applications are shown as a demo only — no data is collected.',
-      join: 'Welcome, anak rantau. This demo join action stores no personal data.',
+  useEffect(() => {
+    let rafId = 0
+
+    const updateScrollUi = () => {
+      rafId = 0
+      const y = window.scrollY
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight)
+      const ratio = Math.min(1, Math.max(0, y / maxScroll))
+
+      if (progressBarRef.current) {
+        progressBarRef.current.style.transform = `scaleX(${ratio})`
+      }
+
+      setScrolled((prev) => (prev !== (y > 48) ? y > 48 : prev))
+      setShowBackToTop((prev) => (prev !== (y > 540) ? y > 540 : prev))
+      if (y < 140) {
+        setActiveSection('top')
+      }
     }
-    setAction(nextAction)
-    setToast(messages[nextAction])
+
+    const onScroll = () => {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(updateScrollUi)
+      }
+    }
+
+    updateScrollUi()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      if (rafId) window.cancelAnimationFrame(rafId)
+    }
+  }, [])
+
+  useEffect(() => {
+    if (!('IntersectionObserver' in window)) return
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (window.scrollY < 140) {
+          setActiveSection('top')
+          return
+        }
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0]
+
+        if (visible?.target.id) {
+          setActiveSection(visible.target.id)
+        }
+      },
+      { rootMargin: '-28% 0px -54% 0px', threshold: [0.05, 0.25, 0.5] },
+    )
+
+    TRACKED_SECTIONS.forEach((id) => {
+      const el = document.getElementById(id)
+      if (el) observer.observe(el)
+    })
+
+    return () => observer.disconnect()
+  }, [])
+
+  useEffect(() => {
+    if (!toast) return
+    const timer = window.setTimeout(() => setToast(''), 4200)
+    return () => window.clearTimeout(timer)
+  }, [toast])
+
+  const openActionModal = (nextAction: Exclude<DemoModalAction, null>) => {
+    setModalAction(nextAction)
   }
 
   const closeMenu = () => setMenuOpen(false)
 
   return (
     <div className="site-shell" id="top" ref={shellRef}>
-      <header className="site-header">
-        <a className="brand" href="#home" onClick={closeMenu} aria-label="Rantau UK home">
-          <img className="brand__mark" src={brandFlower} alt="" />
-          <span>Rantau UK <em>’26</em></span>
+      <a className="skip-link" href="#main-content">
+        Skip to content
+      </a>
+
+      <div className="scroll-progress" aria-hidden="true">
+        <div className="scroll-progress__bar" ref={progressBarRef} />
+      </div>
+
+      <header className={`site-header ${scrolled ? 'site-header--scrolled' : ''}`}>
+        <a className="brand" href="#top" onClick={closeMenu} aria-label="Rantau UK home">
+          <img
+            className="brand__mark"
+            src={brandFlower}
+            alt=""
+            width={48}
+            height={48}
+            decoding="async"
+          />
+          <span>
+            Rantau UK <em>’26</em>
+          </span>
         </a>
-        <button className="menu-button" type="button" aria-expanded={menuOpen} aria-controls="site-nav" onClick={() => setMenuOpen(!menuOpen)}>
+
+        <button
+          className="menu-button"
+          type="button"
+          aria-expanded={menuOpen}
+          aria-controls="site-nav"
+          onClick={() => setMenuOpen(!menuOpen)}
+        >
           <span className="sr-only">Toggle navigation</span>
           <span /> <span />
         </button>
+
         <nav className={`site-nav ${menuOpen ? 'site-nav--open' : ''}`} id="site-nav" aria-label="Main navigation">
-          {navItems.map(([label, href]) => <a key={href} href={href} onClick={closeMenu}>{label}</a>)}
-          <a className="nav-cta" href="#festival" onClick={closeMenu}>Get involved <span>→</span></a>
+          {navItems.map(([label, href]) => {
+            const id = href.slice(1)
+            return (
+              <a
+                key={href}
+                href={href}
+                className={activeSection === id ? 'is-active' : undefined}
+                onClick={closeMenu}
+              >
+                {label}
+              </a>
+            )
+          })}
+          <a className="nav-cta" href="#join" onClick={closeMenu}>
+            Get involved <span>→</span>
+          </a>
         </nav>
       </header>
 
-      <main>
+      <main id="main-content">
         <section className="hero" id="home" aria-labelledby="hero-title">
           <div className="hero__content">
             <p className="eyebrow eyebrow--gold">Malaysian Diaspora Network UK</p>
             <h1 id="hero-title">{content.about.tagline}</h1>
             <p className="hero__summary">{content.about.summary}</p>
             <div className="hero__actions">
-              <a className="button button--gold" href={content.about.hero_cta_primary.href}> {content.about.hero_cta_primary.label} <span>↗</span></a>
-              <button className="button button--ghost" type="button" onClick={() => showAction('join')}>{content.about.hero_cta_secondary.label}</button>
+              <a className="button button--gold" href={content.about.hero_cta_primary.href}>
+                {content.about.hero_cta_primary.label} <span>↗</span>
+              </a>
+              <button
+                className="button button--ghost"
+                type="button"
+                onClick={() => openActionModal('join')}
+              >
+                {content.about.hero_cta_secondary.label}
+              </button>
             </div>
           </div>
           <img
             className="hero__journey"
             src={heroJourney}
             alt="A Wau Bulan joins a gold flight path from Kuala Lumpur to London"
+            width={1440}
+            height={480}
+            fetchPriority="high"
+            decoding="async"
           />
-          <a className="hero__scroll" href="#about"><span>Scroll to explore</span><i aria-hidden="true">↓</i></a>
+          <a className="hero__scroll" href="#about">
+            <span>Scroll to explore</span>
+            <i aria-hidden="true">↓</i>
+          </a>
         </section>
 
         <SongketDivider />
@@ -91,9 +214,27 @@ function App() {
             </div>
             <div className="showcase__weave" data-reveal="weave" aria-hidden="true" />
             <div className="showcase__cards">
-              <article className="showcase-card showcase-card--songket" data-reveal="fade-up" data-delay="0"><div><h3>Culture</h3><i /></div><p>Share, celebrate and keep our Malaysian roots alive in the UK.</p></article>
-              <article className="showcase-card showcase-card--wood" data-reveal="fade-up" data-delay="1"><div><h3>People</h3><i /></div><p>A welcoming home for Malaysians from all walks of life.</p></article>
-              <article className="showcase-card showcase-card--batik" data-reveal="fade-up" data-delay="2"><div><h3>Opportunity</h3><i /></div><p>Connect, collaborate and grow together in the UK.</p></article>
+              <article className="showcase-card showcase-card--songket" data-reveal="fade-up" data-delay="0">
+                <div>
+                  <h3>Culture</h3>
+                  <i />
+                </div>
+                <p>Share, celebrate and keep our Malaysian roots alive in the UK.</p>
+              </article>
+              <article className="showcase-card showcase-card--wood" data-reveal="fade-up" data-delay="1">
+                <div>
+                  <h3>People</h3>
+                  <i />
+                </div>
+                <p>A welcoming home for Malaysians from all walks of life.</p>
+              </article>
+              <article className="showcase-card showcase-card--batik" data-reveal="fade-up" data-delay="2">
+                <div>
+                  <h3>Opportunity</h3>
+                  <i />
+                </div>
+                <p>Connect, collaborate and grow together in the UK.</p>
+              </article>
             </div>
             <BoardingPass />
           </div>
@@ -105,16 +246,35 @@ function App() {
 
         <VisionSection />
 
-        <CommunitySection onAction={showAction} />
+        <CommunitySection onAction={openActionModal} />
 
         <SongketDivider />
 
-        <FestivalSection onAction={showAction} />
+        <FestivalSection onAction={openActionModal} />
       </main>
 
-      <FooterSection />
+      <FooterSection onNotice={setToast} />
 
-      {action && <div className="toast" role="status"><span>✦</span><p>{toast}</p><button type="button" onClick={() => setAction(null)} aria-label="Dismiss message">×</button></div>}
+      <a
+        href="#top"
+        className={`back-to-top ${showBackToTop ? 'is-visible' : ''}`}
+        aria-label="Back to top"
+      >
+        <span aria-hidden="true">↑</span>
+        <span>Top</span>
+      </a>
+
+      <DemoModal action={modalAction} onClose={() => setModalAction(null)} />
+
+      {toast && (
+        <div className="toast" role="status">
+          <span>✦</span>
+          <p>{toast}</p>
+          <button type="button" onClick={() => setToast('')} aria-label="Dismiss message">
+            ×
+          </button>
+        </div>
+      )}
     </div>
   )
 }

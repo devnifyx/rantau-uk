@@ -4,11 +4,11 @@ import { CountUpNumber } from './CountUpNumber';
 import { MapPinIcon } from './AboutIcons';
 import songketPanelImg from '../assets/generated/songket-panel.webp';
 import songketNavyGoldImg from '../assets/generated/songket-navy-gold.webp';
-import hibiscusImg from '../assets/generated/about-hibiscus.png';
-import watermarkHibiscusImg from '../assets/generated/brand-hibiscus.png';
+import hibiscusImg from '../assets/generated/about-hibiscus.webp';
+import watermarkHibiscusImg from '../assets/generated/brand-hibiscus.webp';
 import londonSkyImg from '../assets/generated/journey-london-sky.webp';
 
-export type FestivalAction = 'tickets' | 'volunteer' | 'stall' | 'join';
+export type FestivalAction = 'tickets' | 'volunteer' | 'stall' | 'join' | 'affiliate' | 'partner';
 
 interface FestivalSectionProps {
   onAction: (action: FestivalAction) => void;
@@ -222,13 +222,13 @@ export function FestivalSection({ onAction }: FestivalSectionProps) {
           className="festival__songket-corner festival__songket-corner--tr"
           aria-hidden="true"
         >
-          <img src={songketPanelImg} alt="" />
+          <img src={songketPanelImg} alt="" loading="lazy" decoding="async" />
         </div>
         <div
           className="festival__songket-corner festival__songket-corner--bl"
           aria-hidden="true"
         >
-          <img src={songketPanelImg} alt="" />
+          <img src={songketPanelImg} alt="" loading="lazy" decoding="async" />
         </div>
 
         <div className="festival__skyline-wrap" aria-hidden="true">
@@ -239,6 +239,8 @@ export function FestivalSection({ onAction }: FestivalSectionProps) {
           src={hibiscusImg}
           alt=""
           className="festival__hibiscus"
+          loading="lazy"
+          decoding="async"
           aria-hidden="true"
         />
 
@@ -372,6 +374,8 @@ export function FestivalSection({ onAction }: FestivalSectionProps) {
                 src={watermarkHibiscusImg}
                 alt=""
                 className="programme__watermark"
+                loading="lazy"
+                decoding="async"
                 aria-hidden="true"
               />
               <div className="programme__heading">
@@ -391,6 +395,8 @@ export function FestivalSection({ onAction }: FestivalSectionProps) {
                   <button
                     type="button"
                     role="tab"
+                    id={`programme-tab-${index}`}
+                    aria-controls={`programme-panel-${index}`}
                     aria-selected={activeDay === index}
                     key={day.day}
                     onClick={() => setActiveDay(index)}
@@ -400,14 +406,23 @@ export function FestivalSection({ onAction }: FestivalSectionProps) {
                 ))}
               </div>
 
-              <ol className="programme__list" key={activeDay}>
-                {festival.programme[activeDay].items.map((item) => (
-                  <li key={`${item.time}-${item.title}`}>
-                    <time>{item.time}</time>
-                    <span>{item.title}</span>
-                  </li>
-                ))}
-              </ol>
+              <div
+                role="tabpanel"
+                id={`programme-panel-${activeDay}`}
+                aria-labelledby={`programme-tab-${activeDay}`}
+              >
+                <ol className="programme__list" key={activeDay}>
+                  {festival.programme[activeDay].items.map((item, idx) => (
+                    <li
+                      key={`${item.time}-${item.title}`}
+                      style={{ ['--row-index' as string]: idx }}
+                    >
+                      <time>{item.time}</time>
+                      <span>{item.title}</span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
             </div>
 
             <div
@@ -417,7 +432,7 @@ export function FestivalSection({ onAction }: FestivalSectionProps) {
               data-delay="1"
             >
               <div className="tickets__corner-songket" aria-hidden="true">
-                <img src={songketNavyGoldImg} alt="" />
+                <img src={songketNavyGoldImg} alt="" loading="lazy" decoding="async" />
               </div>
 
               <div className="festival__card-eyebrow-row festival__card-eyebrow-row--light">

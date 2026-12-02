@@ -1,8 +1,12 @@
 import content from '../data/content.json';
-import aboutWauImg from '../assets/generated/about-wau.png';
-import hibiscusImg from '../assets/generated/about-hibiscus.png';
-import watermarkHibiscusImg from '../assets/generated/brand-hibiscus.png';
+import aboutWauImg from '../assets/generated/about-wau.webp';
+import hibiscusImg from '../assets/generated/about-hibiscus.webp';
+import watermarkHibiscusImg from '../assets/generated/brand-hibiscus.webp';
 import songketPanelImg from '../assets/generated/songket-panel.webp';
+
+interface FooterSectionProps {
+  onNotice?: (message: string) => void;
+}
 
 function FooterBadgeIcon({ kind }: { kind: 'mail' | 'phone' | 'share' }) {
   if (kind === 'mail') {
@@ -162,10 +166,19 @@ function FooterCornerDrape({ position }: { position: 'tr' | 'bl' }) {
   );
 }
 
-export function FooterSection() {
+export function FooterSection({ onNotice }: FooterSectionProps) {
   const socialEntries = Object.entries(content.contact.social).filter(
     ([key]) => key !== '_note',
   );
+
+  const handleEmailClick = (email: string) => {
+    navigator.clipboard?.writeText(email).catch(() => {});
+    onNotice?.(`Demo email copied (${email}) — no live inbox connected.`);
+  };
+
+  const handleSocialClick = (network: string, handle: string) => {
+    onNotice?.(`Demo ${network} handle (${handle}) — links remain '#' for hackathon demo.`);
+  };
 
   return (
     <footer className="site-footer" id="contact">
@@ -176,6 +189,8 @@ export function FooterSection() {
         src={watermarkHibiscusImg}
         alt=""
         className="footer__watermark-hibiscus"
+        loading="lazy"
+        decoding="async"
         aria-hidden="true"
       />
 
@@ -212,11 +227,15 @@ export function FooterSection() {
               src={aboutWauImg}
               alt=""
               className="footer__wau-art"
+              loading="lazy"
+              decoding="async"
             />
             <img
               src={hibiscusImg}
               alt=""
               className="footer__hibiscus-art"
+              loading="lazy"
+              decoding="async"
             />
           </div>
         </div>
@@ -232,10 +251,24 @@ export function FooterSection() {
               <p className="eyebrow">Say hello</p>
             </div>
             <div className="footer__col-body">
-              <a className="footer__link" href="#contact">
+              <a
+                className="footer__link"
+                href="#contact"
+                onClick={(event) => {
+                  event.preventDefault();
+                  handleEmailClick(content.contact.email);
+                }}
+              >
                 {content.contact.email}
               </a>
-              <a className="footer__link" href="#contact">
+              <a
+                className="footer__link"
+                href="#contact"
+                onClick={(event) => {
+                  event.preventDefault();
+                  handleEmailClick(content.contact.festival_email);
+                }}
+              >
                 {content.contact.festival_email}
               </a>
             </div>
@@ -268,7 +301,14 @@ export function FooterSection() {
             </div>
             <div className="social-links">
               {socialEntries.map(([network, handle]) => (
-                <a href="#" key={network}>
+                <a
+                  href="#"
+                  key={network}
+                  onClick={(event) => {
+                    event.preventDefault();
+                    handleSocialClick(network, handle);
+                  }}
+                >
                   <span className="social-links__icon" aria-hidden="true">
                     <SocialNetworkIcon network={network} />
                   </span>

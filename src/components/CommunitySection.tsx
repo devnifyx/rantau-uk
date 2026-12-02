@@ -1,12 +1,12 @@
 import content from '../data/content.json'
 import songketSwatch from '../assets/generated/songket-navy-gold.webp'
 import songketPanel from '../assets/generated/songket-panel.webp'
-import aboutHibiscus from '../assets/generated/about-hibiscus.png'
-import brandHibiscus from '../assets/generated/brand-hibiscus.png'
+import aboutHibiscus from '../assets/generated/about-hibiscus.webp'
+import brandHibiscus from '../assets/generated/brand-hibiscus.webp'
 import londonSkylineSilhouette from '../assets/generated/about-skyline-london.webp'
 import { MapPinIcon } from './AboutIcons'
 
-type ActionName = 'tickets' | 'volunteer' | 'stall' | 'join'
+type ActionName = 'tickets' | 'volunteer' | 'stall' | 'join' | 'affiliate' | 'partner'
 
 function InvolvedIcon({ index }: { index: number }) {
   switch (index) {
@@ -94,7 +94,7 @@ export function CommunitySection({ onAction }: { onAction: (action: ActionName) 
               >
                 <div className={`portrait portrait--${variant}`} aria-hidden="true">
                   {variant === 2 ? (
-                    <img className="portrait__hibiscus" src={brandHibiscus} alt="" />
+                    <img className="portrait__hibiscus" src={brandHibiscus} alt="" loading="lazy" decoding="async" />
                   ) : (
                     <div
                       className="portrait__songket"
@@ -140,6 +140,8 @@ export function CommunitySection({ onAction }: { onAction: (action: ActionName) 
                   className="voice-card__skyline"
                   src={londonSkylineSilhouette}
                   alt=""
+                  loading="lazy"
+                  decoding="async"
                   aria-hidden="true"
                 />
               ) : (
@@ -147,6 +149,8 @@ export function CommunitySection({ onAction }: { onAction: (action: ActionName) 
                   className="voice-card__hibiscus"
                   src={brandHibiscus}
                   alt=""
+                  loading="lazy"
+                  decoding="async"
                   aria-hidden="true"
                 />
               )}
@@ -181,24 +185,27 @@ export function CommunitySection({ onAction }: { onAction: (action: ActionName) 
           </div>
 
           <div className="involved-grid">
-            {content.optional_extras.get_involved.map((item, index) => (
-              <button
-                className="involved-card"
-                type="button"
-                onClick={() => onAction(index === 0 ? 'join' : index === 1 ? 'volunteer' : 'stall')}
-                key={item.title}
-              >
+            {content.optional_extras.get_involved.map((item, index) => {
+              const actions: ActionName[] = ['join', 'volunteer', 'affiliate', 'partner']
+              return (
+                <button
+                  className="involved-card"
+                  type="button"
+                  onClick={() => onAction(actions[index] ?? 'join')}
+                  key={item.title}
+                >
                 <div className="involved-card__top">
                   <InvolvedIcon index={index} />
                   <i aria-hidden="true">↗</i>
                 </div>
-                <strong>{item.title}</strong>
-                <p>{item.body}</p>
-              </button>
-            ))}
+                  <strong>{item.title}</strong>
+                  <p>{item.body}</p>
+                </button>
+              )
+            })}
           </div>
 
-          <img className="get-involved__hibiscus" src={aboutHibiscus} alt="" aria-hidden="true" />
+          <img className="get-involved__hibiscus" src={aboutHibiscus} alt="" loading="lazy" decoding="async" aria-hidden="true" />
         </div>
       </div>
     </section>

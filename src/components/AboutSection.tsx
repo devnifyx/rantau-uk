@@ -1,7 +1,7 @@
 import content from '../data/content.json'
-import aboutWestminster from '../assets/generated/about-westminster.jpg'
-import aboutHibiscus from '../assets/generated/about-hibiscus.png'
-import aboutWau from '../assets/generated/about-wau.png'
+import aboutWestminster from '../assets/generated/about-westminster.webp'
+import aboutHibiscus from '../assets/generated/about-hibiscus.webp'
+import aboutWau from '../assets/generated/about-wau.webp'
 import { CountUpNumber } from './CountUpNumber'
 import {
   FactIcon,
@@ -45,7 +45,7 @@ export function AboutSection() {
       <div className="about__inner">
         <div className="about__grid">
           <div className="about__backdrop" data-reveal="fade" aria-hidden="true">
-            <img className="about__westminster" src={aboutWestminster} alt="" />
+            <img className="about__westminster" src={aboutWestminster} alt="" loading="lazy" decoding="async" />
           </div>
 
           <div className="about__copy" data-reveal="fade-up">
@@ -59,7 +59,7 @@ export function AboutSection() {
               <h2 id="about-title" className="about__title">
                 Rantau <span>UK</span>
               </h2>
-              <img className="about__wau" src={aboutWau} alt="" aria-hidden="true" />
+              <img className="about__wau" src={aboutWau} alt="" loading="lazy" decoding="async" aria-hidden="true" />
             </div>
 
             <p className="about__full-name">
@@ -101,7 +101,7 @@ export function AboutSection() {
 
           <div className="about__foreground" data-reveal="fade" aria-hidden="true">
             <div className="about__hibiscus-frame">
-              <img className="about__hibiscus" src={aboutHibiscus} alt="" />
+              <img className="about__hibiscus" src={aboutHibiscus} alt="" loading="lazy" decoding="async" />
             </div>
           </div>
         </div>
