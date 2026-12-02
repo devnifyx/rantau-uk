@@ -77,9 +77,9 @@ html {
 
 .site-header--scrolled {
   height: 4rem;
-  background: rgb(7 12 36 / 86%);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: rgb(7 12 36 / 95%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   border-bottom-color: rgb(215 164 59 / 34%);
   box-shadow: 0 .65rem 1.8rem rgb(4 7 24 / 30%);
 }
@@ -149,7 +149,9 @@ html {
     flex-direction: column;
     align-items: stretch;
     gap: .9rem;
-    background: rgb(11 16 51 / 96%);
+    background: rgb(9 14 42 / 98%);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     border: 1px solid rgb(244 217 141 / 46%);
     border-radius: 1rem;
     box-shadow: 0 1.2rem 3rem rgb(0 0 0 / 50%);
@@ -225,6 +227,21 @@ html {
   left: clamp(var(--g), 8.8vw, 8.2rem);
   bottom: 1.05rem;
   animation: hero-rise .75s .45s both cubic-bezier(.2,.8,.2,1);
+}
+
+@media (min-width: 1520px) {
+  .site-header {
+    padding-inline: max(8.2rem, calc((100vw - var(--max)) / 2));
+  }
+  .hero {
+    padding-left: max(8.2rem, calc((100vw - var(--max)) / 2));
+  }
+  .hero__scroll {
+    left: max(8.2rem, calc((100vw - var(--max)) / 2));
+  }
+  .hero__journey {
+    right: max(0px, calc((100vw - var(--max)) / 2 - 4.5rem));
+  }
 }
 
 .hero__scroll i {
@@ -1485,6 +1502,32 @@ html {
   }
 }
 
+@media (max-width: 1120px) {
+  .showcase__cards {
+    gap: clamp(1rem, 2.5vw, 2.4rem);
+  }
+}
+
+@media (max-width: 900px) {
+  .showcase__weave-wrap {
+    height: 10rem;
+    opacity: .68;
+  }
+  .showcase__cards {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  .showcase-card {
+    min-height: 9.6rem;
+  }
+  .showcase-card::after {
+    width: 58%;
+  }
+  .showcase-card > * {
+    max-width: 58%;
+  }
+}
+
 @media (max-width: 767px) {
   .hero { min-height: 43rem; padding: 7.8rem var(--g) 3rem; }
   .hero h1 { font-size: clamp(2.4rem, 10.6vw, 4rem); }
@@ -2044,6 +2087,15 @@ html {
   line-height: 1.52;
 }
 
+@media (max-width: 1180px) {
+  .vision__flight {
+    right: 1.4rem;
+    top: .35rem;
+    width: min(46%, 32rem);
+    opacity: .78;
+  }
+}
+
 @media (max-width: 1023px) {
   .vision .commitment-grid {
     grid-template-columns: 1fr 1fr;
@@ -2063,6 +2115,28 @@ html {
   .vision .value:nth-of-type(2) {
     border-left: 0;
     padding-left: 0;
+  }
+}
+
+@media (max-width: 900px) {
+  .vision__flight {
+    right: .5rem;
+    top: .25rem;
+    width: 42%;
+    opacity: .52;
+  }
+  .vision .vision__statements {
+    grid-template-columns: 1fr;
+  }
+  .vision .vision__card--navy {
+    padding-left: clamp(1.7rem, 3vw, 2.4rem);
+  }
+  .vision .vision__card--cream {
+    padding-right: clamp(1.7rem, 3vw, 2.4rem);
+  }
+  .vision__hibiscus-cluster,
+  .vision__wau-cluster {
+    display: none;
   }
 }
 
@@ -2685,6 +2759,13 @@ html {
 }
 
 @media (max-width: 420px) {
+  .about__chapters-corner {
+    width: 5.2rem;
+    height: 5.2rem;
+  }
+  .about__chapters-eyebrow {
+    padding-right: 3.2rem;
+  }
   .about .fact-strip--about {
     grid-template-columns: 1fr;
   }
@@ -2697,6 +2778,20 @@ html {
   .about .fact-strip--about .fact:last-of-type {
     grid-column: auto;
     justify-content: flex-start;
+  }
+}
+
+@media (max-width: 380px) {
+  .community .committee-card {
+    grid-template-columns: 6rem 1fr;
+  }
+  .community .portrait {
+    width: 5.2rem;
+    height: 6.4rem;
+    margin: .75rem 0 .75rem .75rem;
+  }
+  .community .committee-card__body {
+    padding: .8rem .85rem .85rem .65rem;
   }
 }
 
@@ -3557,6 +3652,16 @@ html {
   }
 }
 
+@media (max-width: 420px) {
+  .tickets__corner-songket {
+    width: 5.2rem;
+    height: 5.2rem;
+  }
+  .festival .tickets h3 {
+    padding-right: 2.8rem;
+  }
+}
+
 /* Section 06 Editorial Footer & Contact */
 .site-footer {
   position: relative;
@@ -4193,7 +4298,7 @@ html {
   position: fixed;
   inset: 0;
   z-index: 45;
-  padding: 1.25rem;
+  padding: clamp(.65rem, 2.5vw, 1.25rem);
   display: grid;
   place-items: center;
   overflow-y: auto;
@@ -4221,7 +4326,10 @@ html {
 
 .action-modal {
   position: relative;
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  max-height: calc(100dvh - 1.5rem);
   width: min(33.5rem, 100%);
   padding: clamp(1.5rem, 3.5vw, 2.2rem);
   border-radius: 1.25rem;
@@ -4451,6 +4559,13 @@ html {
 }
 
 @media (max-width: 560px) {
+  .action-modal {
+    padding: 1.25rem 1.05rem;
+  }
+  .action-modal__preview {
+    gap: .65rem;
+    padding: .8rem .85rem;
+  }
   .action-modal__choices {
     grid-template-columns: 1fr;
   }
