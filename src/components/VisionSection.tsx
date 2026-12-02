@@ -2,9 +2,9 @@ import content from '../data/content.json'
 import songketSwatch from '../assets/generated/songket-navy-gold.webp'
 import songketTerracotta from '../assets/generated/songket-panel.webp'
 import batikPanel from '../assets/generated/batik-panel.webp'
-import aboutHibiscus from '../assets/generated/about-hibiscus.webp'
+import visionHibiscusSprig from '../assets/generated/vision-hibiscus-sprig.webp'
 import londonSky from '../assets/generated/journey-london-sky.webp'
-import wauFiligree from '../assets/generated/journey-02-wau.webp'
+import wauFiligree from '../assets/generated/vision-wau-filigree.webp'
 import { HibiscusCrest, SongketCorner, SongketRailSvg } from './AboutIcons'
 
 function CommitmentIcon({ index }: { index: number }) {
@@ -161,8 +161,6 @@ export function VisionSection() {
     <section className="vision section section--cream" id="vision" aria-labelledby="vision-title">
       <div className="vision__sky-band" aria-hidden="true">
         <img className="vision__london" src={londonSky} alt="" loading="lazy" decoding="async" />
-        <div className="vision__wau-glow" />
-        <img className="vision__wau" src={wauFiligree} alt="" loading="lazy" decoding="async" />
         <svg className="vision__flight" viewBox="0 0 900 280" fill="none">
           <path
             d="M 220 206 Q 385 186 525 84"
@@ -225,18 +223,27 @@ export function VisionSection() {
           </div>
 
           <div className="vision__hibiscus-cluster" data-reveal="fade" aria-hidden="true">
-            <svg className="vision__foliage" viewBox="0 0 140 180" fill="none">
-              <g stroke="#8e7939" strokeWidth="1.2" strokeLinecap="round" opacity=".82">
-                <path d="M22 172C26 118 38 66 64 16" />
-                <path d="M34 114c-14-8-22-20-20-34 14 4 24 14 20 34Z" fill="#7c874e" fillOpacity=".36" />
-                <path d="M44 86c16-8 28-6 36 6-12 8-26 8-36-6Z" fill="#7c874e" fillOpacity=".36" />
-                <path d="M52 54c-12-10-16-24-8-36 12 6 18 20 8 36Z" fill="#7c874e" fillOpacity=".34" />
-                <circle cx="80" cy="72" r="4" fill="#e8ba50" stroke="none" opacity=".92" />
-                <circle cx="72" cy="60" r="2.8" fill="#d7a43b" stroke="none" opacity=".85" />
-                <circle cx="92" cy="82" r="3" fill="#e8ba50" stroke="none" opacity=".88" />
-              </g>
-            </svg>
-            <img className="vision__hibiscus" src={aboutHibiscus} alt="" loading="lazy" decoding="async" />
+            <img
+              className="vision__hibiscus"
+              src={visionHibiscusSprig}
+              alt=""
+              width={426}
+              height={640}
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+
+          <div className="vision__wau-cluster" data-reveal="fade" aria-hidden="true">
+            <img
+              className="vision__wau"
+              src={wauFiligree}
+              alt=""
+              width={420}
+              height={443}
+              loading="lazy"
+              decoding="async"
+            />
           </div>
         </div>
 

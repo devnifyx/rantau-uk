@@ -1622,30 +1622,9 @@
   mask-composite: intersect;
 }
 
-.vision__wau-glow {
-  position: absolute;
-  right: 0;
-  top: 0;
-  width: 22rem;
-  height: 16rem;
-  background: radial-gradient(circle at 82% 28%, rgb(11 16 51 / 78%), transparent 72%);
-  pointer-events: none;
-}
-
-.vision__wau {
-  position: absolute;
-  right: clamp(1rem, 2.8vw, 2.8rem);
-  top: clamp(.8rem, 2vw, 1.8rem);
-  width: clamp(7rem, 11.5vw, 10.8rem);
-  height: auto;
-  mix-blend-mode: lighten;
-  opacity: .98;
-  animation: wau-breeze 7.5s ease-in-out infinite;
-}
-
 .vision__flight {
   position: absolute;
-  right: clamp(12rem, 19vw, 21rem);
+  right: clamp(7rem, 13vw, 15rem);
   top: .8rem;
   width: min(55%, 42rem);
   height: auto;
@@ -1767,7 +1746,7 @@
 }
 
 .vision .vision__card--navy {
-  padding-left: clamp(2.1rem, 3.4vw, 2.8rem);
+  padding-left: clamp(3.2rem, 5vw, 4.6rem);
   background: linear-gradient(155deg, #102048 0%, #091331 100%);
   box-shadow:
     0 1.2rem 2.8rem rgb(11 16 51 / 20%),
@@ -1776,6 +1755,7 @@
 }
 
 .vision .vision__card--cream {
+  padding-right: clamp(2.8rem, 4.4vw, 4rem);
   background: linear-gradient(145deg, #fffdf9 0%, #f9f0de 100%);
   box-shadow:
     0 1rem 2.4rem rgb(11 16 51 / 10%),
@@ -1852,30 +1832,35 @@
 
 .vision__hibiscus-cluster {
   position: absolute;
-  left: clamp(-2.9rem, -3.2vw, -1.9rem);
-  bottom: clamp(-2rem, -2.3vw, -1.4rem);
-  width: clamp(6.6rem, 9.5vw, 8.8rem);
-  height: clamp(8.2rem, 11.5vw, 10.6rem);
+  left: clamp(-4.6rem, -5vw, -3.1rem);
+  bottom: clamp(-2.8rem, -3.1vw, -1.9rem);
+  width: clamp(6.4rem, 9vw, 8.2rem);
   z-index: 4;
   pointer-events: none;
 }
 
-.vision__foliage {
-  position: absolute;
-  left: .4rem;
-  bottom: 1.8rem;
-  width: 72%;
-  height: auto;
-}
-
 .vision__hibiscus {
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  width: 88%;
+  width: 100%;
   height: auto;
   display: block;
   filter: drop-shadow(0 .35rem .85rem rgb(11 16 51 / 25%));
+}
+
+.vision__wau-cluster {
+  position: absolute;
+  top: clamp(-3.2rem, -3.8vw, -2.1rem);
+  right: clamp(-3.8rem, -4.2vw, -2.3rem);
+  width: clamp(6.6rem, 9.2vw, 8.5rem);
+  z-index: 4;
+  pointer-events: none;
+}
+
+.vision__wau {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 .45rem .95rem rgb(11 16 51 / 18%));
+  animation: wau-breeze 7.5s ease-in-out infinite;
 }
 
 .vision .commitment-grid {
@@ -2069,7 +2054,11 @@
   .vision .vision__card--navy {
     padding-left: 1.7rem;
   }
-  .vision__hibiscus-cluster {
+  .vision .vision__card--cream {
+    padding-right: 1.7rem;
+  }
+  .vision__hibiscus-cluster,
+  .vision__wau-cluster {
     display: none;
   }
   .vision .commitment-grid {
