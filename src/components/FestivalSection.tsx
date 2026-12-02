@@ -12,6 +12,10 @@ import pentasUtamaImg from '../assets/generated/festival-02-pentas-utama.webp';
 import kampungKidsImg from '../assets/generated/festival-03-kampung-kids.webp';
 import rantauTalksImg from '../assets/generated/festival-04-rantau-talks.webp';
 import pasarMalamImg from '../assets/generated/festival-05-pasar-malam.webp';
+import jalanMakanVideo from '../assets/generated/festival-01-jalan-makan.mp4';
+import kampungKidsVideo from '../assets/generated/festival-03-kampung-kids.mp4';
+import rantauTalksVideo from '../assets/generated/festival-04-rantau-talks.mp4';
+import pasarMalamVideo from '../assets/generated/festival-05-pasar-malam.mp4';
 
 export type FestivalAction = 'tickets' | 'volunteer' | 'stall' | 'join' | 'affiliate' | 'partner';
 
@@ -220,6 +224,7 @@ interface HighlightMediaSpec {
 const HIGHLIGHT_MEDIA: readonly HighlightMediaSpec[] = [
   {
     image: jalanMakanImg,
+    video: jalanMakanVideo,
     alt: 'Malaysian nasi lemak on banana leaf with crispy fried chicken, sambal, peanuts, ikan bilis, and satay skewers',
     dayIndex: 0,
     itemTime: '11:00',
@@ -236,6 +241,7 @@ const HIGHLIGHT_MEDIA: readonly HighlightMediaSpec[] = [
   },
   {
     image: kampungKidsImg,
+    video: kampungKidsVideo,
     alt: 'Malaysian family canting traditional floral batik together in the afternoon sunlight',
     dayIndex: 1,
     itemTime: '12:30',
@@ -244,6 +250,7 @@ const HIGHLIGHT_MEDIA: readonly HighlightMediaSpec[] = [
   },
   {
     image: rantauTalksImg,
+    video: rantauTalksVideo,
     alt: 'Malaysian founder in navy batik shirt speaking into a microphone during Rantau Talks',
     dayIndex: 0,
     itemTime: '14:00',
@@ -252,6 +259,7 @@ const HIGHLIGHT_MEDIA: readonly HighlightMediaSpec[] = [
   },
   {
     image: pasarMalamImg,
+    video: pasarMalamVideo,
     alt: 'Malaysian night market stalls glowing beneath overhead string lights at twilight',
     dayIndex: 0,
     itemTime: '18:00',
@@ -356,20 +364,30 @@ function FestivalHighlightCard({
   onJumpToProgramme,
 }: FestivalHighlightCardProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const isHoveringRef = useRef(false);
   const [videoPlaying, setVideoPlaying] = useState(false);
 
   const startHoverVideo = () => {
     const video = videoRef.current;
     if (!media.video || !video) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    isHoveringRef.current = true;
     video
       .play()
-      .then(() => setVideoPlaying(true))
+      .then(() => {
+        if (!isHoveringRef.current) {
+          video.pause();
+          video.currentTime = 0;
+          return;
+        }
+        setVideoPlaying(true);
+      })
       .catch(() => {});
   };
 
   const stopHoverVideo = () => {
     const video = videoRef.current;
+    isHoveringRef.current = false;
     if (!video) return;
     video.pause();
     video.currentTime = 0;
