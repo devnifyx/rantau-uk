@@ -1,4 +1,4 @@
-import { useRef, useState, type KeyboardEvent } from 'react';
+import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import content from '../data/content.json';
 import { CountUpNumber } from './CountUpNumber';
 import { MapPinIcon } from './AboutIcons';
@@ -7,6 +7,9 @@ import songketNavyGoldImg from '../assets/generated/songket-navy-gold.webp';
 import hibiscusImg from '../assets/generated/about-hibiscus.webp';
 import watermarkHibiscusImg from '../assets/generated/brand-hibiscus.webp';
 import londonSkyImg from '../assets/generated/journey-london-sky.webp';
+import pentasUtamaImg from '../assets/generated/festival-02-pentas-utama.webp';
+import rantauTalksImg from '../assets/generated/festival-04-rantau-talks.webp';
+import pasarMalamImg from '../assets/generated/festival-05-pasar-malam.webp';
 
 export type FestivalAction = 'tickets' | 'volunteer' | 'stall' | 'join' | 'affiliate' | 'partner';
 
@@ -201,11 +204,285 @@ function LondonSkylineIllustration() {
   );
 }
 
+interface HighlightMediaSpec {
+  image?: string;
+  /** Optional short muted clip (.mp4/.webm) that auto-plays on card hover/focus. */
+  video?: string;
+  alt: string;
+  dayIndex: number;
+  itemTime: string;
+  scheduleLabel: string;
+  fallbackTone: 'spice' | 'craft';
+}
+
+const HIGHLIGHT_MEDIA: readonly HighlightMediaSpec[] = [
+  {
+    alt: 'Malaysian street food spread including nasi lemak, satay, and laksa',
+    dayIndex: 0,
+    itemTime: '11:00',
+    scheduleLabel: 'Sat · 11:00',
+    fallbackTone: 'spice',
+  },
+  {
+    image: pentasUtamaImg,
+    alt: 'Malaysian cultural dancer in gold songket costume performing on the main stage',
+    dayIndex: 0,
+    itemTime: '16:00',
+    scheduleLabel: 'Sat · 16:00',
+    fallbackTone: 'spice',
+  },
+  {
+    alt: 'Family crafting colourful Malaysian wau kites and batik in the afternoon sun',
+    dayIndex: 1,
+    itemTime: '12:30',
+    scheduleLabel: 'Sun · 12:30',
+    fallbackTone: 'craft',
+  },
+  {
+    image: rantauTalksImg,
+    alt: 'Malaysian founder in navy batik shirt speaking into a microphone during Rantau Talks',
+    dayIndex: 0,
+    itemTime: '14:00',
+    scheduleLabel: 'Sat · 14:00',
+    fallbackTone: 'craft',
+  },
+  {
+    image: pasarMalamImg,
+    alt: 'Malaysian night market stalls glowing beneath overhead string lights at twilight',
+    dayIndex: 0,
+    itemTime: '18:00',
+    scheduleLabel: 'Sat · 18:00',
+    fallbackTone: 'spice',
+  },
+];
+
+function FallbackHighlightBackdrop({ index, tone }: { index: number; tone: 'spice' | 'craft' }) {
+  return (
+    <div
+      className={`festival-highlight-card__fallback festival-highlight-card__fallback--${tone}`}
+      aria-hidden="true"
+    >
+      <div
+        className="festival-highlight-card__fallback-weave"
+        style={{ backgroundImage: `url(${songketNavyGoldImg})` }}
+      />
+      {index === 0 ? (
+        <svg className="festival-highlight-card__fallback-art" viewBox="0 0 320 200" fill="none">
+          <defs>
+            <radialGradient id="jalanGlow" cx="50%" cy="46%" r="55%">
+              <stop offset="0%" stopColor="#f6b352" stopOpacity="0.62" />
+              <stop offset="55%" stopColor="#b84a27" stopOpacity="0.24" />
+              <stop offset="100%" stopColor="#0b1033" stopOpacity="0" />
+            </radialGradient>
+          </defs>
+          <rect width="320" height="200" fill="url(#jalanGlow)" />
+          <path d="M10 34Q160 58 310 34" stroke="#f4d98d" strokeOpacity="0.48" strokeWidth="1.2" />
+          {[56, 108, 160, 212, 264].map((cx, i) => (
+            <g key={cx}>
+              <circle cx={cx} cy={40 + (i % 2) * 5} r="5.5" fill="#f7e2a0" fillOpacity="0.88" />
+              <circle cx={cx} cy={40 + (i % 2) * 5} r="13" fill="#f4d98d" fillOpacity="0.18" />
+            </g>
+          ))}
+          {/* Serving dome & steaming satay bowl composition */}
+          <path
+            d="M84 126h152c-6 27-34 42-76 42s-70-15-76-42Z"
+            fill="#141e4d"
+            stroke="#f4d98d"
+            strokeWidth="2"
+          />
+          <path
+            d="M96 126c16-18 40-26 64-26s48 8 64 26"
+            fill="#ae573a"
+            fillOpacity="0.85"
+            stroke="#f4d98d"
+            strokeWidth="1.5"
+          />
+          <path
+            d="M196 106 244 74M208 118 256 88M136 92c0-10 8-14 8-22M160 86c0-10 8-14 8-22M184 92c0-10 8-14 8-22"
+            stroke="#f4d98d"
+            strokeWidth="2"
+            strokeLinecap="round"
+          />
+        </svg>
+      ) : (
+        <svg className="festival-highlight-card__fallback-art" viewBox="0 0 320 200" fill="none">
+          <defs>
+            <radialGradient id="kidsGlow" cx="52%" cy="44%" r="55%">
+              <stop offset="0%" stopColor="#f4d98d" stopOpacity="0.54" />
+              <stop offset="55%" stopColor="#d7a43b" stopOpacity="0.2" />
+              <stop offset="100%" stopColor="#0b1033" stopOpacity="0" />
+            </radialGradient>
+          </defs>
+          <rect width="320" height="200" fill="url(#kidsGlow)" />
+          {/* Soaring ornate Wau Bulan kite */}
+          <g transform="translate(160 88) rotate(-8)">
+            <path
+              d="M0-44c26 22 44 42 44 62 0 15-13 26-28 26-7 0-12-3-16-8-4 5-9 8-16 8-15 0-28-11-28-26 0-20 18-40 44-62Z"
+              fill="#152359"
+              stroke="#f4d98d"
+              strokeWidth="2"
+            />
+            <path d="M-36 16c16 6 56 6 72 0M0-44v80" stroke="#d7a43b" strokeWidth="1.4" />
+            <path d="M-2 36c6 18 6 32-2 46M4 36c8 14 14 26 10 42" stroke="#f4d98d" strokeWidth="1.4" strokeLinecap="round" />
+            <circle cx="0" cy="4" r="5" fill="#ae573a" stroke="#f4d98d" strokeWidth="1.2" />
+          </g>
+          {/* Floating festival bunting */}
+          <path d="M18 32Q95 52 175 26" stroke="#f4d98d" strokeOpacity="0.45" strokeWidth="1.2" />
+          <polygon points="36,36 48,39 40,51" fill="#ae573a" fillOpacity="0.88" />
+          <polygon points="68,42 80,43 72,56" fill="#f4d98d" fillOpacity="0.85" />
+          <polygon points="102,42 114,40 109,54" fill="#d7a43b" fillOpacity="0.88" />
+        </svg>
+      )}
+    </div>
+  );
+}
+
+interface FestivalHighlightCardProps {
+  highlight: { title: string; body: string };
+  index: number;
+  media: HighlightMediaSpec;
+  onJumpToProgramme: (dayIndex: number, itemTime: string) => void;
+}
+
+/** Editorial highlight card supporting a curved top image, hover zoom, and optional hover video playback. */
+function FestivalHighlightCard({
+  highlight,
+  index,
+  media,
+  onJumpToProgramme,
+}: FestivalHighlightCardProps) {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [videoPlaying, setVideoPlaying] = useState(false);
+
+  const startHoverVideo = () => {
+    const video = videoRef.current;
+    if (!media.video || !video) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    video
+      .play()
+      .then(() => setVideoPlaying(true))
+      .catch(() => {});
+  };
+
+  const stopHoverVideo = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    video.pause();
+    video.currentTime = 0;
+    setVideoPlaying(false);
+  };
+
+  return (
+    <article
+      className={`festival-highlight-card ${videoPlaying ? 'is-video-playing' : ''}`}
+      data-reveal="fade-up"
+      data-delay={String(index % 3)}
+      onMouseEnter={startHoverVideo}
+      onMouseLeave={stopHoverVideo}
+      onFocus={startHoverVideo}
+      onBlur={stopHoverVideo}
+    >
+      <div className="festival-highlight-card__media">
+        {media.image ? (
+          <img
+            className="festival-highlight-card__photo"
+            src={media.image}
+            alt={media.alt}
+            width={640}
+            height={420}
+            loading="lazy"
+            decoding="async"
+          />
+        ) : (
+          <FallbackHighlightBackdrop index={index} tone={media.fallbackTone} />
+        )}
+
+        {media.video && (
+          <video
+            ref={videoRef}
+            className="festival-highlight-card__video"
+            src={media.video}
+            poster={media.image}
+            muted
+            loop
+            playsInline
+            preload="none"
+            aria-hidden="true"
+          />
+        )}
+
+        <div
+          className="festival-highlight-card__songket"
+          style={{ backgroundImage: `url(${songketNavyGoldImg})` }}
+          aria-hidden="true"
+        />
+
+        <span className="festival-highlight-card__index">0{index + 1}</span>
+
+        <svg
+          className="festival-highlight-card__arch"
+          viewBox="0 0 320 26"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <path d="M0 24C88 6 232 6 320 24V26H0Z" fill="#fffdf9" />
+          <path
+            d="M0 24C88 6 232 6 320 24"
+            stroke="#d7a43b"
+            strokeOpacity="0.48"
+            strokeWidth="1.25"
+            fill="none"
+          />
+        </svg>
+      </div>
+
+      <div className="festival-highlight-card__body">
+        <span className="festival-highlight-card__icon" aria-hidden="true">
+          <HighlightIcon index={index} />
+        </span>
+        <h3>{highlight.title}</h3>
+        <p>{highlight.body}</p>
+        <div className="festival-highlight-card__footer">
+          <button
+            type="button"
+            className="festival-highlight-card__cta"
+            onClick={() => onJumpToProgramme(media.dayIndex, media.itemTime)}
+            aria-label={`View ${highlight.title} in festival programme (${media.scheduleLabel})`}
+          >
+            <span className="festival-highlight-card__slot">{media.scheduleLabel}</span>
+            <span className="festival-highlight-card__arrow" aria-hidden="true">
+              →
+            </span>
+          </button>
+        </div>
+      </div>
+    </article>
+  );
+}
+
 export function FestivalSection({ onAction }: FestivalSectionProps) {
   const [activeDay, setActiveDay] = useState(0);
+  const [highlightedSlot, setHighlightedSlot] = useState<{ day: number; time: string } | null>(null);
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const programmeRef = useRef<HTMLDivElement>(null);
   const festival = content.flagship_event;
   const stats = festival.last_year;
+
+  useEffect(() => {
+    if (!highlightedSlot) return;
+    const timer = window.setTimeout(() => setHighlightedSlot(null), 2600);
+    return () => window.clearTimeout(timer);
+  }, [highlightedSlot]);
+
+  const handleJumpToProgramme = (dayIndex: number, itemTime: string) => {
+    setActiveDay(dayIndex);
+    setHighlightedSlot({ day: dayIndex, time: itemTime });
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    programmeRef.current?.scrollIntoView({
+      behavior: reduced ? 'auto' : 'smooth',
+      block: 'center',
+    });
+  };
 
   const handleTabKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
     const count = festival.programme.length;
@@ -361,31 +638,18 @@ export function FestivalSection({ onAction }: FestivalSectionProps) {
             aria-label="Festival activities and highlights"
           >
             {festival.highlights.map((highlight, index) => (
-              <article
-                className="festival-highlight-card"
-                data-reveal="fade-up"
-                data-delay={String(index % 3)}
+              <FestivalHighlightCard
                 key={highlight.title}
-              >
-                <div className="festival-highlight-card__top">
-                  <span className="festival-highlight-card__index">
-                    0{index + 1}
-                  </span>
-                  <span
-                    className="festival-highlight-card__icon"
-                    aria-hidden="true"
-                  >
-                    <HighlightIcon index={index} />
-                  </span>
-                </div>
-                <h3>{highlight.title}</h3>
-                <p>{highlight.body}</p>
-              </article>
+                highlight={highlight}
+                index={index}
+                media={HIGHLIGHT_MEDIA[index] ?? HIGHLIGHT_MEDIA[0]}
+                onJumpToProgramme={handleJumpToProgramme}
+              />
             ))}
           </div>
 
           <div className="festival__lower-grid">
-            <div className="programme" data-reveal="fade-up">
+            <div className="programme" id="festival-programme" ref={programmeRef} data-reveal="fade-up">
               <img
                 src={watermarkHibiscusImg}
                 alt=""
@@ -434,15 +698,20 @@ export function FestivalSection({ onAction }: FestivalSectionProps) {
                 tabIndex={0}
               >
                 <ol className="programme__list" key={activeDay}>
-                  {festival.programme[activeDay].items.map((item, idx) => (
-                    <li
-                      key={`${item.time}-${item.title}`}
-                      style={{ ['--row-index' as string]: idx }}
-                    >
-                      <time>{item.time}</time>
-                      <span>{item.title}</span>
-                    </li>
-                  ))}
+                  {festival.programme[activeDay].items.map((item, idx) => {
+                    const isHighlighted =
+                      highlightedSlot?.day === activeDay && highlightedSlot?.time === item.time;
+                    return (
+                      <li
+                        key={`${item.time}-${item.title}`}
+                        className={isHighlighted ? 'is-highlighted' : undefined}
+                        style={{ ['--row-index' as string]: idx }}
+                      >
+                        <time>{item.time}</time>
+                        <span>{item.title}</span>
+                      </li>
+                    );
+                  })}
                 </ol>
               </div>
             </div>
