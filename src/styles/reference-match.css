@@ -173,10 +173,10 @@
 .hero__journey {
   position: absolute;
   z-index: 1;
-  width: min(63%, 57rem);
+  width: min(58%, 53.5rem);
   height: auto;
   right: 0;
-  bottom: .25rem;
+  bottom: clamp(1.85rem, 3vw, 2.85rem);
   pointer-events: none;
   filter: drop-shadow(0 .7rem 1.2rem rgb(0 0 0 / 18%));
   animation:
