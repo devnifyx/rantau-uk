@@ -792,7 +792,7 @@
 .history {
   position: relative;
   overflow: hidden;
-  padding: clamp(4.8rem, 8vw, 6.6rem) var(--g) clamp(7.5rem, 11.5vw, 11rem);
+  padding: clamp(3.6rem, 6vw, 4.8rem) var(--g) clamp(10.5rem, 15vw, 14rem);
   background:
     radial-gradient(circle at 18% 20%, rgb(30 48 104 / 35%), transparent 32rem),
     radial-gradient(circle at 50% 62%, rgb(215 164 59 / 6%), transparent 36rem),
@@ -845,8 +845,8 @@
   position: absolute;
   bottom: 0;
   left: 0;
-  width: min(60%, 54rem);
-  height: clamp(18rem, 29.5vw, 26.5rem);
+  width: min(56%, 50rem);
+  height: clamp(16.5rem, 24.5vw, 23rem);
   z-index: 1;
   pointer-events: none;
 }
@@ -928,7 +928,7 @@
 
 .history__intro {
   max-width: 39rem;
-  margin-bottom: clamp(1.8rem, 3.5vw, 2.8rem);
+  margin-bottom: clamp(1.15rem, 2.2vw, 1.75rem);
 }
 
 .history__intro h2 {
@@ -961,7 +961,7 @@
 .history .timeline {
   max-width: 70rem;
   margin: 0 auto;
-  padding: 1.2rem 0 0;
+  padding: .35rem 0 0;
   position: relative;
   list-style: none;
 }
@@ -997,7 +997,7 @@
 }
 
 .history .timeline__item + .timeline__item {
-  margin-top: -3.5rem;
+  margin-top: -4.05rem;
 }
 
 .history .timeline__item::after {
