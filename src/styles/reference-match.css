@@ -1,4 +1,12 @@
 /* Opening composition matched closely to the approved mockup. */
+html {
+  scroll-padding-top: calc(4rem - 1px);
+}
+
+#join {
+  scroll-margin-top: 1.5rem;
+}
+
 .brand__mark {
   width: 3rem;
   height: 3rem;
