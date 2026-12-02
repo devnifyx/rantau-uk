@@ -152,7 +152,8 @@
 .hero {
   min-height: 25.5rem;
   padding-top: 6.7rem;
-  padding-bottom: 2.6rem;
+  padding-bottom: 3.4rem;
+  padding-left: clamp(var(--g), 8.8vw, 8.2rem);
   grid-template-columns: 1fr 1.15fr;
   background: #0b1635 url('../assets/generated/hero-wallpaper-v2.webp') center / cover no-repeat;
 }
@@ -169,10 +170,10 @@
 .hero__journey {
   position: absolute;
   z-index: 1;
-  width: min(71%, 68rem);
+  width: min(63%, 57rem);
   height: auto;
-  right: 1.25rem;
-  bottom: .3rem;
+  right: 0;
+  bottom: .25rem;
   pointer-events: none;
   filter: drop-shadow(0 .7rem 1.2rem rgb(0 0 0 / 18%));
   animation:
@@ -210,6 +211,8 @@
 }
 
 .hero__scroll {
+  left: clamp(var(--g), 8.8vw, 8.2rem);
+  bottom: 1.05rem;
   animation: hero-rise .75s .45s both cubic-bezier(.2,.8,.2,1);
 }
 
@@ -1421,8 +1424,9 @@
 }
 
 @media (max-width: 767px) {
-  .hero { min-height: 43rem; padding-top: 7.8rem; }
+  .hero { min-height: 43rem; padding: 7.8rem var(--g) 3rem; }
   .hero h1 { font-size: clamp(2.4rem, 10.6vw, 4rem); }
+  .hero__scroll { left: var(--g); bottom: 1.15rem; }
   .hero__journey { width: 110%; right: -14%; bottom: 3.2rem; opacity: .72; }
   .showcase { padding-top: 2.6rem; }
   .showcase__cards { grid-template-columns: 1fr; gap: .9rem; }
