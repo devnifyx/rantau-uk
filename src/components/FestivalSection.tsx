@@ -7,7 +7,9 @@ import songketNavyGoldImg from '../assets/generated/songket-navy-gold.webp';
 import hibiscusImg from '../assets/generated/about-hibiscus.webp';
 import watermarkHibiscusImg from '../assets/generated/brand-hibiscus.webp';
 import londonSkyImg from '../assets/generated/journey-london-sky.webp';
+import jalanMakanImg from '../assets/generated/festival-01-jalan-makan.webp';
 import pentasUtamaImg from '../assets/generated/festival-02-pentas-utama.webp';
+import kampungKidsImg from '../assets/generated/festival-03-kampung-kids.webp';
 import rantauTalksImg from '../assets/generated/festival-04-rantau-talks.webp';
 import pasarMalamImg from '../assets/generated/festival-05-pasar-malam.webp';
 
@@ -217,7 +219,8 @@ interface HighlightMediaSpec {
 
 const HIGHLIGHT_MEDIA: readonly HighlightMediaSpec[] = [
   {
-    alt: 'Malaysian street food spread including nasi lemak, satay, and laksa',
+    image: jalanMakanImg,
+    alt: 'Malaysian nasi lemak on banana leaf with crispy fried chicken, sambal, peanuts, ikan bilis, and satay skewers',
     dayIndex: 0,
     itemTime: '11:00',
     scheduleLabel: 'Sat · 11:00',
@@ -232,7 +235,8 @@ const HIGHLIGHT_MEDIA: readonly HighlightMediaSpec[] = [
     fallbackTone: 'spice',
   },
   {
-    alt: 'Family crafting colourful Malaysian wau kites and batik in the afternoon sun',
+    image: kampungKidsImg,
+    alt: 'Malaysian family canting traditional floral batik together in the afternoon sunlight',
     dayIndex: 1,
     itemTime: '12:30',
     scheduleLabel: 'Sun · 12:30',
