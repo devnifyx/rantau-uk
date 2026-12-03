@@ -981,7 +981,14 @@ html {
   letter-spacing: -.02em;
 }
 
-.about .fact-strip--about .fact span {
+/* The count-up number is a <span> inside <strong>: keep the strong's serif style,
+   not the generic `.fact span` label style from global.css */
+.about .fact-strip--about .fact strong > span {
+  font: inherit;
+  color: inherit;
+}
+
+.about .fact-strip--about .fact__text > span {
   max-width: 14ch;
   color: #e6dcc8;
   font: 500 .62rem/1.3 var(--mono);
@@ -2817,18 +2824,23 @@ html {
   .about__chapters-eyebrow {
     padding-right: 3.2rem;
   }
-  .about .fact-strip--about {
-    grid-template-columns: 1fr;
-  }
-  .about .fact-strip--about .fact::before {
-    display: none;
-  }
-  .about .fact-strip--about .fact + .fact {
-    border-top: 1px solid rgb(215 164 59 / 24%);
-  }
+  /* Phones: keep the 2-column grid (last fact spans both), just tighter */
+  .about .fact-strip--about .fact,
+  .about .fact-strip--about .fact:first-of-type,
   .about .fact-strip--about .fact:last-of-type {
-    grid-column: auto;
-    justify-content: flex-start;
+    min-height: 0;
+    padding: .8rem .75rem;
+    gap: .55rem;
+  }
+  .about .fact-strip--about .fact__icon {
+    width: 1.4rem;
+    height: 1.4rem;
+  }
+  .about .fact-strip--about .fact strong {
+    font-size: 1.3rem;
+  }
+  .about .fact-strip--about .fact__text > span {
+    font-size: .56rem;
   }
 }
 
