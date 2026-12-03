@@ -1388,7 +1388,6 @@ html {
 
 .timeline__art {
   position: relative;
-  z-index: 1;
   overflow: hidden;
   min-height: 9.4rem;
 }
@@ -1643,13 +1642,27 @@ html {
     padding-left: 1.2rem;
   }
   .timeline__art {
-    min-height: 7.4rem;
+    height: 6.25rem;
+    min-height: 0;
     border-top: 1px solid rgb(215 164 59 / 22%);
   }
-  .timeline__art-img--sepia,
+  .timeline__art-img--sepia {
+    left: 1.45rem;
+    right: .45rem;
+    width: calc(100% - 1.9rem);
+    padding: .25rem .4rem;
+    object-fit: contain;
+    object-position: center;
+    opacity: 1;
+    filter: saturate(.88) brightness(1.16) contrast(1.16);
+    mix-blend-mode: multiply;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 100%);
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 100%);
+  }
   .timeline__art-img--gold,
   .timeline__art-svg--sepia,
   .timeline__art-svg--gold {
+    padding: .35rem .5rem;
     -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 100%);
     mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 100%);
   }
