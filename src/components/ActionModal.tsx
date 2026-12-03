@@ -18,6 +18,16 @@ interface ActionModalProps {
   onConfirmNotice?: (message: string) => void
 }
 
+/** Last year's stall count from content.json, so the stall modal never drifts from the festival stats. */
+const LAST_YEAR_STALLS =
+  content.flagship_event.last_year.find((stat) => stat.label.includes('stall'))?.value ?? '58'
+
+/** Attendance days come from the programme; the weekend option is added on top. */
+const DAY_CHOICES = [
+  ...content.flagship_event.programme.map((day) => day.day),
+  'Weekend Pass (Both Days)',
+]
+
 const MODAL_META: Record<
   Exclude<ActionModalAction, null>,
   { eyebrow: string; title: string; subtitle: string; optionsLabel: string; ctaLabel: string }
@@ -46,7 +56,7 @@ const MODAL_META: Record<
   stall: {
     eyebrow: 'Jalan Makan & Pasar Malam',
     title: 'Apply for a festival stall.',
-    subtitle: 'Join 58+ food, craft, and heritage stalls planned for Riverside Fields.',
+    subtitle: `Food, craft and heritage stalls at ${content.flagship_event.venue}. ${LAST_YEAR_STALLS} stalls took part last year.`,
     optionsLabel: 'Category you would showcase',
     ctaLabel: 'Submit stall enquiry',
   },
@@ -165,7 +175,7 @@ export function ActionModal({ action, onClose, onConfirmNotice }: ActionModalPro
               ]
 
   const activeOption = options[selectedIndex] ?? options[0]
-  const dayChoices = ['Saturday 12 June', 'Sunday 13 June', 'Weekend Pass (Both Days)']
+  const dayChoices = DAY_CHOICES
 
   return (
     <div

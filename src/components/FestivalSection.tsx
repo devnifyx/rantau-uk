@@ -111,59 +111,78 @@ interface HighlightMediaSpec {
   /** Optional short muted clip (.mp4/.webm) that auto-plays on card hover/focus. */
   video?: string;
   alt: string;
+  /** Index into `flagship_event.programme` and the slot time the card links to. */
   dayIndex: number;
   itemTime: string;
-  scheduleLabel: string;
   fallbackTone: 'spice' | 'craft';
 }
 
-const HIGHLIGHT_MEDIA: readonly HighlightMediaSpec[] = [
-  {
+/** Photo, clip and programme slot for each highlight, matched on its title in content.json. */
+const HIGHLIGHT_MEDIA: Record<string, HighlightMediaSpec> = {
+  'Jalan Makan': {
     image: jalanMakanImg,
     video: jalanMakanVideo,
     alt: 'Malaysian nasi lemak on banana leaf with crispy fried chicken, sambal, peanuts, ikan bilis, and satay skewers',
     dayIndex: 0,
     itemTime: '11:00',
-    scheduleLabel: 'Sat · 11:00',
     fallbackTone: 'spice',
   },
-  {
+  'Pentas Utama — Main Stage': {
     image: pentasUtamaImg,
     video: pentasUtamaVideo,
     alt: 'Malaysian cultural dancer in gold songket costume performing on the main stage',
     dayIndex: 0,
     itemTime: '16:00',
-    scheduleLabel: 'Sat · 16:00',
     fallbackTone: 'spice',
   },
-  {
+  'Kampung Kids': {
     image: kampungKidsImg,
     video: kampungKidsVideo,
     alt: 'Malaysian family canting traditional floral batik together in the afternoon sunlight',
     dayIndex: 1,
     itemTime: '12:30',
-    scheduleLabel: 'Sun · 12:30',
     fallbackTone: 'craft',
   },
-  {
+  'Rantau Talks': {
     image: rantauTalksImg,
     video: rantauTalksVideo,
     alt: 'Malaysian founder in navy batik shirt speaking into a microphone during Rantau Talks',
     dayIndex: 0,
     itemTime: '14:00',
-    scheduleLabel: 'Sat · 14:00',
     fallbackTone: 'craft',
   },
-  {
+  'Pasar Malam': {
     image: pasarMalamImg,
     video: pasarMalamVideo,
     alt: 'Malaysian night market stalls glowing beneath overhead string lights at twilight',
     dayIndex: 0,
     itemTime: '18:00',
-    scheduleLabel: 'Sat · 18:00',
     fallbackTone: 'spice',
   },
-];
+};
+
+/** A highlight added to content.json without media gets the illustrated backdrop. */
+function mediaForHighlight(title: string, index: number): HighlightMediaSpec {
+  return (
+    HIGHLIGHT_MEDIA[title] ?? {
+      alt: '',
+      dayIndex: 0,
+      itemTime: content.flagship_event.programme[0]?.items[0]?.time ?? '',
+      fallbackTone: index % 2 === 0 ? 'spice' : 'craft',
+    }
+  );
+}
+
+/** "Sat · 11:00", built from the programme day name so it never drifts from content.json. */
+function scheduleLabel(media: HighlightMediaSpec) {
+  const day = content.flagship_event.programme[media.dayIndex]?.day.slice(0, 3) ?? '';
+  return `${day} · ${media.itemTime}`;
+}
+
+/** CTA label from content.json, looked up by its href rather than its position. */
+function ctaLabel(href: string, fallback: string) {
+  return content.flagship_event.ctas.find((cta) => cta.href === href)?.label ?? fallback;
+}
 
 function FallbackHighlightBackdrop({ index, tone }: { index: number; tone: 'spice' | 'craft' }) {
   return (
@@ -422,9 +441,9 @@ function FestivalHighlightCard({
             type="button"
             className="festival-highlight-card__cta"
             onClick={() => onJumpToProgramme(media.dayIndex, media.itemTime)}
-            aria-label={`View ${highlight.title} in festival programme (${media.scheduleLabel})`}
+            aria-label={`View ${highlight.title} in festival programme (${scheduleLabel(media)})`}
           >
-            <span className="festival-highlight-card__slot">{media.scheduleLabel}</span>
+            <span className="festival-highlight-card__slot">{scheduleLabel(media)}</span>
             <span className="festival-highlight-card__arrow" aria-hidden="true">
               <ArrowRightIcon />
             </span>
@@ -578,7 +597,7 @@ export function FestivalSection({ onAction }: FestivalSectionProps) {
                 className="festival__hero-cta"
                 onClick={() => onAction('tickets')}
               >
-                <span>{festival.ctas[0].label}</span>
+                <span>{ctaLabel('#tickets', 'Get tickets')}</span>
                 <ArrowUpRightIcon />
               </button>
             </aside>
@@ -617,7 +636,7 @@ export function FestivalSection({ onAction }: FestivalSectionProps) {
                 key={highlight.title}
                 highlight={highlight}
                 index={index}
-                media={HIGHLIGHT_MEDIA[index] ?? HIGHLIGHT_MEDIA[0]}
+                media={mediaForHighlight(highlight.title, index)}
                 onJumpToProgramme={handleJumpToProgramme}
               />
             ))}
@@ -722,7 +741,7 @@ export function FestivalSection({ onAction }: FestivalSectionProps) {
                 className="button button--cream-pill"
                 onClick={() => onAction('tickets')}
               >
-                <span>{festival.ctas[0].label}</span>
+                <span>{ctaLabel('#tickets', 'Get tickets')}</span>
                 <ArrowUpRightIcon />
               </button>
             </div>
@@ -730,10 +749,10 @@ export function FestivalSection({ onAction }: FestivalSectionProps) {
 
           <div className="festival__actions" data-reveal="fade-up">
             <button type="button" onClick={() => onAction('volunteer')}>
-              {festival.ctas[1].label} <span aria-hidden="true">→</span>
+              {ctaLabel('#volunteer', 'Volunteer at the festival')} <span aria-hidden="true">→</span>
             </button>
             <button type="button" onClick={() => onAction('stall')}>
-              {festival.ctas[2].label} <span aria-hidden="true">→</span>
+              {ctaLabel('#stalls', 'Apply for a stall')} <span aria-hidden="true">→</span>
             </button>
           </div>
         </div>
