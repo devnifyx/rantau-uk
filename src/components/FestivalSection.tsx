@@ -354,7 +354,6 @@ function FestivalHighlightCard({
             ref={videoRef}
             className="festival-highlight-card__video"
             src={media.video}
-            poster={media.image}
             muted
             loop
             playsInline
