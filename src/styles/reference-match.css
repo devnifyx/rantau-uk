@@ -3678,6 +3678,22 @@ html {
   transform: translateY(-1px);
 }
 
+/* Phones: keep both day tabs side by side on one line */
+@media (max-width: 560px) {
+  .festival .programme__tabs {
+    flex-wrap: nowrap;
+    gap: .5rem;
+  }
+
+  .festival .programme__tabs button {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: .6rem .5rem;
+    font-size: clamp(.72rem, 3.4vw, .84rem);
+    white-space: nowrap;
+  }
+}
+
 .festival .programme__tabs button[aria-selected='true'] {
   background: #0b1033;
   border-color: #0b1033;
