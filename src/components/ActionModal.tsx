@@ -73,6 +73,13 @@ export function ActionModal({ action, onClose, onConfirmNotice }: ActionModalPro
   const dialogRef = useRef<HTMLDivElement>(null)
   const closeButtonRef = useRef<HTMLButtonElement>(null)
   const previousFocusRef = useRef<HTMLElement | null>(null)
+  // Keep the latest onClose without making it an effect dependency: the parent
+  // passes a new function on every render (e.g. when a toast appears), and
+  // re-running the open/close effect would steal focus and unlock page scroll.
+  const onCloseRef = useRef(onClose)
+  useEffect(() => {
+    onCloseRef.current = onClose
+  }, [onClose])
 
   useEffect(() => {
     setSelectedIndex(0)
@@ -92,7 +99,7 @@ export function ActionModal({ action, onClose, onConfirmNotice }: ActionModalPro
 
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
-        onClose()
+        onCloseRef.current()
         return
       }
       if (event.key !== 'Tab' || !dialogRef.current) return
@@ -129,7 +136,7 @@ export function ActionModal({ action, onClose, onConfirmNotice }: ActionModalPro
         prev.focus({ preventScroll: true })
       }
     }
-  }, [action, onClose])
+  }, [action])
 
   if (!action) return null
 
