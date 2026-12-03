@@ -13,6 +13,7 @@ import kampungKidsImg from '../assets/generated/festival-03-kampung-kids.webp';
 import rantauTalksImg from '../assets/generated/festival-04-rantau-talks.webp';
 import pasarMalamImg from '../assets/generated/festival-05-pasar-malam.webp';
 import jalanMakanVideo from '../assets/generated/festival-01-jalan-makan.mp4';
+import pentasUtamaVideo from '../assets/generated/festival-02-pentas-utama.mp4';
 import kampungKidsVideo from '../assets/generated/festival-03-kampung-kids.mp4';
 import rantauTalksVideo from '../assets/generated/festival-04-rantau-talks.mp4';
 import pasarMalamVideo from '../assets/generated/festival-05-pasar-malam.mp4';
@@ -233,6 +234,7 @@ const HIGHLIGHT_MEDIA: readonly HighlightMediaSpec[] = [
   },
   {
     image: pentasUtamaImg,
+    video: pentasUtamaVideo,
     alt: 'Malaysian cultural dancer in gold songket costume performing on the main stage',
     dayIndex: 0,
     itemTime: '16:00',
