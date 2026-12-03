@@ -71,41 +71,113 @@ function HighlightIcon({ index }: { index: number }) {
   switch (index) {
     case 0:
       return (
-        <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
-          <path d="M6 17h20a10 10 0 0 1-20 0Z" stroke="currentColor" strokeWidth="1.6" />
-          <path d="M11 26.5h10M11 9.5c0-1.5 1-2 1-3.5M16 9.5c0-1.5 1-2 1-3.5M21 9.5c0-1.5 1-2 1-3.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-          <path d="M19 14.5 26 9M21.5 16l5-3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path
+            d="M4 12.5h16a8 8 0 0 1-16 0Z"
+            fill="rgb(215 164 59 / 20%)"
+            stroke="currentColor"
+            strokeWidth="1.75"
+            strokeLinejoin="round"
+          />
+          <path d="M8.5 20.5h7" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
+          <path
+            d="M14.5 10.2 19.5 4.8M16.5 11.2 21 7.6"
+            stroke="currentColor"
+            strokeWidth="1.65"
+            strokeLinecap="round"
+          />
+          <path
+            d="M8 8.8c0-1.1.8-1.6.8-2.8M11.5 8.8c0-1.1.8-1.6.8-2.8"
+            stroke="currentColor"
+            strokeWidth="1.65"
+            strokeLinecap="round"
+          />
         </svg>
       );
     case 1:
       return (
-        <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
-          <path d="M5 10.5c5.5-2.5 16.5-2.5 22 0v14.5H5V10.5Z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
-          <path d="M5 12c3.5 2 5 6 5 13M27 12c-3.5 2-5 6-5 13M16 14v5M13.5 21.5a2.5 2.5 0 1 1 2.5-2.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path
+            d="M3.5 5.5c5 2.4 12 2.4 17 0"
+            stroke="currentColor"
+            strokeWidth="1.75"
+            strokeLinecap="round"
+          />
+          <path
+            d="M4.5 6c0 4.5-1 7.5-1 10.5M19.5 6c0 4.5 1 7.5 1 10.5M3.5 19.5h17"
+            stroke="currentColor"
+            strokeWidth="1.75"
+            strokeLinecap="round"
+          />
+          <path
+            d="M10.5 15.8V10l5-1.2v5.8"
+            stroke="currentColor"
+            strokeWidth="1.7"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <circle cx="9.2" cy="16" r="1.5" fill="rgb(215 164 59 / 28%)" stroke="currentColor" strokeWidth="1.55" />
+          <circle cx="14.2" cy="14.8" r="1.5" fill="rgb(215 164 59 / 28%)" stroke="currentColor" strokeWidth="1.55" />
         </svg>
       );
     case 2:
       return (
-        <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
-          <path d="M16 5.5c4.5 3.6 7 7 7 10.2 0 2.5-2.1 4.2-4.6 4.2-1.1 0-1.9-.4-2.4-1.1-.5.7-1.3 1.1-2.4 1.1-2.5 0-4.6-1.7-4.6-4.2 0-3.2 2.5-6.6 7-10.2Z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
-          <path d="M16 19.5c2 3.2 2 5.7 0 8.5M10 15.5c2 .6 9.9.6 12 0" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path
+            d="M12 3.2c2.2 2.2 6.8 3.9 7.8 6.8.7 2-.8 4.2-3.4 4.2-1.8 0-3-.6-4.4-1.5-1.4.9-2.6 1.5-4.4 1.5-2.6 0-4.1-2.2-3.4-4.2 1-2.9 5.6-4.6 7.8-6.8Z"
+            fill="rgb(215 164 59 / 22%)"
+            stroke="currentColor"
+            strokeWidth="1.75"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M8.2 17.2c1.1 2 2.4 3.1 3.8 3.1s2.7-1.1 3.8-3.1"
+            stroke="currentColor"
+            strokeWidth="1.7"
+            strokeLinecap="round"
+          />
+          <path d="M12 4v14.8M6.2 10.4h11.6" stroke="currentColor" strokeWidth="1.45" strokeLinecap="round" />
         </svg>
       );
     case 3:
       return (
-        <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
-          <rect x="12.5" y="5.5" width="7" height="11" rx="3.5" stroke="currentColor" strokeWidth="1.6" />
-          <path d="M9.5 14a6.5 6.5 0 0 0 13 0M16 20.5v5.5M11.5 26h9" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect
+            x="9"
+            y="3.5"
+            width="6"
+            height="10"
+            rx="3"
+            fill="rgb(215 164 59 / 22%)"
+            stroke="currentColor"
+            strokeWidth="1.75"
+          />
+          <path
+            d="M6.2 10.5a5.8 5.8 0 0 0 11.6 0M12 16.3v4M8.5 20.5h7"
+            stroke="currentColor"
+            strokeWidth="1.75"
+            strokeLinecap="round"
+          />
         </svg>
       );
     default:
       return (
-        <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
-          <path d="M4.5 9.5c7 4.2 16 4.2 23 0" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-          <circle cx="9" cy="15" r="2.6" stroke="currentColor" strokeWidth="1.5" />
-          <circle cx="16" cy="17.5" r="2.6" stroke="currentColor" strokeWidth="1.5" />
-          <circle cx="23" cy="15" r="2.6" stroke="currentColor" strokeWidth="1.5" />
-          <path d="M9 12.2v-1M16 14.5v-1.2M23 12.2v-1M6.5 26.5h19" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path
+            d="M3.5 9.2 5 5.2h14l1.5 4c0 1.4-1.2 2.4-2.6 2.4s-2.6-1-2.9-2.2c-.3 1.2-1.5 2.2-3 2.2s-2.7-1-3-2.2c-.3 1.2-1.5 2.2-2.9 2.2s-2.6-1-2.6-2.4Z"
+            fill="rgb(215 164 59 / 22%)"
+            stroke="currentColor"
+            strokeWidth="1.7"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M5.2 11.8v8h13.6v-8M3.8 19.8h16.4"
+            stroke="currentColor"
+            strokeWidth="1.75"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <path d="M9.5 19.8v-4.2h5v4.2" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
         </svg>
       );
   }
