@@ -4610,7 +4610,7 @@ html {
     gap: 0;
   }
   .site-footer .footer__col {
-    padding: 1.35rem 0;
+    padding: 1.1rem 0;
   }
   .site-footer .footer__col:first-child {
     padding-top: 0;
@@ -4671,13 +4671,19 @@ html {
     grid-template-columns: 1.15rem 4.9rem minmax(0, 1fr);
     gap: .55rem;
   }
-  /* Phones: give every footer link a full finger-sized row (~40px) */
+  /* Phones: each footer link is a 32px row (easy to tap, still compact) */
   .site-footer .social-links {
     gap: 0;
   }
   .site-footer .social-links__item,
   .site-footer .footer__link--action {
-    min-height: 2.5rem;
+    min-height: 2rem;
+  }
+  .site-footer .site-footer__info {
+    padding: 1.6rem 0;
+  }
+  .site-footer .footer__col {
+    gap: .7rem;
   }
   .footer__col-body:has(> .footer__link--action) {
     gap: 0;
