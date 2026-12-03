@@ -2781,6 +2781,35 @@ html {
   }
 }
 
+/* Tablets & small laptops: 2 columns with the portrait beside the text, so a
+   card is ~250px tall instead of ~575px with a full-width photo on top */
+@media (min-width: 768px) and (max-width: 1120px) {
+  .community .committee-card {
+    display: grid;
+    grid-template-columns: 9.2rem 1fr;
+    align-items: start;
+  }
+  .community .portrait {
+    aspect-ratio: auto;
+    width: 8.2rem;
+    height: 9.8rem;
+    margin: 1rem 0 1rem 1rem;
+    border-radius: .68rem;
+    border: 1px solid rgb(215 164 59 / 28%);
+  }
+  .community .portrait::after {
+    display: none;
+  }
+  .community .committee-card__body {
+    padding: 1rem 1.1rem 1.1rem .85rem;
+  }
+  .community .committee-card__bio,
+  .community .committee-card blockquote {
+    flex: 0 0 auto;
+    min-height: auto;
+  }
+}
+
 @media (max-width: 767px) {
   .community {
     padding: 3.6rem 1.25rem 4.6rem;
