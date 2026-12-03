@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import content from './data/content.json'
 import brandFlower from './assets/generated/brand-hibiscus.webp'
 import heroJourney from './assets/generated/hero-journey-v2.webp'
+import { ArrowUpRightIcon } from './components/AboutIcons'
 import { BoardingPass } from './components/BoardingPass'
 import { AboutSection } from './components/AboutSection'
 import { JourneySection } from './components/JourneySection'
@@ -206,7 +207,7 @@ function App() {
             <p className="hero__summary">{content.about.summary}</p>
             <div className="hero__actions">
               <a className="button button--gold" href={content.about.hero_cta_primary.href}>
-                {content.about.hero_cta_primary.label} <span>↗</span>
+                {content.about.hero_cta_primary.label} <ArrowUpRightIcon />
               </a>
               <button
                 className="button button--ghost"

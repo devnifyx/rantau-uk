@@ -11,7 +11,7 @@ import portraitAdam from '../assets/generated/committee-04-adam.webp'
 import portraitDaniel from '../assets/generated/committee-06-daniel.webp'
 import portraitArvin from '../assets/generated/committee-07-arvin.webp'
 import portraitJessica from '../assets/generated/committee-08-jessica.webp'
-import { MapPinIcon } from './AboutIcons'
+import { ArrowUpRightIcon, MapPinIcon } from './AboutIcons'
 
 const committeePortraits: Array<string | null> = [
   portraitHaris,
@@ -266,7 +266,9 @@ export function CommunitySection({ onAction }: { onAction: (action: ActionName) 
                   >
                   <div className="involved-card__top">
                     <InvolvedIcon index={index} />
-                    <i aria-hidden="true">↗</i>
+                    <i>
+                      <ArrowUpRightIcon />
+                    </i>
                   </div>
                     <strong>{item.title}</strong>
                     <p>{item.body}</p>

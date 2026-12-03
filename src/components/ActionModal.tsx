@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import content from '../data/content.json'
 import songketPanel from '../assets/generated/songket-panel.webp'
+import { ArrowUpRightIcon } from './AboutIcons'
 
 export type ActionModalAction =
   | 'tickets'
@@ -265,7 +266,14 @@ export function ActionModal({ action, onClose, onConfirmNotice }: ActionModalPro
               )
             }}
           >
-            {confirmed ? 'Confirmed ✓' : `${meta.ctaLabel} ↗`}
+            {confirmed ? (
+              'Confirmed ✓'
+            ) : (
+              <>
+                <span>{meta.ctaLabel}</span>
+                <ArrowUpRightIcon />
+              </>
+            )}
           </button>
           <p className="action-modal__disclaimer">
             Demo content — fictional organisation. Simulated preview only.

@@ -20,6 +20,27 @@ function buildSerratedRailPaths() {
 
 const RAIL_PATHS = buildSerratedRailPaths()
 
+export function ArrowUpRightIcon() {
+  return (
+    <svg
+      className="icon-arrow-ur"
+      width="14"
+      height="14"
+      viewBox="0 0 16 16"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path
+        d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  )
+}
+
 export function SongketRailSvg() {
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
   const weaveId = `${uid}-weave`

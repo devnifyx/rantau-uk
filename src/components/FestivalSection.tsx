@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
 import content from '../data/content.json';
 import { CountUpNumber } from './CountUpNumber';
-import { MapPinIcon } from './AboutIcons';
+import { ArrowUpRightIcon, MapPinIcon } from './AboutIcons';
 import songketPanelImg from '../assets/generated/songket-panel.webp';
 import songketNavyGoldImg from '../assets/generated/songket-navy-gold.webp';
 import hibiscusImg from '../assets/generated/about-hibiscus.webp';
@@ -757,7 +757,7 @@ export function FestivalSection({ onAction }: FestivalSectionProps) {
                 onClick={() => onAction('tickets')}
               >
                 <span>{festival.ctas[0].label}</span>
-                <span aria-hidden="true">↗</span>
+                <ArrowUpRightIcon />
               </button>
             </aside>
           </div>
@@ -901,7 +901,7 @@ export function FestivalSection({ onAction }: FestivalSectionProps) {
                 onClick={() => onAction('tickets')}
               >
                 <span>{festival.ctas[0].label}</span>
-                <span aria-hidden="true">↗</span>
+                <ArrowUpRightIcon />
               </button>
             </div>
           </div>
