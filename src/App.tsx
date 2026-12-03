@@ -47,6 +47,7 @@ function App() {
   const shellRef = useRef<HTMLDivElement>(null)
   const progressBarRef = useRef<HTMLDivElement>(null)
   const menuButtonRef = useRef<HTMLButtonElement>(null)
+  const navRef = useRef<HTMLElement>(null)
   const [menuOpen, setMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [showBackToTop, setShowBackToTop] = useState(false)
@@ -126,8 +127,18 @@ function App() {
         menuButtonRef.current?.focus()
       }
     }
+    // Tapping anywhere outside the open menu (and its toggle button) closes it
+    const onPointerDown = (event: PointerEvent) => {
+      const target = event.target as Node
+      if (navRef.current?.contains(target) || menuButtonRef.current?.contains(target)) return
+      setMenuOpen(false)
+    }
     window.addEventListener('keydown', onKeyDown)
-    return () => window.removeEventListener('keydown', onKeyDown)
+    document.addEventListener('pointerdown', onPointerDown)
+    return () => {
+      window.removeEventListener('keydown', onKeyDown)
+      document.removeEventListener('pointerdown', onPointerDown)
+    }
   }, [menuOpen])
 
   useEffect(() => {
@@ -179,7 +190,7 @@ function App() {
           <span /> <span />
         </button>
 
-        <nav className={`site-nav ${menuOpen ? 'site-nav--open' : ''}`} id="site-nav" aria-label="Main navigation">
+        <nav ref={navRef} className={`site-nav ${menuOpen ? 'site-nav--open' : ''}`} id="site-nav" aria-label="Main navigation">
           {navItems.map(([label, href]) => {
             const id = href.slice(1)
             return (

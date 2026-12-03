@@ -199,7 +199,11 @@ export function ActionModal({ action, onClose, onConfirmNotice }: ActionModalPro
 
         <div className="action-modal__body">
           <p className="action-modal__label">{meta.optionsLabel}</p>
-          <div className="action-modal__choices">
+          <div
+            className={`action-modal__choices ${
+              action === 'join' || action === 'affiliate' ? 'action-modal__choices--chapters' : ''
+            }`}
+          >
             {options.map((opt, idx) => (
               <button
                 key={opt.label}

@@ -5233,6 +5233,18 @@ html {
   .action-modal__choices {
     grid-template-columns: 1fr;
   }
+  /* Chapter names are short: keep 2 columns so the sign-up button stays on screen */
+  .action-modal__choices--chapters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .5rem;
+  }
+  .action-modal__choices--chapters .action-modal__choice {
+    padding: .62rem .75rem;
+    font-size: .82rem;
+  }
+  .action-modal__choices--chapters .action-modal__choice:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
   .back-to-top {
     right: 1rem;
     bottom: 1rem;
