@@ -6,6 +6,7 @@ import visionHibiscusSprig from '../assets/generated/vision-hibiscus-sprig.webp'
 import londonSky from '../assets/generated/journey-london-sky.webp'
 import wauFiligree from '../assets/generated/vision-wau-filigree.webp'
 import { HibiscusCrest, SongketCorner, SongketRailSvg } from './AboutIcons'
+import { CommitmentGlyph } from './icons'
 
 function CommitmentIcon({ index }: { index: number }) {
   return (
@@ -25,58 +26,7 @@ function CommitmentIcon({ index }: { index: number }) {
         />
       </svg>
 
-      {index === 0 && (
-        <svg className="commitment-card__glyph" viewBox="0 0 28 28" fill="none">
-          <circle cx="14" cy="9.5" r="2.8" stroke="currentColor" strokeWidth="1.5" />
-          <path d="M9 20.5c0-2.8 2.2-4.5 5-4.5s5 1.7 5 4.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-          <circle cx="7.5" cy="11.5" r="2.1" stroke="currentColor" strokeWidth="1.35" />
-          <path d="M4 19.5c0-2 1.5-3.4 3.5-3.4" stroke="currentColor" strokeWidth="1.35" strokeLinecap="round" />
-          <circle cx="20.5" cy="11.5" r="2.1" stroke="currentColor" strokeWidth="1.35" />
-          <path d="M24 19.5c0-2-1.5-3.4-3.5-3.4" stroke="currentColor" strokeWidth="1.35" strokeLinecap="round" />
-        </svg>
-      )}
-
-      {index === 1 && (
-        <svg className="commitment-card__glyph" viewBox="0 0 28 28" fill="none">
-          <path
-            d="M4.5 13.5 9.2 9l4.3 3.3 4.8-3.3 5.2 4.5-4.5 5.2c-1 .9-2.4.9-3.4 0l-1.6-1.4-1.6 1.4c-1 .9-2.4.9-3.4 0l-4.5-5.2Z"
-            stroke="currentColor"
-            strokeWidth="1.45"
-            strokeLinejoin="round"
-          />
-          <path d="M10.5 13.8 14 16.8l3.5-3" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
-        </svg>
-      )}
-
-      {index === 2 && (
-        <svg className="commitment-card__glyph" viewBox="0 0 28 28" fill="none">
-          <path
-            d="M14 5v4.5M14 18.5V23M5 14h4.5M18.5 14H23M7.8 7.8l3.2 3.2M17 17l3.2 3.2M20.2 7.8 17 11M11 17l-3.2 3.2"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-          />
-          <circle cx="14" cy="14" r="2.1" fill="currentColor" />
-        </svg>
-      )}
-
-      {index === 3 && (
-        <svg className="commitment-card__glyph" viewBox="0 0 28 28" fill="none">
-          <path
-            d="M14 16.5V10.5m0 0c0-3 2.5-5 5.2-4.8-.2 2.8-2.2 4.8-5.2 4.8Zm0 1.8c0-2.8-2.3-4.6-4.8-4.4.2 2.6 2 4.4 4.8 4.4Z"
-            stroke="currentColor"
-            strokeWidth="1.4"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M5.5 18.5h10.8c1.4 0 2.7-.6 3.7-1.5l2.5-2c.8-.6 1.8.3 1.2 1.2l-2.6 3.6c-.9 1.2-2.3 1.9-3.8 1.9H8.5c-1.4 0-2.6-.7-3-1.8v-1.4Z"
-            stroke="currentColor"
-            strokeWidth="1.4"
-            strokeLinejoin="round"
-          />
-        </svg>
-      )}
+      <CommitmentGlyph index={index} />
     </div>
   )
 }

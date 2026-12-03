@@ -3,14 +3,8 @@ import aboutWestminster from '../assets/generated/about-westminster.webp'
 import aboutHibiscus from '../assets/generated/about-hibiscus.webp'
 import aboutWau from '../assets/generated/about-wau.webp'
 import { CountUpNumber } from './CountUpNumber'
-import {
-  FactIcon,
-  HibiscusCrest,
-  KlLondonSkyline,
-  MapPinIcon,
-  SongketCorner,
-  SongketRailSvg,
-} from './AboutIcons'
+import { HibiscusCrest, KlLondonSkyline, SongketCorner, SongketRailSvg } from './AboutIcons'
+import { FactIcon, MapPinIcon } from './icons'
 
 function renderLeadMeaning(meaning: string) {
   const splitIndex = meaning.indexOf('. ')

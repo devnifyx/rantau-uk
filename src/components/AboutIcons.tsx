@@ -20,27 +20,6 @@ function buildSerratedRailPaths() {
 
 const RAIL_PATHS = buildSerratedRailPaths()
 
-export function ArrowUpRightIcon() {
-  return (
-    <svg
-      className="icon-arrow-ur"
-      width="14"
-      height="14"
-      viewBox="0 0 16 16"
-      fill="none"
-      aria-hidden="true"
-    >
-      <path
-        d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10"
-        stroke="currentColor"
-        strokeWidth="1.8"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  )
-}
-
 export function SongketRailSvg() {
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
   const weaveId = `${uid}-weave`
@@ -146,75 +125,6 @@ export function HibiscusCrest() {
       <circle cx="12" cy="12" r="2" fill="#f4d98d" />
     </svg>
   )
-}
-
-export function MapPinIcon() {
-  return (
-    <svg className="about__pin" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-      <path
-        d="M10 18s5.5-5.1 5.5-9.5a5.5 5.5 0 1 0-11 0C4.5 12.9 10 18 10 18Z"
-        stroke="#d7a43b"
-        strokeWidth="1.5"
-        strokeLinejoin="round"
-      />
-      <circle cx="10" cy="8.5" r="2" fill="#d7a43b" />
-    </svg>
-  )
-}
-
-export function FactIcon({ index }: { index: number }) {
-  switch (index) {
-    case 0:
-      return (
-        <svg className="fact__icon" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-          <rect x="4" y="6" width="20" height="18" rx="2.5" stroke="currentColor" strokeWidth="1.5" />
-          <path d="M4 11.5h20M9.5 3.5v4M18.5 3.5v4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-          <circle cx="9.5" cy="16" r="1.2" fill="currentColor" />
-          <circle cx="14" cy="16" r="1.2" fill="currentColor" />
-          <circle cx="18.5" cy="16" r="1.2" fill="currentColor" />
-          <circle cx="9.5" cy="19.5" r="1.2" fill="currentColor" />
-          <circle cx="14" cy="19.5" r="1.2" fill="currentColor" />
-        </svg>
-      )
-    case 1:
-      return (
-        <svg className="fact__icon" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-          <circle cx="14" cy="9.5" r="3" stroke="currentColor" strokeWidth="1.5" />
-          <path d="M8.5 21.5c0-3 2.5-5 5.5-5s5.5 2 5.5 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-          <circle cx="7" cy="11.5" r="2.2" stroke="currentColor" strokeWidth="1.4" />
-          <path d="M3 20.5c0-2.2 1.7-3.8 4-3.8" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
-          <circle cx="21" cy="11.5" r="2.2" stroke="currentColor" strokeWidth="1.4" />
-          <path d="M25 20.5c0-2.2-1.7-3.8-4-3.8" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
-        </svg>
-      )
-    case 2:
-      return (
-        <svg className="fact__icon" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-          <path d="M14 5 24 10l-10 5L4 10l10-5Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
-          <path d="m4 14.5 10 5 10-5M4 19l10 5 10-5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      )
-    case 3:
-      return (
-        <svg className="fact__icon" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-          <circle cx="10.5" cy="9.5" r="3" stroke="currentColor" strokeWidth="1.5" />
-          <path d="M4.5 21.5c0-3.2 2.7-5.3 6-5.3s6 2.1 6 5.3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-          <circle cx="18.5" cy="10.5" r="2.5" stroke="currentColor" strokeWidth="1.5" />
-          <path d="M18 16.5c2.8.3 5 2.1 5 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-        </svg>
-      )
-    default:
-      return (
-        <svg className="fact__icon" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-          <path
-            d="M14 23.2s-8.2-5-8.2-11.2A4.8 4.8 0 0 1 14 8.6a4.8 4.8 0 0 1 8.2 3.4c0 6.2-8.2 11.2-8.2 11.2Z"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            strokeLinejoin="round"
-          />
-        </svg>
-      )
-  }
 }
 
 export function KlLondonSkyline() {

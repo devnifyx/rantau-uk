@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import content from '../data/content.json'
 import songketPanel from '../assets/generated/songket-panel.webp'
-import { ArrowUpRightIcon } from './AboutIcons'
+import { ArrowUpRightIcon } from './icons'
 
 export type ActionModalAction =
   | 'tickets'

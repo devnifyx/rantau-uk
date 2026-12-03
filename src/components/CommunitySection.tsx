@@ -11,7 +11,7 @@ import portraitAdam from '../assets/generated/committee-04-adam.webp'
 import portraitDaniel from '../assets/generated/committee-06-daniel.webp'
 import portraitArvin from '../assets/generated/committee-07-arvin.webp'
 import portraitJessica from '../assets/generated/committee-08-jessica.webp'
-import { ArrowUpRightIcon, MapPinIcon } from './AboutIcons'
+import { ArrowUpRightIcon, InvolvedIcon, MapPinIcon } from './icons'
 
 const committeePortraits: Array<string | null> = [
   portraitHaris,
@@ -42,51 +42,6 @@ function HeritageMonogramSeal({ initials }: { initials: string }) {
 }
 
 type ActionName = 'tickets' | 'volunteer' | 'stall' | 'join' | 'affiliate' | 'partner'
-
-function InvolvedIcon({ index }: { index: number }) {
-  switch (index) {
-    case 0:
-      return (
-        <svg className="involved-card__icon" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-          <path
-            d="M4.5 13.5 9.2 9l4.3 3.3 4.8-3.3 5.2 4.5-4.5 5.2c-1 .9-2.4.9-3.4 0l-1.6-1.4-1.6 1.4c-1 .9-2.4.9-3.4 0l-4.5-5.2Z"
-            stroke="currentColor"
-            strokeWidth="1.45"
-            strokeLinejoin="round"
-          />
-          <path d="M10.5 13.8 14 16.8l3.5-3" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" />
-        </svg>
-      )
-    case 1:
-      return (
-        <svg className="involved-card__icon" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-          <circle cx="14" cy="9.5" r="2.8" stroke="currentColor" strokeWidth="1.5" />
-          <path d="M9 21c0-2.8 2.2-4.6 5-4.6s5 1.8 5 4.6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-          <circle cx="7.2" cy="11.5" r="2" stroke="currentColor" strokeWidth="1.35" />
-          <path d="M3.8 20c0-2 1.5-3.4 3.4-3.4" stroke="currentColor" strokeWidth="1.35" strokeLinecap="round" />
-          <circle cx="20.8" cy="11.5" r="2" stroke="currentColor" strokeWidth="1.35" />
-          <path d="M24.2 20c0-2-1.5-3.4-3.4-3.4" stroke="currentColor" strokeWidth="1.35" strokeLinecap="round" />
-        </svg>
-      )
-    case 2:
-      return (
-        <svg className="involved-card__icon" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-          <circle cx="14" cy="7.5" r="2.6" stroke="currentColor" strokeWidth="1.45" />
-          <circle cx="7.5" cy="19.5" r="2.6" stroke="currentColor" strokeWidth="1.45" />
-          <circle cx="20.5" cy="19.5" r="2.6" stroke="currentColor" strokeWidth="1.45" />
-          <path d="M12.7 9.8 8.8 17.2M15.3 9.8l3.9 7.4M10.1 19.5h7.8" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
-        </svg>
-      )
-    default:
-      return (
-        <svg className="involved-card__icon" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-          <rect x="5" y="11" width="18" height="3.5" rx="1" stroke="currentColor" strokeWidth="1.45" />
-          <path d="M7 14.5v7.5h14v-7.5M14 11v11" stroke="currentColor" strokeWidth="1.45" strokeLinejoin="round" />
-          <path d="M14 11c-2.8 0-4.2-1.6-3.8-3.4.4-1.6 2.6-1.8 3.8 1 1.2-2.8 3.4-2.6 3.8-1 .4 1.8-1 3.4-3.8 3.4Z" stroke="currentColor" strokeWidth="1.35" />
-        </svg>
-      )
-  }
-}
 
 export function CommunitySection({ onAction }: { onAction: (action: ActionName) => void }) {
   return (

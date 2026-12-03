@@ -1,7 +1,13 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
 import content from '../data/content.json';
 import { CountUpNumber } from './CountUpNumber';
-import { ArrowUpRightIcon, MapPinIcon } from './AboutIcons';
+import {
+  ArrowUpRightIcon,
+  DateCardIcon,
+  FestivalStatIcon,
+  HighlightIcon,
+  MapPinIcon,
+} from './icons';
 import songketPanelImg from '../assets/generated/songket-panel.webp';
 import songketNavyGoldImg from '../assets/generated/songket-navy-gold.webp';
 import hibiscusImg from '../assets/generated/about-hibiscus.webp';
@@ -22,190 +28,6 @@ export type FestivalAction = 'tickets' | 'volunteer' | 'stall' | 'join' | 'affil
 
 interface FestivalSectionProps {
   onAction: (action: FestivalAction) => void;
-}
-
-function FestivalStatIcon({ kind }: { kind: string }) {
-  const lower = kind.toLowerCase();
-  if (lower.includes('visitor')) {
-    return (
-      <svg viewBox="0 0 40 36" fill="none" aria-hidden="true">
-        <circle cx="20" cy="11.5" r="4.8" stroke="currentColor" strokeWidth="1.9" />
-        <path d="M11.5 29c.5-4.9 4-8.2 8.5-8.2s8 3.3 8.5 8.2" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" />
-        <circle cx="9.8" cy="14.5" r="3.4" stroke="currentColor" strokeWidth="1.6" />
-        <path d="M3.5 28.5c.3-3.6 2.7-6 6-6.2" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-        <circle cx="30.2" cy="14.5" r="3.4" stroke="currentColor" strokeWidth="1.6" />
-        <path d="M36.5 28.5c-.3-3.6-2.7-6-6-6.2" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-      </svg>
-    );
-  }
-  if (lower.includes('stall')) {
-    return (
-      <svg viewBox="0 0 40 36" fill="none" aria-hidden="true">
-        <path d="M7.5 13.5 10.5 6.5h19l3 7" stroke="currentColor" strokeWidth="1.9" strokeLinejoin="round" />
-        <path d="M7 13.5c0 2.5 2.2 4 4.3 4s4.3-1.5 4.3-4c0 2.5 2.2 4 4.4 4s4.4-1.5 4.4-4c0 2.5 2.1 4 4.3 4s4.3-1.5 4.3-4" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
-        <path d="M9.5 17.5V30h21V17.5M6.5 30h27" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" />
-        <rect x="14.5" y="21.5" width="11" height="8.5" rx="1" stroke="currentColor" strokeWidth="1.6" />
-      </svg>
-    );
-  }
-  if (lower.includes('performance')) {
-    return (
-      <svg viewBox="0 0 40 36" fill="none" aria-hidden="true">
-        <path d="M7 8.5c4.5 1.5 9.5 1.5 14 0v10.2c0 5-3.2 8.7-7 9.8-3.8-1.1-7-4.8-7-9.8V8.5Z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
-        <path d="M11 14.5h2M15.5 14.5h2M11.5 19.5c1.6 1.5 3.4 1.5 5 0" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-        <path d="M21 12.2c4 1.3 8.5 1.3 12.5 0v8.9c0 4.6-2.9 7.9-6.3 8.9-3.4-1-6.2-4.3-6.2-8.9v-8.9Z" fill="#fffaf0" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
-        <path d="M24.2 17.8h1.8M28.5 17.8h1.8M25 23.2c1.4-1.3 3-1.3 4.4 0" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-      </svg>
-    );
-  }
-  return (
-    <svg viewBox="0 0 40 36" fill="none" aria-hidden="true">
-      <path d="M20 31s-11-6.7-11-15.2a6.4 6.4 0 0 1 11-4.3 6.4 6.4 0 0 1 11 4.3C31 24.3 20 31 20 31Z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
-      <path d="M13.5 18.2 17 21.6l3-2.6 3.1 2.7 3.4-3.3" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M16.5 14.8h7" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-    </svg>
-  );
-}
-
-function HighlightIcon({ index }: { index: number }) {
-  switch (index) {
-    case 0:
-      return (
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path
-            d="M4 12.5h16a8 8 0 0 1-16 0Z"
-            fill="rgb(215 164 59 / 20%)"
-            stroke="currentColor"
-            strokeWidth="1.75"
-            strokeLinejoin="round"
-          />
-          <path d="M8.5 20.5h7" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
-          <path
-            d="M14.5 10.2 19.5 4.8M16.5 11.2 21 7.6"
-            stroke="currentColor"
-            strokeWidth="1.65"
-            strokeLinecap="round"
-          />
-          <path
-            d="M8 8.8c0-1.1.8-1.6.8-2.8M11.5 8.8c0-1.1.8-1.6.8-2.8"
-            stroke="currentColor"
-            strokeWidth="1.65"
-            strokeLinecap="round"
-          />
-        </svg>
-      );
-    case 1:
-      return (
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path
-            d="M3.5 5.5c5 2.4 12 2.4 17 0"
-            stroke="currentColor"
-            strokeWidth="1.75"
-            strokeLinecap="round"
-          />
-          <path
-            d="M4.5 6c0 4.5-1 7.5-1 10.5M19.5 6c0 4.5 1 7.5 1 10.5M3.5 19.5h17"
-            stroke="currentColor"
-            strokeWidth="1.75"
-            strokeLinecap="round"
-          />
-          <path
-            d="M10.5 15.8V10l5-1.2v5.8"
-            stroke="currentColor"
-            strokeWidth="1.7"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          <circle cx="9.2" cy="16" r="1.5" fill="rgb(215 164 59 / 28%)" stroke="currentColor" strokeWidth="1.55" />
-          <circle cx="14.2" cy="14.8" r="1.5" fill="rgb(215 164 59 / 28%)" stroke="currentColor" strokeWidth="1.55" />
-        </svg>
-      );
-    case 2:
-      return (
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path
-            d="M12 3.2c2.2 2.2 6.8 3.9 7.8 6.8.7 2-.8 4.2-3.4 4.2-1.8 0-3-.6-4.4-1.5-1.4.9-2.6 1.5-4.4 1.5-2.6 0-4.1-2.2-3.4-4.2 1-2.9 5.6-4.6 7.8-6.8Z"
-            fill="rgb(215 164 59 / 22%)"
-            stroke="currentColor"
-            strokeWidth="1.75"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M8.2 17.2c1.1 2 2.4 3.1 3.8 3.1s2.7-1.1 3.8-3.1"
-            stroke="currentColor"
-            strokeWidth="1.7"
-            strokeLinecap="round"
-          />
-          <path d="M12 4v14.8M6.2 10.4h11.6" stroke="currentColor" strokeWidth="1.45" strokeLinecap="round" />
-        </svg>
-      );
-    case 3:
-      return (
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <rect
-            x="9"
-            y="3.5"
-            width="6"
-            height="10"
-            rx="3"
-            fill="rgb(215 164 59 / 22%)"
-            stroke="currentColor"
-            strokeWidth="1.75"
-          />
-          <path
-            d="M6.2 10.5a5.8 5.8 0 0 0 11.6 0M12 16.3v4M8.5 20.5h7"
-            stroke="currentColor"
-            strokeWidth="1.75"
-            strokeLinecap="round"
-          />
-        </svg>
-      );
-    default:
-      return (
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path
-            d="M3.5 9.2 5 5.2h14l1.5 4c0 1.4-1.2 2.4-2.6 2.4s-2.6-1-2.9-2.2c-.3 1.2-1.5 2.2-3 2.2s-2.7-1-3-2.2c-.3 1.2-1.5 2.2-2.9 2.2s-2.6-1-2.6-2.4Z"
-            fill="rgb(215 164 59 / 22%)"
-            stroke="currentColor"
-            strokeWidth="1.7"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M5.2 11.8v8h13.6v-8M3.8 19.8h16.4"
-            stroke="currentColor"
-            strokeWidth="1.75"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          <path d="M9.5 19.8v-4.2h5v4.2" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
-        </svg>
-      );
-  }
-}
-
-function DateCardIcon({ kind }: { kind: 'calendar' | 'clock' | 'pin' }) {
-  if (kind === 'calendar') {
-    return (
-      <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
-        <rect x="3" y="4.2" width="14" height="12.8" rx="2.2" stroke="currentColor" strokeWidth="1.5" />
-        <path d="M3 8.2h14M6.8 2.6v3M13.2 2.6v3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-      </svg>
-    );
-  }
-  if (kind === 'clock') {
-    return (
-      <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
-        <circle cx="10" cy="10" r="7" stroke="currentColor" strokeWidth="1.5" />
-        <path d="M10 6.2V10l2.6 1.8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-    );
-  }
-  return (
-    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
-      <path d="M10 17.2s5-4.8 5-9a5 5 0 0 0-10 0c0 4.2 5 9 5 9Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
-      <circle cx="10" cy="8.2" r="1.8" stroke="currentColor" strokeWidth="1.5" />
-    </svg>
-  );
 }
 
 function LondonSkylineIllustration() {
@@ -745,7 +567,7 @@ export function FestivalSection({ onAction }: FestivalSectionProps) {
                 </li>
                 <li>
                   <span className="festival__meta-icon" aria-hidden="true">
-                    <DateCardIcon kind="pin" />
+                    <DateCardIcon kind="timezone" />
                   </span>
                   <small>{festival.dates.timezone}</small>
                 </li>

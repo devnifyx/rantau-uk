@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import content from '../data/content.json';
+import { FooterBadgeIcon, FooterPinIcon, SocialNetworkIcon } from './icons';
 import aboutWauImg from '../assets/generated/about-wau.webp';
 import hibiscusImg from '../assets/generated/about-hibiscus.webp';
 import watermarkHibiscusImg from '../assets/generated/brand-hibiscus.webp';
@@ -7,96 +8,6 @@ import songketPanelImg from '../assets/generated/songket-panel.webp';
 
 interface FooterSectionProps {
   onNotice?: (message: string) => void;
-}
-
-function FooterBadgeIcon({ kind }: { kind: 'mail' | 'phone' | 'share' }) {
-  if (kind === 'mail') {
-    return (
-      <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
-        <rect x="3" y="4.5" width="14" height="11" rx="2" stroke="currentColor" strokeWidth="1.5" />
-        <path d="m3.6 5.6 6.4 4.8 6.4-4.8" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
-      </svg>
-    );
-  }
-  if (kind === 'phone') {
-    return (
-      <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
-        <path
-          d="M5.4 3.5h2.4l1.2 3.3-1.5 1.3a9.2 9.2 0 0 0 4.4 4.4l1.3-1.5 3.3 1.2v2.4a1.5 1.5 0 0 1-1.6 1.5C8.5 15.8 4.2 11.5 3.9 5.1a1.5 1.5 0 0 1 1.5-1.6Z"
-          stroke="currentColor"
-          strokeWidth="1.5"
-          strokeLinejoin="round"
-        />
-      </svg>
-    );
-  }
-  return (
-    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
-      <circle cx="14" cy="5.2" r="2.1" stroke="currentColor" strokeWidth="1.5" />
-      <circle cx="5.6" cy="10" r="2.1" stroke="currentColor" strokeWidth="1.5" />
-      <circle cx="14" cy="14.8" r="2.1" stroke="currentColor" strokeWidth="1.5" />
-      <path d="M7.5 8.9 12.1 6.3M7.5 11.1l4.6 2.6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-    </svg>
-  );
-}
-
-function FooterPinIcon() {
-  return (
-    <svg className="footer__pin-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-      <path
-        d="M10 17.2s4.8-4.6 4.8-8.7a4.8 4.8 0 0 0-9.6 0c0 4.1 4.8 8.7 4.8 8.7Z"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinejoin="round"
-      />
-      <circle cx="10" cy="8.5" r="1.7" stroke="currentColor" strokeWidth="1.5" />
-    </svg>
-  );
-}
-
-function SocialNetworkIcon({ network }: { network: string }) {
-  const key = network.toLowerCase();
-  if (key.includes('instagram')) {
-    return (
-      <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
-        <rect x="3" y="3" width="14" height="14" rx="4" stroke="currentColor" strokeWidth="1.5" />
-        <circle cx="10" cy="10" r="3.3" stroke="currentColor" strokeWidth="1.5" />
-        <circle cx="14.1" cy="5.9" r=".95" fill="currentColor" />
-      </svg>
-    );
-  }
-  if (key.includes('tiktok')) {
-    return (
-      <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
-        <path
-          d="M11.6 3.5v8.8a3.1 3.1 0 1 1-2.4-3v2.3a1.3 1.3 0 1 0 .8 1.2V3.5h1.6Zm0 0c.6 1.8 2.1 3 4 3.2V5c-1.1-.2-2-.9-2.4-1.5"
-          stroke="currentColor"
-          strokeWidth="1.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      </svg>
-    );
-  }
-  if (key.includes('facebook')) {
-    return (
-      <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
-        <circle cx="10" cy="10" r="7" stroke="currentColor" strokeWidth="1.5" />
-        <path
-          d="M11.7 7h-1c-.7 0-1 .4-1 1.1v6M8 10.2h3.4"
-          stroke="currentColor"
-          strokeWidth="1.5"
-          strokeLinecap="round"
-        />
-      </svg>
-    );
-  }
-  return (
-    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
-      <rect x="3.2" y="3.2" width="13.6" height="13.6" rx="2.6" stroke="currentColor" strokeWidth="1.5" />
-      <path d="M6.8 8.8v4.6M6.8 6.4v.2M10 13.4V8.8m0 1.4a2.2 2.2 0 0 1 3.5 1.7v1.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-    </svg>
-  );
 }
 
 function FooterCornerDrape({ position }: { position: 'tr' | 'bl' }) {
