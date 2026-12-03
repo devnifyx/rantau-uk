@@ -20,19 +20,19 @@ A responsive community web application for **Rantau UK**, crafted with a **Moder
 - **02 — Our Journey (`JourneySection.tsx`)**: Alternating cream and midnight-navy editorial timeline covering 8 milestones (1998–2026) with blended heritage illustrations and twilight skyline backdrops.
 - **03 — Vision, Mission & Values (`VisionSection.tsx`)**: Side-by-side Vision & Mission cards, 4 community commitments (*Connect*, *Support*, *Celebrate*, *Give back*), and Malaysian values (*Muhibbah*, *Gotong-royong*, *Hormat*).
 - **04 — People & Community (`CommunitySection.tsx`)**: 8-member committee grid, community testimonials (*Voices*), and interactive *Get Involved* cards connected to the action modal.
-- **05 — Festival Rantau 2027 (`FestivalSection.tsx`)**: Event highlights, ticket tiers, and an accessible Day 1 / Day 2 programme schedule supporting `ArrowLeft`, `ArrowRight`, `Home`, and `End` keyboard tab switching.
-- **06 — Contact, Modal & Feedback (`FooterSection.tsx`, `ActionModal.tsx`)**: Accessible dialog with focus trap (`Tab` / `Shift+Tab`), `Escape` close handling, body scroll lock, focus restoration, clipboard copy buttons with inline `Copied` indicators, and screen-reader toast notifications (`aria-live="polite"`).
+- **05 — Festival Rantau 2027 (`FestivalSection.tsx`)**: Five curved editorial highlight cards (`640×420` WebP artwork paired with lightweight `5.5s` MP4 previews supporting hover-to-play on desktop and accessible tap-to-play controls on touch devices), direct card-to-schedule slot jumping, ticket tiers, and an accessible Day 1 / Day 2 programme schedule supporting `ArrowLeft`, `ArrowRight`, `Home`, and `End` keyboard tab switching.
+- **06 — Contact, Modal & Feedback (`FooterSection.tsx`, `ActionModal.tsx`)**: Compact top-aligned Wau & Bunga Raya closing banner across desktop, tablet, and mobile viewports, accessible dialog with focus trap (`Tab` / `Shift+Tab`), `Escape` close handling, body scroll lock, focus restoration, clipboard copy buttons with inline `Copied` indicators, and screen-reader toast notifications (`aria-live="polite"`).
 
 ## Project Structure
 
 ```text
 rantau-uk/
-├── index.html                  # Document metadata and multi-size Bunga Raya favicons
-├── public/                     # Static favicon & Apple Touch Icon assets
+├── index.html                  # Document metadata, Open Graph preview tags, and favicons
+├── public/                     # Static favicons, Apple Touch Icon, and og-cover.jpg preview card
 └── src/
     ├── App.tsx                 # Main page shell, navigation, modal, and toast state
     ├── main.tsx                # React root mount & stylesheet imports
-    ├── assets/generated/       # Generated cultural, skyline, and portrait visuals
+    ├── assets/generated/       # Generated WebP artwork, portraits, and hover MP4 clips
     ├── components/             # Section, icon, modal, and animation components
     ├── data/content.json       # Structured site copy, timeline, people & festival data
     ├── hooks/useScrollReveal.ts# IntersectionObserver scroll-reveal hook

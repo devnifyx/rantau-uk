@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
+import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
 import content from '../data/content.json';
 import { CountUpNumber } from './CountUpNumber';
 import { MapPinIcon } from './AboutIcons';
@@ -437,19 +437,20 @@ function FestivalHighlightCard({
   media,
   onJumpToProgramme,
 }: FestivalHighlightCardProps) {
+  const cardRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
-  const isHoveringRef = useRef(false);
+  const isPlayingIntentRef = useRef(false);
   const [videoPlaying, setVideoPlaying] = useState(false);
 
-  const startHoverVideo = () => {
+  const playVideo = () => {
     const video = videoRef.current;
     if (!media.video || !video) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    isHoveringRef.current = true;
+    isPlayingIntentRef.current = true;
     video
       .play()
       .then(() => {
-        if (!isHoveringRef.current) {
+        if (!isPlayingIntentRef.current) {
           video.pause();
           video.currentTime = 0;
           return;
@@ -459,24 +460,56 @@ function FestivalHighlightCard({
       .catch(() => {});
   };
 
-  const stopHoverVideo = () => {
+  const stopVideo = () => {
     const video = videoRef.current;
-    isHoveringRef.current = false;
+    isPlayingIntentRef.current = false;
     if (!video) return;
     video.pause();
     video.currentTime = 0;
     setVideoPlaying(false);
   };
 
+  const handlePointerEnter = (e: PointerEvent<HTMLElement>) => {
+    if (e.pointerType === 'touch' || !window.matchMedia('(hover: hover)').matches) return;
+    playVideo();
+  };
+
+  const handlePointerLeave = (e: PointerEvent<HTMLElement>) => {
+    if (e.pointerType === 'touch' || !window.matchMedia('(hover: hover)').matches) return;
+    stopVideo();
+  };
+
+  const toggleTapVideo = () => {
+    if (videoPlaying) {
+      stopVideo();
+    } else {
+      playVideo();
+    }
+  };
+
+  useEffect(() => {
+    const node = cardRef.current;
+    if (!node || !media.video) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting && isPlayingIntentRef.current) {
+          stopVideo();
+        }
+      },
+      { threshold: 0.1 },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [media.video]);
+
   return (
     <article
+      ref={cardRef}
       className={`festival-highlight-card ${videoPlaying ? 'is-video-playing' : ''}`}
       data-reveal="fade-up"
       data-delay={String(index % 3)}
-      onMouseEnter={startHoverVideo}
-      onMouseLeave={stopHoverVideo}
-      onFocus={startHoverVideo}
-      onBlur={stopHoverVideo}
+      onPointerEnter={handlePointerEnter}
+      onPointerLeave={handlePointerLeave}
     >
       <div className="festival-highlight-card__media">
         {media.image ? (
@@ -514,6 +547,30 @@ function FestivalHighlightCard({
         />
 
         <span className="festival-highlight-card__index">0{index + 1}</span>
+
+        {media.video && (
+          <button
+            type="button"
+            className="festival-highlight-card__play-toggle"
+            onClick={(e) => {
+              e.stopPropagation();
+              toggleTapVideo();
+            }}
+            aria-pressed={videoPlaying}
+            aria-label={`${videoPlaying ? 'Pause' : 'Play'} preview clip for ${highlight.title}`}
+          >
+            {videoPlaying ? (
+              <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                <rect x="4" y="3.5" width="2.8" height="9" rx="0.8" />
+                <rect x="9.2" y="3.5" width="2.8" height="9" rx="0.8" />
+              </svg>
+            ) : (
+              <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                <path d="M5.2 3.4a.6.6 0 0 1 .9-.52l7 4.6a.6.6 0 0 1 0 1.04l-7 4.6a.6.6 0 0 1-.9-.52V3.4Z" />
+              </svg>
+            )}
+          </button>
+        )}
 
         <svg
           className="festival-highlight-card__arch"
