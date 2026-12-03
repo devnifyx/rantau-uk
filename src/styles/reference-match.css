@@ -3996,9 +3996,28 @@ html {
   .festival .festival-highlights .festival-highlight-card:last-child {
     grid-column: auto;
   }
+  /* Phones: shorter photo and tighter text so each card takes less height */
+  .festival .festival-highlights {
+    gap: .75rem;
+  }
+  .festival .festival-highlights .festival-highlight-card .festival-highlight-card__media,
   .festival .festival-highlights .festival-highlight-card:nth-child(n+4) .festival-highlight-card__media,
   .festival .festival-highlights .festival-highlight-card:last-child .festival-highlight-card__media {
-    aspect-ratio: 16 / 10;
+    aspect-ratio: 2 / 1;
+  }
+  .festival .festival-highlights .festival-highlight-card__body {
+    padding: .3rem .9rem .75rem;
+  }
+  .festival .festival-highlights .festival-highlight-card h3 {
+    margin-bottom: .3rem;
+    font-size: 1rem;
+  }
+  .festival .festival-highlights .festival-highlight-card p {
+    font-size: .78rem;
+    line-height: 1.45;
+  }
+  .festival .festival-highlights .festival-highlight-card__footer {
+    padding-top: .55rem;
   }
 }
 
