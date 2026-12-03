@@ -4019,6 +4019,50 @@ html {
   .festival .festival-highlights .festival-highlight-card__footer {
     padding-top: .55rem;
   }
+
+  /* Phones: tighter programme and pass cards */
+  .festival .programme,
+  .festival .tickets {
+    padding: 1.3rem 1.1rem;
+  }
+  .festival .programme__heading h3,
+  .festival .tickets h3 {
+    margin-bottom: .9rem;
+    font-size: 1.6rem;
+  }
+  .festival .programme__tabs {
+    margin-bottom: .9rem;
+  }
+  .festival .programme__list li {
+    grid-template-columns: 3.4rem 1fr;
+    gap: .6rem;
+    padding: .62rem .35rem;
+    font-size: .84rem;
+    line-height: 1.4;
+  }
+  .festival .programme__list time {
+    font-size: .72rem;
+  }
+  .festival .ticket {
+    padding: .65rem 0;
+    font-size: .82rem;
+  }
+  .festival .ticket strong {
+    font-size: 1.2rem;
+  }
+  .festival .button--cream-pill {
+    margin-top: 1.1rem;
+    min-height: 2.75rem;
+    padding: .7rem 1rem;
+    font-size: .86rem;
+  }
+  .festival .festival__actions {
+    gap: .5rem;
+  }
+  .festival .festival__actions button {
+    padding: .5rem .95rem;
+    font-size: .72rem;
+  }
 }
 
 @media (max-width: 420px) {
