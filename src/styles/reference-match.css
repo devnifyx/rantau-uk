@@ -1650,23 +1650,26 @@ html {
   .history .timeline__card {
     grid-template-columns: 1fr;
   }
+  .history .timeline__card {
+    min-height: 0;
+  }
   .timeline__copy,
   .history .timeline__item--navy .timeline__copy {
-    padding: 1.15rem 1.2rem 1rem 1.8rem;
+    padding: 1rem 1.1rem .3rem 1.8rem;
   }
   .history .timeline__item--navy .timeline__copy {
-    padding-left: 1.2rem;
+    padding-left: 1.1rem;
   }
+  /* Phones: no divider between text and art; art sits close under the text */
   .timeline__art {
-    height: 6.8rem;
+    height: 5.6rem;
     min-height: 0;
-    border-top: 1px solid rgb(215 164 59 / 22%);
   }
   .timeline__art-img--sepia {
     left: 1.45rem;
     right: .45rem;
     width: calc(100% - 1.9rem);
-    padding: .3rem .4rem;
+    padding: 0 .4rem .45rem;
     object-fit: contain;
     object-position: center;
     opacity: .96;
@@ -1678,7 +1681,7 @@ html {
   .timeline__art-img--gold,
   .timeline__art-svg--sepia,
   .timeline__art-svg--gold {
-    padding: .35rem .5rem;
+    padding: 0 .5rem .45rem;
     -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 100%);
     mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 100%);
   }
