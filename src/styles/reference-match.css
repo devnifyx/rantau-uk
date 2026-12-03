@@ -4020,6 +4020,53 @@ html {
     padding-top: .55rem;
   }
 
+  /* Phones: festival intro text uses the full width and a calmer rhythm.
+     Only the heading keeps clear of the songket corner. */
+  .festival__intro {
+    padding-right: 0;
+  }
+  .festival__eyebrow-row,
+  .festival .festival__masthead h2 {
+    padding-right: 3.1rem;
+  }
+  .festival__tagline-row {
+    margin-bottom: 1rem;
+  }
+  .festival__tagline-row {
+    display: block;
+  }
+  .festival .festival__tagline {
+    max-width: 20rem;
+    font-size: 1.1rem;
+    line-height: 1.35;
+    text-wrap: balance;
+  }
+  /* Phones: underline sits under the start of the tagline, not off to the right */
+  .festival__tagline-flourish {
+    width: 6.5rem;
+    margin: .45rem 0 0;
+  }
+  .festival .festival__description {
+    margin-bottom: 1.1rem;
+    font-size: .94rem;
+    line-height: 1.6;
+  }
+  .festival .festival__venue {
+    gap: .55rem;
+  }
+  .festival__venue-pin {
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-top: .05rem;
+  }
+  .festival .festival__venue strong {
+    font-size: .88rem;
+    line-height: 1.35;
+  }
+  .festival .festival__venue small {
+    font-size: .68rem;
+  }
+
   /* Phones: tighter programme and pass cards */
   .festival .programme,
   .festival .tickets {
