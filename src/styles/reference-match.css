@@ -3970,17 +3970,23 @@ html {
 }
 
 @media (max-width: 500px) {
-  .festival .fact-strip--festival {
-    grid-template-columns: 1fr;
+  /* Phones: keep the 2×2 grid from the tablet rules, just tighter */
+  .festival .fact-strip--festival .fact {
+    min-height: 0;
+    padding: .85rem .7rem;
+    gap: .6rem;
   }
-  .festival .fact-strip--festival .fact::before {
-    display: none;
+  .festival .fact-strip--festival .fact__icon {
+    width: 1.75rem;
+    height: 1.65rem;
   }
-  .festival .fact-strip--festival .fact + .fact {
-    border-top: 1px solid rgb(215 164 59 / 28%);
+  .festival .fact-strip--festival .fact strong,
+  .festival .fact-strip--festival .fact strong > span {
+    font-size: 1.45rem;
   }
   .festival .fact-strip--festival .fact__copy > span {
     white-space: normal;
+    font-size: .74rem;
   }
   .festival .festival-highlights {
     grid-template-columns: 1fr;
