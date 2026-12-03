@@ -3957,7 +3957,7 @@ html {
   width: 100%;
   min-height: auto;
   margin: 0;
-  padding: 0 0 clamp(2.6rem, 4.4vw, 3.6rem);
+  padding: 0 0 clamp(2rem, 3.6vw, 2.9rem);
   border-bottom: 0;
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
@@ -4014,8 +4014,9 @@ html {
 .footer__art-cluster {
   position: relative;
   justify-self: end;
-  width: clamp(15rem, 25vw, 22rem);
-  min-height: clamp(12rem, 19vw, 17rem);
+  align-self: start;
+  width: clamp(14.5rem, 23vw, 20.5rem);
+  min-height: clamp(10.5rem, 16vw, 14.5rem);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -4024,7 +4025,7 @@ html {
 }
 
 .footer__wau-art {
-  width: clamp(12.5rem, 19.5vw, 17.5rem);
+  width: clamp(12rem, 18.5vw, 16.5rem);
   height: auto;
   filter: sepia(.22) saturate(1.22) drop-shadow(0 1rem 1.8rem rgb(0 0 0 / 55%));
   animation: footer-wau-float 8s ease-in-out infinite;
@@ -4302,12 +4303,26 @@ html {
 
 @media (max-width: 960px) {
   .site-footer .site-footer__top {
-    grid-template-columns: 1fr;
-    gap: 1.8rem;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+    align-items: start;
+    gap: 1.25rem;
+    padding-bottom: 2rem;
   }
   .footer__art-cluster {
-    justify-self: start;
+    justify-self: end;
+    align-self: start;
+    width: clamp(11rem, 26vw, 15.5rem);
+    min-height: auto;
+    margin-top: 1.15rem;
     margin-right: 0;
+  }
+  .footer__wau-art {
+    width: clamp(9.2rem, 22vw, 13rem);
+  }
+  .footer__hibiscus-art {
+    width: clamp(4.4rem, 10vw, 6.2rem);
+    right: -.3rem;
+    bottom: -.2rem;
   }
   .site-footer .site-footer__info {
     grid-template-columns: 1fr;
@@ -4335,15 +4350,35 @@ html {
 
 @media (max-width: 767px) {
   .site-footer {
-    padding: 3.4rem 1.25rem 4.8rem;
+    padding: 3.1rem 1.25rem 4.4rem;
   }
   .site-footer .site-footer__top {
     min-height: auto;
-    padding-bottom: 2.2rem;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    gap: .85rem;
+    padding-bottom: 1.85rem;
+  }
+  .site-footer .site-footer__top h2 {
+    font-size: clamp(2.45rem, 9.2vw, 3.25rem);
+  }
+  .footer__art-cluster {
+    width: clamp(7.6rem, 27vw, 10.8rem);
+    min-height: auto;
+    margin-top: 1.75rem;
+    margin-right: -.15rem;
+  }
+  .footer__wau-art {
+    width: clamp(6.2rem, 22.5vw, 8.8rem);
+  }
+  .footer__hibiscus-art {
+    width: clamp(3.1rem, 11vw, 4.4rem);
+    right: -.15rem;
+    bottom: -.2rem;
   }
   .footer__drape--tr {
-    width: 9rem;
-    height: 6.5rem;
+    width: 7.4rem;
+    height: 5.2rem;
   }
   .footer__drape--bl {
     width: 5.5rem;
