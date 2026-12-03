@@ -1501,10 +1501,12 @@ html {
   .about .fact-strip--about .fact:last-of-type {
     padding: 1.15rem 1.2rem;
   }
-  .about .fact-strip--about .fact:nth-of-type(4)::before {
+  /* Two songket-corner <div>s come before the facts, so the facts are
+     nth-of-type(3) to (7). Row 2 starts at the 4th fact = nth-of-type(6). */
+  .about .fact-strip--about .fact:nth-of-type(6)::before {
     display: none;
   }
-  .about .fact-strip--about .fact:nth-of-type(n+4) {
+  .about .fact-strip--about .fact:nth-of-type(n+6) {
     border-top: 1px solid rgb(215 164 59 / 24%);
   }
 }
@@ -1605,10 +1607,18 @@ html {
   .about .fact-strip--about {
     grid-template-columns: 1fr 1fr;
   }
+  /* 2 columns: facts are nth-of-type(3) to (7) (two corner divs first).
+     Left column = odd, right column = even; rows 2 and 3 start at (5). */
   .about .fact-strip--about .fact:nth-of-type(odd)::before {
     display: none;
   }
-  .about .fact-strip--about .fact:nth-of-type(n+3) {
+  .about .fact-strip--about .fact:nth-of-type(even)::before {
+    display: block;
+  }
+  .about .fact-strip--about .fact:nth-of-type(-n+4) {
+    border-top: 0;
+  }
+  .about .fact-strip--about .fact:nth-of-type(n+5) {
     border-top: 1px solid rgb(215 164 59 / 24%);
   }
   .about .fact-strip--about .fact:last-of-type {
