@@ -3627,6 +3627,12 @@ html {
   transition: transform .22s ease, background-color .22s ease, border-color .22s ease, color .22s ease;
 }
 
+.festival .festival-highlights .festival-highlight-card__arrow svg {
+  width: .9rem;
+  height: .9rem;
+  display: block;
+}
+
 .festival .festival-highlights .festival-highlight-card:hover .festival-highlight-card__slot,
 .festival .festival-highlights .festival-highlight-card__cta:focus-visible .festival-highlight-card__slot {
   color: #ae573a;

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } fr
 import content from '../data/content.json';
 import { CountUpNumber } from './CountUpNumber';
 import {
+  ArrowRightIcon,
   ArrowUpRightIcon,
   DateCardIcon,
   FestivalStatIcon,
@@ -426,7 +427,7 @@ function FestivalHighlightCard({
           >
             <span className="festival-highlight-card__slot">{media.scheduleLabel}</span>
             <span className="festival-highlight-card__arrow" aria-hidden="true">
-              →
+              <ArrowRightIcon />
             </span>
           </button>
         </div>

@@ -1,4 +1,5 @@
 import {
+  ArrowRight,
   ArrowUpRight,
   CalendarDays,
   Clock,
@@ -62,6 +63,10 @@ function pick(list: LucideIcon[], index: number) {
 
 export function ArrowUpRightIcon() {
   return <Icon as={ArrowUpRight} className="icon-arrow-ur" size={14} strokeWidth={2.2} />
+}
+
+export function ArrowRightIcon() {
+  return <Icon as={ArrowRight} className="icon-arrow-r" strokeWidth={2.2} />
 }
 
 export function MapPinIcon() {
