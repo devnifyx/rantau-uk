@@ -11,6 +11,7 @@ import portraitAdam from '../assets/generated/committee-04-adam.webp'
 import portraitDaniel from '../assets/generated/committee-06-daniel.webp'
 import portraitArvin from '../assets/generated/committee-07-arvin.webp'
 import portraitJessica from '../assets/generated/committee-08-jessica.webp'
+import type { Action } from './ActionModal'
 import { ArrowUpRightIcon, InvolvedIcon, MapPinIcon } from './icons'
 
 const committeePortraits: Array<string | null> = [
@@ -41,9 +42,7 @@ function HeritageMonogramSeal({ initials }: { initials: string }) {
   )
 }
 
-type ActionName = 'tickets' | 'volunteer' | 'stall' | 'join' | 'affiliate' | 'partner'
-
-export function CommunitySection({ onAction }: { onAction: (action: ActionName) => void }) {
+export function CommunitySection({ onAction }: { onAction: (action: Action) => void }) {
   return (
     <section className="community section section--woven" id="community" aria-labelledby="community-title">
       <div
@@ -211,7 +210,7 @@ export function CommunitySection({ onAction }: { onAction: (action: ActionName) 
 
             <div className="involved-grid">
               {content.optional_extras.get_involved.map((item, index) => {
-                const actions: ActionName[] = ['join', 'volunteer', 'affiliate', 'partner']
+                const actions: Action[] = ['join', 'volunteer', 'affiliate', 'partner']
                 return (
                   <button
                     className="involved-card"

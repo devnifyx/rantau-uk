@@ -3,14 +3,11 @@ import content from '../data/content.json'
 import songketPanel from '../assets/generated/songket-panel.webp'
 import { ArrowUpRightIcon } from './icons'
 
-export type ActionModalAction =
-  | 'tickets'
-  | 'volunteer'
-  | 'stall'
-  | 'join'
-  | 'affiliate'
-  | 'partner'
-  | null
+/** Every action a button on the page can open in the modal. */
+export type Action = 'tickets' | 'volunteer' | 'stall' | 'join' | 'affiliate' | 'partner'
+
+/** The modal's state: an open action, or null when it is closed. */
+export type ActionModalAction = Action | null
 
 interface ActionModalProps {
   action: ActionModalAction
@@ -29,7 +26,7 @@ const DAY_CHOICES = [
 ]
 
 const MODAL_META: Record<
-  Exclude<ActionModalAction, null>,
+  Action,
   { eyebrow: string; title: string; subtitle: string; optionsLabel: string; ctaLabel: string }
 > = {
   tickets: {

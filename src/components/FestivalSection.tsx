@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
 import content from '../data/content.json';
+import type { Action } from './ActionModal';
 import { CountUpNumber } from './CountUpNumber';
 import {
   ArrowRightIcon,
@@ -25,10 +26,8 @@ import kampungKidsVideo from '../assets/generated/festival-03-kampung-kids.mp4';
 import rantauTalksVideo from '../assets/generated/festival-04-rantau-talks.mp4';
 import pasarMalamVideo from '../assets/generated/festival-05-pasar-malam.mp4';
 
-export type FestivalAction = 'tickets' | 'volunteer' | 'stall' | 'join' | 'affiliate' | 'partner';
-
 interface FestivalSectionProps {
-  onAction: (action: FestivalAction) => void;
+  onAction: (action: Action) => void;
 }
 
 function LondonSkylineIllustration() {

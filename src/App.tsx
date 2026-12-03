@@ -10,7 +10,7 @@ import { VisionSection } from './components/VisionSection'
 import { CommunitySection } from './components/CommunitySection'
 import { FestivalSection } from './components/FestivalSection'
 import { FooterSection } from './components/FooterSection'
-import { ActionModal, type ActionModalAction } from './components/ActionModal'
+import { ActionModal, type Action, type ActionModalAction } from './components/ActionModal'
 import { WeaveRibbon } from './components/WeaveRibbon'
 import { useScrollReveal } from './hooks/useScrollReveal'
 
@@ -147,7 +147,7 @@ function App() {
     return () => window.clearTimeout(timer)
   }, [toast])
 
-  const openActionModal = (nextAction: Exclude<ActionModalAction, null>) => {
+  const openActionModal = (nextAction: Action) => {
     setModalAction(nextAction)
   }
 
