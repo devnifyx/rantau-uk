@@ -6,6 +6,17 @@ import hibiscusImg from '../assets/generated/about-hibiscus.webp';
 import watermarkHibiscusImg from '../assets/generated/brand-hibiscus.webp';
 import songketPanelImg from '../assets/generated/songket-panel.webp';
 
+/** Brand names as each network writes them; the content keys stay lowercase. */
+const SOCIAL_LABELS: Record<string, string> = {
+  instagram: 'Instagram',
+  tiktok: 'TikTok',
+  facebook: 'Facebook',
+  linkedin: 'LinkedIn',
+};
+
+const socialLabel = (network: string) =>
+  SOCIAL_LABELS[network.toLowerCase()] ?? network.charAt(0).toUpperCase() + network.slice(1);
+
 interface FooterSectionProps {
   onNotice?: (message: string) => void;
 }
@@ -98,7 +109,7 @@ export function FooterSection({ onNotice }: FooterSectionProps) {
   };
 
   const handleSocialClick = (network: string, handle: string) => {
-    onNotice?.(`${network}: ${handle} (demo link).`);
+    onNotice?.(`${socialLabel(network)}: ${handle} (demo link).`);
   };
 
   return (
@@ -224,7 +235,7 @@ export function FooterSection({ onNotice }: FooterSectionProps) {
                   <span className="social-links__icon" aria-hidden="true">
                     <SocialNetworkIcon network={network} />
                   </span>
-                  <strong className="social-links__name">{network}</strong>
+                  <strong className="social-links__name">{socialLabel(network)}</strong>
                   <span className="social-links__handle">{handle}</span>
                 </button>
               ))}

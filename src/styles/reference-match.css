@@ -4554,7 +4554,6 @@ html {
 
 .social-links__name {
   font-weight: 500;
-  text-transform: capitalize;
   color: rgb(255 253 248 / 96%);
 }
 
@@ -4671,6 +4670,17 @@ html {
   .site-footer .social-links__item {
     grid-template-columns: 1.15rem 4.9rem minmax(0, 1fr);
     gap: .55rem;
+  }
+  /* Phones: give every footer link a full finger-sized row (~40px) */
+  .site-footer .social-links {
+    gap: 0;
+  }
+  .site-footer .social-links__item,
+  .site-footer .footer__link--action {
+    min-height: 2.5rem;
+  }
+  .footer__col-body:has(> .footer__link--action) {
+    gap: 0;
   }
   .site-footer .site-footer__bottom {
     flex-direction: column;
