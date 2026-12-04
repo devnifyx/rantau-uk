@@ -202,7 +202,10 @@ export function CommunitySection({ onAction }: { onAction: (action: Action) => v
                 <span>Find your place</span>
                 <i aria-hidden="true" />
               </p>
-              <h2>There’s room for you in the Rantau.</h2>
+              <h2>
+                <span className="get-involved__line">There’s room for you</span>{' '}
+                <span className="get-involved__line">in the Rantau.</span>
+              </h2>
               <svg className="get-involved__flourish" viewBox="0 0 140 14" fill="none" aria-hidden="true">
                 <path d="M2 10Q68 2 138 6" stroke="#d7a43b" strokeWidth="2.2" strokeLinecap="round" />
               </svg>

@@ -2836,6 +2836,15 @@ html {
   .festival .festival-highlight-card[data-reveal-state='visible'] {
     transition-delay: 0ms;
   }
+  /* Two balanced lines ("There’s room for you / in the Rantau.") instead of
+     the 10ch-wide three-line stack used beside the cards on desktop */
+  .community .get-involved h2 {
+    max-width: none;
+  }
+  .community .get-involved__line {
+    display: block;
+    white-space: nowrap;
+  }
   .community .committee-card {
     display: grid;
     grid-template-columns: 7.4rem 1fr;
@@ -2944,6 +2953,10 @@ html {
 }
 
 @media (max-width: 380px) {
+  /* Keeps "There’s room for you" on one line with room to spare on 320px phones */
+  .community .get-involved h2 {
+    font-size: 1.68rem;
+  }
   .community .committee-card {
     grid-template-columns: 6rem 1fr;
   }
