@@ -54,12 +54,10 @@ export function CountUpNumber({ value, startFrom }: { value: string; startFrom?:
       rafId = requestAnimationFrame(tick)
     }
 
-    const rect = el.getBoundingClientRect()
-    if (rect.bottom > 0 && rect.top < window.innerHeight * 0.96) {
-      startAnimation()
-    } else {
-      setDisplay(formatStat(value, from))
-    }
+    // Start from the low value and let the observer's first callback begin the
+    // count if the number is already on screen, rather than measuring it here
+    // and forcing a layout of the whole page during load
+    setDisplay(formatStat(value, from))
 
     const observer = new IntersectionObserver(
       (entries) => {

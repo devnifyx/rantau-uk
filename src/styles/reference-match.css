@@ -5503,3 +5503,44 @@ html {
     display: none !important;
   }
 }
+
+/* Rendering budget: let the browser skip style, layout and paint for sections
+   that are still far below the first screen (Lighthouse TBT on mobile). Each of
+   these already clips with overflow: hidden, so the paint containment this adds
+   changes nothing visible. The heights are measured content heights (section
+   height minus its vertical padding, which is added on top) that keep the
+   scrollbar and #anchor jumps close to right; `auto` then remembers each
+   section's real height once it has rendered. */
+#about,
+#journey,
+#vision,
+#community,
+#festival,
+#contact {
+  content-visibility: auto;
+}
+
+#about { contain-intrinsic-size: auto 618px; }
+#journey { contain-intrinsic-size: auto 1461px; }
+#vision { contain-intrinsic-size: auto 721px; }
+#community { contain-intrinsic-size: auto 1702px; }
+#festival { contain-intrinsic-size: auto 1637px; }
+#contact { contain-intrinsic-size: auto 582px; }
+
+@media (max-width: 1120px) {
+  #about { contain-intrinsic-size: auto 1065px; }
+  #journey { contain-intrinsic-size: auto 1945px; }
+  #vision { contain-intrinsic-size: auto 960px; }
+  #community { contain-intrinsic-size: auto 2096px; }
+  #festival { contain-intrinsic-size: auto 2688px; }
+  #contact { contain-intrinsic-size: auto 781px; }
+}
+
+@media (max-width: 767px) {
+  #about { contain-intrinsic-size: auto 1267px; }
+  #journey { contain-intrinsic-size: auto 2579px; }
+  #vision { contain-intrinsic-size: auto 1406px; }
+  #community { contain-intrinsic-size: auto 3138px; }
+  #festival { contain-intrinsic-size: auto 3422px; }
+  #contact { contain-intrinsic-size: auto 811px; }
+}

@@ -20,7 +20,6 @@ export function useScrollReveal(containerRef: RefObject<HTMLElement | null>) {
       return
     }
 
-    const revealThreshold = window.innerHeight * 0.96
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
@@ -41,18 +40,13 @@ export function useScrollReveal(containerRef: RefObject<HTMLElement | null>) {
       { threshold: [0, 0.06], rootMargin: '0px' },
     )
 
+    // No getBoundingClientRect here: measuring every target on mount forces a
+    // layout of the whole page, including sections that content-visibility
+    // would otherwise skip. The observer's first callback sets each target's
+    // starting state instead; until then targets keep their default (visible)
+    // styles, which is harmless because they are off-screen.
     for (const el of targets) {
-      const { top, bottom } = el.getBoundingClientRect()
-      if (bottom <= 0) {
-        el.dataset.revealFrom = 'top'
-        el.dataset.revealState = 'hidden'
-      } else if (top < revealThreshold) {
-        el.dataset.revealFrom = 'bottom'
-        el.dataset.revealState = 'visible'
-      } else {
-        el.dataset.revealFrom = 'bottom'
-        el.dataset.revealState = 'hidden'
-      }
+      el.dataset.revealFrom = 'bottom'
       observer.observe(el)
     }
 
