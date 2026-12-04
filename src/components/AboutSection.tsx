@@ -60,7 +60,7 @@ export function AboutSection() {
               <h2 id="about-title" className="about__title">
                 Rantau <span>UK</span>
               </h2>
-              <img className="about__wau" src={aboutWau} alt="" loading="lazy" decoding="async" aria-hidden="true" />
+              <img className="about__wau" src={aboutWau} alt="" width={440} height={462} loading="lazy" decoding="async" aria-hidden="true" />
             </div>
 
             <p className="about__full-name">

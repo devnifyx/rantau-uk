@@ -159,6 +159,11 @@ html {
   }
   .site-nav--open {
     display: flex;
+    /* Short (landscape) screens: keep the panel inside the viewport and let it scroll */
+    max-height: calc(100vh - 5.35rem);
+    max-height: calc(100dvh - 5.35rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
   }
 }
 

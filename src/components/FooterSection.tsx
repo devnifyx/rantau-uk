@@ -161,6 +161,8 @@ export function FooterSection({ onNotice }: FooterSectionProps) {
               src={aboutWauImg}
               alt=""
               className="footer__wau-art"
+              width={440}
+              height={462}
               loading="lazy"
               decoding="async"
             />
