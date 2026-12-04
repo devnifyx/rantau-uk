@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type MouseEvent } from 'react';
 import content from '../data/content.json';
 import { FooterBadgeIcon, FooterPinIcon, SocialNetworkIcon } from './icons';
 import aboutWauImg from '../assets/generated/about-wau.webp';
@@ -108,7 +108,9 @@ export function FooterSection({ onNotice }: FooterSectionProps) {
     onNotice?.(`Copied ${email} (demo contact).`);
   };
 
-  const handleSocialClick = (network: string, handle: string) => {
+  const handleSocialClick = (event: MouseEvent<HTMLAnchorElement>, network: string, handle: string) => {
+    // The brief asks for '#' links; stay put and show the demo notice instead of jumping to the top
+    event.preventDefault();
     onNotice?.(`${socialLabel(network)}: ${handle} (demo link).`);
   };
 
@@ -226,18 +228,18 @@ export function FooterSection({ onNotice }: FooterSectionProps) {
             </div>
             <div className="social-links">
               {socialEntries.map(([network, handle]) => (
-                <button
-                  type="button"
+                <a
+                  href="#"
                   className="social-links__item"
                   key={network}
-                  onClick={() => handleSocialClick(network, handle)}
+                  onClick={(event) => handleSocialClick(event, network, handle)}
                 >
                   <span className="social-links__icon" aria-hidden="true">
                     <SocialNetworkIcon network={network} />
                   </span>
                   <strong className="social-links__name">{socialLabel(network)}</strong>
                   <span className="social-links__handle">{handle}</span>
-                </button>
+                </a>
               ))}
             </div>
           </div>

@@ -107,7 +107,7 @@ export function AboutSection() {
           </div>
         </div>
 
-        <div className="fact-strip fact-strip--about" data-reveal="fade-up" aria-label="Rantau UK key facts">
+        <div className="fact-strip fact-strip--about" data-reveal="fade-up" role="group" aria-label="Rantau UK key facts">
           <SongketCorner className="fact-strip__corner fact-strip__corner--left" />
           <SongketCorner className="fact-strip__corner fact-strip__corner--right" />
 

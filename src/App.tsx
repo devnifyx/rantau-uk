@@ -164,7 +164,7 @@ function App() {
       </div>
 
       <header className={`site-header ${scrolled ? 'site-header--scrolled' : ''}`}>
-        <a className="brand" href="#top" onClick={closeMenu} aria-label="Rantau UK home">
+        <a className="brand" href="#top" onClick={closeMenu} aria-label={`${content.about.name} ’26 home`}>
           <img
             className="brand__mark"
             src={brandFlower}

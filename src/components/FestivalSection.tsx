@@ -609,6 +609,7 @@ export function FestivalSection({ onAction }: FestivalSectionProps) {
           <div
             className="fact-strip fact-strip--festival"
             data-reveal="fade-up"
+            role="group"
             aria-label="Last year at Festival Rantau"
           >
             {stats.map((fact) => (
@@ -628,6 +629,7 @@ export function FestivalSection({ onAction }: FestivalSectionProps) {
 
           <div
             className="festival-highlights"
+            role="group"
             aria-label="Festival activities and highlights"
           >
             {festival.highlights.map((highlight, index) => (

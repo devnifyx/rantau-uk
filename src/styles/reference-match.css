@@ -1946,7 +1946,8 @@ html {
 }
 
 .vision__card--cream .vision__label span {
-  color: var(--terracotta);
+  /* Darker than --terracotta so the small label reaches 4.5:1 on the blush card */
+  color: #9a4428;
 }
 
 .vision__label i {
@@ -2597,6 +2598,16 @@ html {
 
 .voice-card__content strong {
   color: var(--palegold);
+}
+
+/* The terra card sits on solid --terracotta (global.css wins over the gradient
+   above), so its small name and context lines need near-white to reach 4.5:1 */
+.voice-card--terra .voice-card__content footer {
+  color: #fffdf8;
+}
+
+.voice-card--terra .voice-card__content strong {
+  color: #fff5dc;
 }
 
 .get-involved-stage {
