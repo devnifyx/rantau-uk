@@ -174,7 +174,7 @@ function App() {
             decoding="async"
           />
           <span>
-            Rantau UK <em>’26</em>
+            {content.about.name} <em>’26</em>
           </span>
         </a>
 
@@ -213,7 +213,7 @@ function App() {
       <main id="main-content">
         <section className="hero" id="home" aria-labelledby="hero-title">
           <div className="hero__content">
-            <p className="eyebrow eyebrow--gold">Malaysian Diaspora Network UK</p>
+            <p className="eyebrow eyebrow--gold">{content.about.full_name}</p>
             <h1 id="hero-title">{renderHeroTagline(content.about.tagline)}</h1>
             <p className="hero__summary">{content.about.summary}</p>
             <div className="hero__actions">

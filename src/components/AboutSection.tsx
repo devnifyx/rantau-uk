@@ -6,6 +6,13 @@ import { CountUpNumber } from './CountUpNumber'
 import { HibiscusCrest, KlLondonSkyline, SongketCorner, SongketRailSvg } from './AboutIcons'
 import { FactIcon, MapPinIcon } from './icons'
 
+const NUMBER_WORDS = ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve']
+
+/** "Seven" for 7, so the heading follows the chapter list in content.json; digits past twelve. */
+function countInWords(count: number) {
+  return NUMBER_WORDS[count] ?? String(count)
+}
+
 function renderLeadMeaning(meaning: string) {
   const splitIndex = meaning.indexOf('. ')
   const firstSentence = splitIndex === -1 ? meaning : meaning.slice(0, splitIndex + 1)
@@ -80,7 +87,7 @@ export function AboutSection() {
             </p>
 
             <h3>
-              Seven chapters, one shared sense of <em>home.</em>
+              {countInWords(content.about.chapters.length)} chapters, one shared sense of <em>home.</em>
             </h3>
 
             <ul>

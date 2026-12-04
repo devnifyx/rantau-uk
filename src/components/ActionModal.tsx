@@ -19,6 +19,8 @@ interface ActionModalProps {
 const LAST_YEAR_STALLS =
   content.flagship_event.last_year.find((stat) => stat.label.includes('stall'))?.value ?? '58'
 
+const FESTIVAL_NAME = content.flagship_event.name
+
 /** Attendance days come from the programme; the weekend option is added on top. */
 const DAY_CHOICES = [
   ...content.flagship_event.programme.map((day) => day.day),
@@ -30,7 +32,7 @@ const MODAL_META: Record<
   { eyebrow: string; title: string; subtitle: string; optionsLabel: string; ctaLabel: string }
 > = {
   tickets: {
-    eyebrow: 'Festival Rantau 2027',
+    eyebrow: FESTIVAL_NAME,
     title: 'Reserve your festival pass.',
     subtitle: `${content.flagship_event.dates.display} · ${content.flagship_event.hours} (${content.flagship_event.dates.timezone})`,
     optionsLabel: 'Choose a pass tier',
@@ -46,7 +48,7 @@ const MODAL_META: Record<
   volunteer: {
     eyebrow: 'Gotong-royong — Crew',
     title: 'Volunteer with the team.',
-    subtitle: 'Lend a hand at Festival Rantau 2027, Arrival Buddy mentoring, or the helpline rota.',
+    subtitle: `Lend a hand at ${FESTIVAL_NAME}, Arrival Buddy mentoring, or the helpline rota.`,
     optionsLabel: 'Preferred festival / crew zone',
     ctaLabel: 'Register interest',
   },
@@ -67,7 +69,7 @@ const MODAL_META: Record<
   partner: {
     eyebrow: 'Community & Cultural Support',
     title: 'Partner with Rantau UK.',
-    subtitle: 'Support community welfare programmes, youth schemes, or Festival Rantau 2027.',
+    subtitle: `Support community welfare programmes, youth schemes, or ${FESTIVAL_NAME}.`,
     optionsLabel: 'Area of collaboration',
     ctaLabel: 'Send partnership enquiry',
   },
@@ -166,7 +168,7 @@ export function ActionModal({ action, onClose, onConfirmNotice }: ActionModalPro
                 { label: 'Campus / Cultural Booth', detail: 'Community' },
               ]
             : [
-                { label: 'Festival Rantau 2027 Sponsorship' },
+                { label: `${FESTIVAL_NAME} Sponsorship` },
                 { label: 'Welfare Helpline & Hardship Fund' },
                 { label: 'Rantau Talks & Careers Mentor' },
               ]

@@ -1,6 +1,8 @@
+import content from '../data/content.json'
+
 export function BoardingPass() {
   return (
-    <a className="boarding-pass" data-reveal="ticket" href="#festival" aria-label="Explore Festival Rantau 2027">
+    <a className="boarding-pass" data-reveal="ticket" href="#festival" aria-label={`Explore ${content.flagship_event.name}`}>
       <div className="boarding-pass__ticket">
         <div className="boarding-pass__left">
           <svg
@@ -73,7 +75,7 @@ export function BoardingPass() {
           </svg>
 
           <div className="boarding-pass__event">
-            <span className="boarding-pass__brand">RANTAU UK ’26</span>
+            <span className="boarding-pass__brand">{content.about.name.toUpperCase()} ’26</span>
             <span className="boarding-pass__sub">FESTIVAL</span>
           </div>
 
