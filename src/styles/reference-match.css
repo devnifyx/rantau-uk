@@ -2014,7 +2014,11 @@ html {
   min-height: 9.6rem;
   padding: 1.35rem 1.3rem 1.4rem;
   background: transparent;
-  transition: transform .25s ease, background-color .25s ease;
+  /* Keeps the scroll reveal's fade (see .community .committee-card) */
+  transition:
+    opacity .68s cubic-bezier(.2,.8,.2,1),
+    transform .72s cubic-bezier(.2,.8,.2,1),
+    background-color .25s ease;
 }
 
 .vision .commitment-card + .commitment-card::before {
@@ -2030,6 +2034,8 @@ html {
 .vision .commitment-card:hover {
   background: rgb(255 248 232 / 70%);
   transform: translateY(-2px);
+  transition-duration: .25s;
+  transition-delay: 0ms;
 }
 
 .commitment-card__head {
@@ -2358,13 +2364,20 @@ html {
   box-shadow:
     0 .65rem 1.8rem rgb(11 16 51 / 7%),
     0 .12rem .35rem rgb(11 16 51 / 3%);
-  transition: transform .28s cubic-bezier(.2,.8,.2,1), box-shadow .28s ease, border-color .28s ease;
+  /* Opacity must stay in this list: this rule outranks the shared [data-reveal]
+     transition, and without it the card blinks in while only the slide animates */
+  transition:
+    opacity .68s cubic-bezier(.2,.8,.2,1),
+    transform .72s cubic-bezier(.2,.8,.2,1),
+    box-shadow .28s ease,
+    border-color .28s ease;
 }
 
 .community .committee-card:hover {
   transform: translateY(-5px);
   border-color: var(--gold);
   box-shadow: 0 1.15rem 2.5rem rgb(11 16 51 / 13%);
+  transition-duration: .28s;
   transition-delay: 0ms;
 }
 
@@ -2816,6 +2829,12 @@ html {
   }
   .community .committee-grid {
     grid-template-columns: 1fr;
+  }
+  /* One column: each card scrolls in on its own, so a stagger only makes it lag */
+  .community .committee-card[data-reveal-state='visible'],
+  .vision .commitment-card[data-reveal-state='visible'],
+  .festival .festival-highlight-card[data-reveal-state='visible'] {
+    transition-delay: 0ms;
   }
   .community .committee-card {
     display: grid;
@@ -3356,7 +3375,12 @@ html {
   border: 1px solid rgb(215 164 59 / 36%);
   background: linear-gradient(180deg, #fffdf9 0%, #fbf3e2 100%);
   box-shadow: 0 .65rem 1.65rem rgb(11 16 51 / 7%);
-  transition: transform .26s ease, border-color .26s ease, box-shadow .26s ease;
+  /* Keeps the scroll reveal's fade (see .community .committee-card) */
+  transition:
+    opacity .68s cubic-bezier(.2,.8,.2,1),
+    transform .72s cubic-bezier(.2,.8,.2,1),
+    border-color .26s ease,
+    box-shadow .26s ease;
 }
 
 .festival .festival-highlight-card:hover,
@@ -3364,6 +3388,8 @@ html {
   transform: translateY(-4px);
   border-color: rgb(215 164 59 / 76%);
   box-shadow: 0 1.05rem 2.2rem rgb(11 16 51 / 12%);
+  transition-duration: .26s;
+  transition-delay: 0ms;
 }
 
 .festival-highlight-card__media {
