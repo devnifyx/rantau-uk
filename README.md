@@ -6,7 +6,7 @@
 
 A responsive community website for a (fictional) network of Malaysians living in Britain, designed with a **Modern Malaysian Heritage** editorial look for the **WEB ’26 Hackathon**.
 
-[**Live demo →**](https://fieldnote27.vercel.app/)
+[**Live demo →**](https://rantau-devnifyx.vercel.app/)
 
 ![React 19](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white)
 ![TypeScript 5.9](https://img.shields.io/badge/TypeScript-5.9-3178C6?logo=typescript&logoColor=white)
